@@ -21256,3 +21256,57 @@ Goal need: not triggered.
 
 1. Launch new Opus, GPT and Gemini Improve sessions on this exact commit.
 2. Repeat repair/revalidation only for remaining material findings.
+
+## 2026-11-29 - learn-acs-three-family-repair-arc
+
+- target: ACS three-family repair arc
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: learn
+- outcome: Learning refreshed; prior silence explicitly overturned
+
+### Scope
+
+Read the three fresh self-targeting Improve evaluations on commit `c674609`
+and the consolidated repair through `acs-convergence-repair-completion`.
+
+### Arc claims
+
+1. Independent evaluators exposed a common lifecycle defect across parser,
+   projection, authority, evidence and claim surfaces.
+2. The repair centralizes header parsing and state validation rather than
+   adding more independent prose checks.
+3. The new revision is ready for revalidation, not itself convergent.
+4. Fresh evaluator silence is still required on the unchanged repaired commit.
+
+[!REALIZATION] “Real silence” is a lease on an unchanged artifact from fresh
+independent evaluators. The authoring side may repair findings and rerun
+checks, but cannot count its own repair completion toward that lease.
+
+Quality bar tested: local executable contract, consumer authority, parser and
+projection consistency, evidence truth, CI and claim surfaces.
+
+Not tested: live shared services, platform security, arbitrary LLM obedience,
+production recovery, or independent silence on the repaired artifact.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - write/read/authority/claim state repeated
+  the same false-success mechanism.
+- *About to declare silence:* FIRED - this Learn explicitly refuses silence
+  until fresh revalidation.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - prior local silence was
+  overturned.
+- *Operator explicitly asked for an arc-level reflection:* not fired; Learn is
+  the automatic handoff.
+
+### Across-trail macro-Hansei
+
+The loop needed external evaluators to reveal that declarations and consumers
+had diverged. The repair is at the shared parser/state boundary. The next
+useful work is fresh review of that unchanged repaired artifact.
+
+### Candidate Next Moves
+
+1. Launch new Opus, GPT and Gemini Improve sessions on the repaired commit.
+2. Repeat only for remaining material findings.

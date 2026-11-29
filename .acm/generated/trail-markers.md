@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 352 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — orient-freshness-guard-target-agnostic
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Self-targeting evaluations systematically under-detect target-agnosticity defects in the automatic services, because the evaluator's own repo is the one environment where repo-specific instructions succeed. Orient 1b was executable here for four months and would have failed on the first external target that reached an automatic Orient. Cold reads of the contracts should ask, for every command or file the contract names, "does this exist on a target that is not this repository?" - a question the Purpose lens already contains once the target's purpose is understood as generic, and one the previous evaluators did not ask of Orient.
+Showing the most recent 60 markers. 353 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — discover-current-conversation-evidence
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 352 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — acs-convergence-repair-completion
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Independent evaluators found the same common mechanism at different edges: state declarations were not the state parser, and the checker did not own the whole lifecycle. The repair centralizes those semantics.
+
+## 2026-11-29 — learn-acs-three-family-repair-arc
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] “Real silence” is a lease on an unchanged artifact from fresh independent evaluators. The authoring side may repair findings and rerun checks, but cannot count its own repair completion toward that lease.
 
 ---
 

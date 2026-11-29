@@ -1412,6 +1412,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The loop's honest output at this point in the arc is not another fix and not another survey - it is yielding. The Kimi-family evaluator has produced its total yield (two tooling-text defects, both closed); a fourth same-family run would be pattern-matching against its own prior reads. The convergence protocol's family-diversity requirement exists precisely for this moment: the family's blind spots are now the binding constraint, and no amount of additional same-family attention moves the artifact closer to trustworthy silence. The single action that advances the operator's stated goal (cold silence with the new model generation) is one this loop cannot perform on itself: a fresh-session evaluation by Claude, GPT, or Gemini against the current suite.
 
+## 2026-09-05 — orient-freshness-guard-target-agnostic
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Self-targeting evaluations systematically under-detect target-agnosticity defects in the automatic services, because the evaluator's own repo is the one environment where repo-specific instructions succeed. Orient 1b was executable here for four months and would have failed on the first external target that reached an automatic Orient. Cold reads of the contracts should ask, for every command or file the contract names, "does this exist on a target that is not this repository?" - a question the Purpose lens already contains once the target's purpose is understood as generic, and one the previous evaluators did not ask of Orient.
+
 ---
 
-**352 markers — 311 realisations, 41 reversals**
+**353 markers — 312 realisations, 41 reversals**

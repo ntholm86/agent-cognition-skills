@@ -1,6 +1,8 @@
 # learning.md - autonomous-agent-skills
 
-_Derived from the ACS trail through `acs-safe-memory-iter6-completion`, last refreshed 2026-11-29 by Learn. Agent-authored and replaceable; Goal remains authoritative._
+_Derived view of the ACS trail through `acs-convergence-repair-completion`,
+last refreshed 2026-11-29 by Learn. Agent-authored and replaceable; Goal
+remains authoritative._
 
 ## EAOM delegation addendum - 2026-11-29
 
@@ -61,6 +63,33 @@ route.
    Unreleased metadata. Bars not tested: fresh-session obedience, cross-family
    evaluation, live shared acceptance/projection services, platform DLP/security,
    production recovery, and release readiness.
+
+## Three-family repair arc - 2026-11-29
+
+Sources: independent self-targeting Improve evaluations by Claude Opus 5.5,
+GPT-6.2 Sol and Gemini 4 Carbon on commit
+`c6746095c5e2a8583b72e4d4efc19eee8a029b96`, followed by
+`acs-convergence-repair-checkpoint/completion`.
+
+7. **Prior local silence did not cover executable parser and authority
+   equivalence.** Evaluators reproduced receiptless/forged acceptance,
+   degraded-state laundering, Goal-marker authority, fixture vacuity, stale
+   derived views, and append-order gaps. Falsifiable: a header, marker or
+   authority variant bypasses the repaired shared parser and verifier.
+8. **State is now consumed as one parsed boundary.** `record.py` isolates
+   records, parses header metadata, rejects duplicate/forged receipt state,
+   preserves degraded markers, excludes rejected/quarantined/unavailable
+   records, and redacts index/summary output. Falsifiable: a body or derived
+   reader still produces trusted output from an excluded candidate.
+9. **Intent-tier authority is distinct from trace data.** Goal text grants
+   durable action authority only through current-session confirmation or
+   verified mandate state. Ungated action pauses when independent capture is
+   unavailable. Falsifiable: an edited `goal.md` removes a gate without
+   current confirmation or verified state.
+10. **The next silence claim belongs to a fresh three-family round.** The repair
+    is not convergence; it must be independently challenged at the unchanged
+    new artifact. Falsifiable: a fresh evaluator finds a material defect on
+    the named bar.
 
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 
