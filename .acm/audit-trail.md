@@ -21441,3 +21441,63 @@ Goal need: not triggered.
 ### Candidate Next Moves
 
 1. Start a fresh three-family Improve relay on this exact commit.
+
+## 2026-11-29 - countable-round-protocol-implementation-complete
+
+- target: make sequential Improve relay and independent silence rounds count
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: countable immutable-artifact protocol implemented
+- delta: changing-checkout review -> commit-pinned Improve relay plus fresh
+  silence lease
+
+### Action
+
+Defined and implemented the protocol in the benchmark contract, Record/Goal
+authority boundary, verifier, parser, helpers, CI, and public claims.
+Sequential models may now make and commit Improve changes on the result of the
+previous model. Those runs count as improvement iterations. Earlier silence
+votes are invalidated by each change.
+
+Fresh three-family silence requires three distinct model-family sessions on the
+same unchanged commit. Exact artifact hash, prompt, skill versions, session
+identity and verdict must be recorded.
+
+Verification: 91 pytest passed, 6 skipped, 39 subtests; 97 unittest cases, 6
+skipped; `verify.py` passed; `git diff --check` passed.
+
+### Prediction comparison
+
+Held. A run is now attributable to an artifact and round, and changing the
+artifact resets the silence lease. This preserves both sequential
+improvement and independent convergence.
+
+### Reflection
+
+[!REALIZATION] The counting unit is the immutable artifact plus a fresh-family
+round, not conversation continuity.
+
+Blind spot: host-level session isolation remains externally asserted.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - checkout/prompt drift invalidated earlier
+  rounds.
+- *About to declare silence:* not fired - evaluators must rerun.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - useful repair runs were not
+  independent silence votes.
+- *Operator explicitly asked:* FIRED.
+
+### Across-trail macro-Hansei
+
+The protocol now separates Improve progress from convergence evidence. Models
+may improve one another sequentially, but silence exists only as a three-family
+lease on one unchanged commit.
+
+Learning freshness: refreshed through this record.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Launch new fresh Opus, GPT and Gemini Improve sessions on this commit.

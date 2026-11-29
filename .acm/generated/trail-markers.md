@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 354 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — discover-current-conversation-evidence
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Replaced the initial legacy-qualified directory phrase with ".acm/sessions/ (including legacy summaries)" in both bullets after that reader result. The second check reported four clear passes and one pass with a caveat about Trail's export destination. Its conclusion explicitly found the READ behavior unambiguous and no new setup requirement; the caveat concerns Trail's separate WRITE convention and does not prohibit reading an existing independent record elsewhere. This is semantic scenario evidence, not an observed host integration or a family-diverse evaluation. The checks cover transcript-only, legacy-only, reconstructed-versus-linked-independent, no-capture, and independently captured sessions records.
+Showing the most recent 60 markers. 355 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — destination-acceptance-requires-authority-evidence
 
@@ -246,6 +242,10 @@ Showing the most recent 60 markers. 354 older marker(s) are in `trail-markers-ar
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] “All three models ran” is not the protocol. The counting object is an immutable artifact plus a fresh-session family round; model continuity is useful for repair, not for independent silence.
 
+## 2026-11-29 — countable-round-protocol-implementation-complete
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The counting unit is the immutable artifact plus a fresh-family round, not conversation continuity.
+
 ---
 
-**60 markers — 39 realisations, 21 reversals**
+**60 markers — 40 realisations, 20 reversals**

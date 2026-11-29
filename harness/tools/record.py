@@ -265,6 +265,7 @@ LOOSE_DATED_HEADING = re.compile(r"^(\d{4}-\d{2}-\d{2})\s*\W+\s*(.+?)\s*$")
 ENTRY_LABEL_HEADING = re.compile(r"^Entry:\s*(.+?)\s*$")
 # Date carried in the entry body when the heading itself lacks one.
 BODY_DATE = re.compile(r"^-\s+(?:\*\*)?[Dd]ate(?:\*\*)?:\s*(\d{4}-\d{2}-\d{2})")
+RECORD_NAME = re.compile(r"^\d{8}T\d{6}Z-[a-z0-9][a-z0-9-]*\.md$")
 META_FIELD = re.compile(r"^-\s+(target|outcome|delta):\s*(.+)$")
 STATE_FIELD = re.compile(
     r"^-\s+(submission-state|acceptance-receipt|projection-state|conflict-state|"

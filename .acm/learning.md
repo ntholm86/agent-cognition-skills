@@ -1,6 +1,6 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `evaluator-round-protocol-completion`,
+_Derived view of the ACS trail through `countable-round-protocol-implementation-complete`,
 last refreshed 2026-11-29 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 

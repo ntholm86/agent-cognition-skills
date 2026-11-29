@@ -1420,6 +1420,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Retiring an evidence-writing mechanism does not retire its readers. The 2026-08-01 decision correctly stopped mandatory agent summaries, but Intent and Destination still asked future runs to recover intent from that old location. The remaining risk lies in reader assumptions about availability and provenance, not only stale paths. A future run can falsify this model by showing readers consistently discover current evidence without explicit source coverage, or by finding the new wording confuses independent capture with reconstructed testimony.
 
+## 2026-09-05 — discover-current-conversation-evidence
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Replaced the initial legacy-qualified directory phrase with ".acm/sessions/ (including legacy summaries)" in both bullets after that reader result. The second check reported four clear passes and one pass with a caveat about Trail's export destination. Its conclusion explicitly found the READ behavior unambiguous and no new setup requirement; the caveat concerns Trail's separate WRITE convention and does not prohibit reading an existing independent record elsewhere. This is semantic scenario evidence, not an observed host integration or a family-diverse evaluation. The checks cover transcript-only, legacy-only, reconstructed-versus-linked-independent, no-capture, and independently captured sessions records.
+
 ---
 
-**354 markers — 313 realisations, 41 reversals**
+**355 markers — 313 realisations, 42 reversals**

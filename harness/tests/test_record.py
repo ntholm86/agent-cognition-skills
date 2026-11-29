@@ -283,8 +283,8 @@ class RecordingTests(MemoryFixture):
 
     def test_record_files_are_parsed_as_isolated_entries(self):
         legacy = None
-        first = self.base / "first.md"
-        second = self.base / "second.md"
+        first = self.base / "20261129T000000Z-first.md"
+        second = self.base / "20261129T000001Z-second.md"
         first.write_text(
             "## 2026-11-29 — first\n\n- target: one\n[!REALIZATION] one\n",
             encoding="utf-8",

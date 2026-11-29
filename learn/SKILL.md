@@ -1,6 +1,6 @@
 ---
 name: learn
-version: 3.3.2
+version: 3.3.3
 description: 'Automatic learning service. Improve or Goal schedules it when accumulated evidence makes the current learning stale; it reads the trail as a single document, forms arc-level claims, and refreshes learning.md without changing the target. Manual invocation remains available for diagnostics or an explicit "how are we doing?" request.'
 argument-hint: 'The target and its trail, and optionally the specific arc-question to answer'
 ---

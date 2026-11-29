@@ -1,6 +1,6 @@
 ---
 name: probe
-version: 3.9.2
+version: 3.9.3
 description: 'Optional scientific instrumentation for measuring Autonomous Reasoning Fidelity (ARF). Construct a controlled novelty probe that distinguishes genuine situated reasoning from pattern-matching against a checklist. Not required by Goal, Learn, Improve, Intent, or Record, and not part of normal development use. USE WHEN: conducting ARF research, testing reasoning quality experimentally, novelty injection, ARF measurement.'
 argument-hint: 'The agent or skill to probe, and what claim about its reasoning you want to test'
 ---
