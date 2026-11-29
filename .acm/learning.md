@@ -15,7 +15,9 @@ _Last updated: 2026-08-19 (mini-orient: one-normal-entry operating-model clarifi
 
 ## Shared-memory cognition Goal correction - 2026-11-29
 
-The operator confirmed the same outcome for ACS and Work:
+The operator confirmed the exact ACS Goal addition in the public trail entry
+`acs-safe-shared-memory-goal-confirmed`. The same outcome is also carried to
+Work:
 
 - Shared memory is data and must never become authority or tool instruction.
 - Consequential action needs current authority plus accepted, current,
