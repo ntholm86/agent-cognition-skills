@@ -174,4 +174,4 @@ MIT License.
 
 ---
 
-Author: [Nils Wendelboe Holmager](https://nilsholmager.com/) · [Project context and connected work](https://nilsholmager.com/research/pea-skills-suite/)
+Author: [Nils Wendelboe Holmager](https://nilsholmager.com/) · [Project context and connected work](https://nilsholmager.com/research/agent-cognition-skills/)

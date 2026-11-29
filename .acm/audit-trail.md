@@ -19956,3 +19956,57 @@ Updated the four scoped files and ran 18 installer tests plus 10 subtests succes
 ### Across-trail macro-Hansei
 
 The repeated residue is now consistently at the rename boundary: historical records are accurate, while current executable output and onboarding text can lag the canonical name. The practical rule is to audit install scripts, status messages, tests, and onboarding docs as one surface whenever project identity changes.
+
+## 2026-11-29 - current-acs-cross-link-audit
+
+- target: ACS public README cross-project links
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code
+- skill: improve
+- outcome: canonical ACS overview link restored
+
+### Interpretation of the ask
+
+The operator asked to finish the SEO, indexing, and cross-project integrity audit after renaming the suite. Historical names and citations remain evidence, while current README destinations must resolve directly to the canonical public overview.
+
+### Examination
+
+The current ACS README contained one stale live link: its project-context footer still pointed to nilsholmager.com's retired `/research/pea-skills-suite/` route. The server preserves that route with a permanent redirect, but source links should name the canonical destination directly. No executable installer or historical evidence required another change.
+
+### Decision
+
+[!DECISION] Replace only the live footer destination with `/research/agent-cognition-skills/`; preserve the historical rename statement and archived citations unchanged.
+
+### Prediction
+
+The README link will match the site's canonical route and require no behavior change or installer update. Trail verification and the existing installer tests will remain green.
+
+### Action
+
+Updated the single current README URL. GitHub repository homepages, nilsholmager structured data, and the public ACS website are updated in their owning repositories. The existing 18 installer tests and 10 subtests passed after the earlier branding sweep; this final link-only edit does not enter installer behavior.
+
+### Reflection
+
+[!REALIZATION] Permanent redirects are recovery infrastructure, not canonical source metadata. Current repositories should point directly to the new address even when the old address still resolves.
+
+Named blind spot: search-engine indexing state is external and cannot be fully inspected without authenticated owner access.
+
+Imagined-reader pushback: leaving the old redirect-compatible link would avoid churn. Counter: keeping stale source URLs prolongs search-engine ambiguity and makes every downstream importer inherit the migration debt.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - this is a second live-name residue after the installer and checkout-name sweep.
+- *About to declare silence:* not fired - a source change was made.
+- *Contradicts prior `[!REALIZATION]`:* not fired - it extends the canonical-source rule to README links.
+- *Operator explicitly asked:* FIRED - the operator asked to complete the indexing and cross-project audit.
+
+### Across-trail macro-Hansei
+
+The rename defect class is now exhausted on current ACS operational surfaces; remaining old-name hits are redirects, asset filenames, historical evidence, or immutable research fixtures.
+
+Learning freshness: current.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Recheck public search-engine results after the canonical sitemap and repository-homepage changes are recrawled.

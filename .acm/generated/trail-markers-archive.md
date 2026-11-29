@@ -1368,6 +1368,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** The README arc has shifted from what the suite claims to how a first reader meets it; order, not wording, is now the unit of change. The iteration-count drift is the hand-maintained-snapshot defect class named on 2026-08-01 and 2026-08-02 recurring for at least the third time. Single-loop correction would bump 370 to 377 by hand; the governing variable is that published surfaces carry hand-maintained counts at all. That is a candidate destination-level policy (mechanically generated count, dated snapshot, or accepted documented staleness), not another artifact patch - surfaced to the operator as the top candidate next move rather than fixed in place.
 
+## 2026-08-20 — readme-one-skill-table-and-count-sync
+
+**[!REALIZATION]** The count is now synchronized across three surfaces by hand for the fifth time, and this entry plus the website entry make the true parser count 293 (380 self-targeted) the moment they are committed - the published 377 is stale by construction at commit time. This is the strongest evidence yet for the deferred destination-level policy: any hand-maintained published number is a snapshot that begins drifting immediately, and the honest fixes are mechanical generation, an explicit as-of convention, or accepted documented staleness. The question stays with the operator.
+
 ---
 
-**341 markers — 301 realisations, 40 reversals**
+**342 markers — 302 realisations, 40 reversals**

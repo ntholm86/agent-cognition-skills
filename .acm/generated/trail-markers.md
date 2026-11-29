@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 341 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — readme-one-skill-table-and-count-sync
-
-**[!REALIZATION]** The count is now synchronized across three surfaces by hand for the fifth time, and this entry plus the website entry make the true parser count 293 (380 self-targeted) the moment they are committed - the published 377 is stale by construction at commit time. This is the strongest evidence yet for the deferred destination-level policy: any hand-maintained published number is a snapshot that begins drifting immediately, and the honest fixes are mechanical generation, an explicit as-of convention, or accepted documented staleness. The question stays with the operator.
+Showing the most recent 60 markers. 342 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — conservative-count-framing-no-overclaim
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 341 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — current-acs-branding-sweep
 
 **[!REALIZATION]** A repository rename is incomplete while its installers still teach the former product name. Operational output is a current public surface, not historical evidence, and must move with the canonical identity.
+
+## 2026-11-29 — current-acs-cross-link-audit
+
+**[!REALIZATION]** Permanent redirects are recovery infrastructure, not canonical source metadata. Current repositories should point directly to the new address even when the old address still resolves.
 
 ---
 
