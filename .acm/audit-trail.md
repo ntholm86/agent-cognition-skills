@@ -21310,3 +21310,55 @@ useful work is fresh review of that unchanged repaired artifact.
 
 1. Launch new Opus, GPT and Gemini Improve sessions on the repaired commit.
 2. Repeat only for remaining material findings.
+
+## 2026-11-29 - evaluator-round-protocol-checkpoint
+
+- target: ACS three-family convergence protocol
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: repeated evaluator sessions -> commit-pinned family-independent rounds
+
+### Interpretation
+
+Make every evaluation round count as valid evidence. A valid round uses one
+unchanged commit, fresh sessions, identical scope, the local Improve skill at
+that commit, and no access to another evaluator's conclusions. Findings count
+as findings; silence counts only when all three independent families report it
+on the same artifact.
+
+### Decision
+
+[!DECISION] Treat any artifact, prompt, skill-version, or checkout change as
+invalidating that round for silence. Keep previous findings as evidence, but
+launch new sessions after each repair commit. The repaired artifact must pass
+targeted checks before evaluators start.
+
+Rejected alternative: ask the same three agents to continue on a new checkout.
+That is useful repair continuity, not fresh independent convergence.
+
+Prediction: each evaluator verdict can be attributed to one exact commit and
+round, duplicate findings can be consolidated without contamination, and a
+future repair cannot retroactively become silence on the older artifact.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - evaluator rounds need explicit artifact
+  and independence boundaries to avoid repeated stale findings.
+- *About to declare silence:* not fired.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* FIRED - the operator asked for a counting
+  protocol.
+
+### Across-trail macro-Hansei
+
+Silence is a property of one immutable artifact and one independent round.
+The defect was procedural: useful evaluator findings were mixed with sessions
+whose checkout or prompt changed. Counting requires commit-pinned evaluation
+and an explicit reset after every repair.
+
+### Candidate Next Moves
+
+1. Close remaining executable evaluator findings.
+2. Commit one baseline for the next fresh three-family round.
