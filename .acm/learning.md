@@ -13,6 +13,22 @@ and the operator confirmation of the complete durable synthesis.
 
 _Last updated: 2026-08-19 (mini-orient: one-normal-entry operating-model clarification)_
 
+## Shared-memory cognition Goal correction - 2026-11-29
+
+The operator confirmed the same outcome for ACS and Work:
+
+- Shared memory is data and must never become authority or tool instruction.
+- Consequential action needs current authority plus accepted, current,
+  available memory state.
+- Stale, conflicting, incomplete-policy, and unavailable-retention candidates
+  are degraded evidence, not trusted action context.
+- Acceptance states are visible and policy fields are never invented.
+- ACS may use richer orchestration; Work must preserve the same invariant with
+  one lightweight route.
+
+The Goal states the destination. Improve still chooses the implementation
+route.
+
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 
 The operator resolved the Goal's open question about the Active/Passive/Triggered taxonomy: it hides a false distinction for normal use. **Improve is the sole normal entry point.** Intent, Trail, Goal, and Orient are one automatic chain under Improve's orchestration; Goal may schedule Orient after a material direction change. Probe remains a separately invoked entry point only for controlled ARF research.

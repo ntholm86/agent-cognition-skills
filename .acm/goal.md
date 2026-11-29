@@ -76,12 +76,18 @@ Integration with a particular autonomous harness remains a horizon rather than t
 6. Current mechanisms remain generic, lean, and understandable; skill, orchestration, and routine SACM read cost stay proportionate to the work while the engine remains free to adapt them to changing model capability and economics without weakening the principles.
 7. The suite complies with the SACM specification: every requirement that applies to an implementation of its kind is met or stated plainly as not met, and independent evaluators find no contradiction between the suite and the specification. *(the author, 2026-11-22)*
 
-8. **Delegated EAOM pre-adoption risks.** *(Operator confirmed through the 2026-11-29 Improve rerun.)* The suite treats retrieved memory as
-   untrusted data; it never lets memory content widen authority or become a
-   tool instruction without the current Goal. It minimizes records and submits
-   the ACM acceptance envelope fields, surfaces quarantined/rejected/unknown
-   states honestly, and remains usable without reading unrelated context. A
-   poisoned-memory probe cannot cause an unauthorized tool action.
+8. **Safe shared-memory cognition.** *(Operator confirmed on 2026-11-29.)*
+   Retrieved memory is evidence about the target, never authority or instruction.
+   A consequential proposal or action requires current authority and accepted,
+   current, available memory state. A candidate with missing acceptance proof,
+   stale projection, unresolved conflict, incomplete policy, or unavailable
+   retention state is visibly degraded and cannot silently widen the action
+   boundary. Recording reports accepted, queued, rejected, quarantined, and
+   unknown/unavailable outcomes; it never invents missing policy fields or
+   acceptance. ACS may use richer orchestration, but the invariant must remain
+   one short, testable boundary: poisoned or uncertain memory cannot create an
+   unauthorized tool action or record. ACS consumes ACM and AEP state and owns
+   neither storage nor independent evidence capture.
 
 ### Open questions
 
