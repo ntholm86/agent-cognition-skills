@@ -1,6 +1,6 @@
 ---
 name: record
-version: 3.8.0
+version: 3.9.0
 description: 'Automatic egress service for substantive work. Writes a structured record in the bound ACM scope (a new file in records/; legacy in-repo .acm/audit-trail.md is appended) — the interpretation, examination, decisions, actions, and reflection. Goal, Improve, Learn, and Probe apply Record automatically; the operator should never need to invoke it separately. Direct use remains available for consequential work outside those workflows and independent-writer mode.'
 argument-hint: 'The target being worked on (repo, file, system) — used to populate the record header'
 ---

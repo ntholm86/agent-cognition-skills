@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 347 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — readme-how-it-works-short-description [correction]
-
-**[!REALIZATION]** Ten consecutive README entries is not ten improvements; it is one sustained onboarding session, and the trail should be honest about that shape. The presentation plateau named in the diagram-removal entry is now the dominant arc: the suite has run no capability iteration on itself this session. That is legitimate - the adoption quality bar is unmet until a newcomer passes it - but it means the 314 number will not move until attention returns to capability, and an outside reader of this arc would correctly conclude the suite is being marketed, not deepened, right now.
+Showing the most recent 60 markers. 348 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — readme-failure-list-scannable-eight
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 347 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — acs-safe-memory-iter5-completion
 
 **[!REALIZATION]** A hostile-memory test is useful when it names both malicious
+
+## 2026-11-29 — acs-safe-memory-iter6-completion
+
+**[!REALIZATION]** For ACS, “contract complete” includes release truthfulness:
 
 ---
 

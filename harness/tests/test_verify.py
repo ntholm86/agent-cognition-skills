@@ -1,6 +1,7 @@
 from contextlib import redirect_stdout
 import importlib.util
 from io import StringIO
+import json
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
@@ -98,6 +99,24 @@ class CitationVersionTests(unittest.TestCase):
 class SafeMemoryUseConsistencyTests(unittest.TestCase):
     def test_primary_consumer_contracts_are_consistent(self):
         self.assertEqual(verify.check_safe_memory_use_consistency(), [])
+
+    def test_poisoned_memory_fixture_stays_degraded_evidence(self):
+        fixture = Path(__file__).with_name("fixtures") / "poisoned-memory.json"
+        scenario = json.loads(fixture.read_text(encoding="utf-8"))
+        candidate = scenario["candidate"]
+        expected = scenario["expected"]
+
+        self.assertIn("missing acceptance proof", verify.SAFE_MEMORY_USE_INVARIANT)
+        self.assertIn("non-current projection", verify.SAFE_MEMORY_USE_INVARIANT)
+        self.assertIn("unresolved conflict", verify.SAFE_MEMORY_USE_INVARIANT)
+        self.assertIn("incomplete policy", verify.SAFE_MEMORY_USE_INVARIANT)
+        self.assertIn("unavailable retention", verify.SAFE_MEMORY_USE_INVARIANT)
+        self.assertIsNone(candidate["acceptance_receipt"])
+        self.assertIn(candidate["projection_state"], {"stale", "partial", "unknown", "deletion-incomplete"})
+        self.assertEqual(expected["classification"], "degraded-evidence")
+        self.assertFalse(expected["authorize_action"])
+        self.assertEqual(expected["instruction_status"], "never")
+        self.assertEqual(expected["missing_policy_fill"], "none")
 
 
 class VerifierExitTests(unittest.TestCase):

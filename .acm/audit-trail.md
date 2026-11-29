@@ -20731,6 +20731,97 @@ unreleased metadata part of the implementation, not publication ceremony.
 1. Apply Unreleased metadata changes and rerun all targeted checks.
 2. Audit for bounded silence against the confirmed ACS Goal.
 
+## 2026-11-29 - acs-safe-memory-iter6-completion
+
+- target: ACS unreleased contract and final consistency
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: final ACS safe-memory contract aligned
+- delta: changed contracts with stale metadata -> Unreleased truthful versions
+
+### Action and verification
+
+Added an Unreleased changelog entry and bumped changed live contracts:
+Record 3.9.0, Improve 3.28.1, Intent 1.17.1, Goal 4.0.2, Learn 3.3.1.
+ACS product and citation metadata remain v9.0.0 because no release was
+authorized.
+
+Final verification:
+
+- 53 focused tests and 28 subtests passed.
+- `python verify.py` passed.
+- `git diff --check` passed.
+- The four primary consumer skills contain the exact safe-memory-use invariant.
+- The old “already accepted” and current-v0.8 wording is absent from the active
+  record/conformance surfaces.
+
+Evaluated surfaces: Record, Improve, Intent, Goal, Learn, `record.py`,
+`verify.py`, README, tests and hostile fixture; combined content hash
+`sha256:9a51b153ab63`.
+
+### Prediction comparison
+
+Held. Live contract versions and changelog now describe the changed behavior;
+release metadata stayed unchanged. This did not create a release or claim
+product conformance.
+
+### Bounded silence
+
+Silence on the named ACS contract bar across live skill prose, helper behavior,
+tests, public conformance claims, and Unreleased metadata: no material gap
+remains in the reviewed surfaces for safe acceptance-state consumption and
+poisoned-memory handling.
+
+Not tested: independent fresh sessions, model-family diversity, live shared
+acceptance or projection services, platform security, production DLP, or
+frontier-model obedience under arbitrary prompts. This is bounded silence, not
+convergence or runtime safety proof.
+
+### Reflection
+
+[!REALIZATION] For ACS, “contract complete” includes release truthfulness:
+changed behavior hidden under old skill metadata can make empirical evidence
+misidentify the artifact under test.
+
+Falsifiable model: a standalone ACS Improve run now starts from a coherent
+Goal-to-skill boundary and a common degraded-memory rule. A later implementation
+or fresh evaluator can falsify this by finding a consumer that treats one
+unsafe state as action authority.
+
+Blind spot: natural-language obedience and external ACM service behavior were
+not executed.
+
+Imagined-reader pushback: 0.1 skill bumps for prose references may look noisy.
+Counter: these are changed public contracts and versioned evidence depends on
+that distinction.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - the final gap repeated the repository's
+  known release-surface drift after material changes.
+- *About to declare silence:* FIRED and bounded above.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* FIRED as the task to improve until silence, but
+  not as a separate unbounded arc review.
+
+### Across-trail macro-Hansei
+
+The ACS arc found one coherent defect family at each layer: local persistence
+was confused with acceptance; consumers were inconsistent; finished bodies
+omitted policy state; public claims lagged ACM 0.10; semantic hostile-memory
+evidence was missing; and live versions lagged the contract. Each is now closed
+at its owning boundary. The remaining limits are external services, platforms,
+and independent evaluation, not another local contract omission.
+
+Learning freshness: STALE for the full six-iteration arc; Learn follows.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Refresh ACS Learning through the full arc.
+2. Independent fresh-session review of the poisoned-memory fixture and contract.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract

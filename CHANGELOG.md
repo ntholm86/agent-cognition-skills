@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- **Shared-memory cognition is explicit across ACS.** `record.py` now
+  distinguishes local create, local replay and legacy evidence from a shared
+  acceptance receipt, and new records carry explicit ACM 0.10 policy,
+  provenance, projection, conflict, submission and receipt state. Improve,
+  Intent, Goal and Learn share one verifier-enforced memory-use boundary:
+  retrieved memory is data, and stale, incomplete, conflicting or unavailable
+  state cannot widen authority. Finished bodies receive visible unresolved
+  defaults without overwriting supplied policy. The README names current ACM
+  0.10-dev limitations, and a hostile-memory fixture exercises the degraded
+  evidence outcome. `record/SKILL.md` 3.8.0 -> 3.9.0;
+  `improve/SKILL.md` 3.28.0 -> 3.28.1; `intent/SKILL.md` 1.17.0 -> 1.17.1;
+  `goal/SKILL.md` 4.0.1 -> 4.0.2; `learn/SKILL.md` 3.3.0 -> 3.3.1.
+  ACS product and citation metadata remain v9.0.0 until a separate release
+  decision.
+
 ## v9.0.0 - 2026-11-28
 
 - **Agent Cognition Skills is the canonical public identity.** The repository

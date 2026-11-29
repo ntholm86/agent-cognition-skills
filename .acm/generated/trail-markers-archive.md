@@ -1392,6 +1392,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REVERSAL]** The lifecycle diagram was added and removed within the same session. The reversible-cost discipline held (one clean insertion, one clean removal), but the arc shows a draft-approve-render loop that could have checkpointed visually earlier. Reusable lesson: for visual artifacts, render and show before proposing, not after - the local mermaid-cli pipeline now makes that cheap.
 
+## 2026-08-20 — readme-how-it-works-short-description [correction]
+
+**[!REALIZATION]** Ten consecutive README entries is not ten improvements; it is one sustained onboarding session, and the trail should be honest about that shape. The presentation plateau named in the diagram-removal entry is now the dominant arc: the suite has run no capability iteration on itself this session. That is legitimate - the adoption quality bar is unmet until a newcomer passes it - but it means the 314 number will not move until attention returns to capability, and an outside reader of this arc would correctly conclude the suite is being marketed, not deepened, right now.
+
 ---
 
-**347 markers — 306 realisations, 41 reversals**
+**348 markers — 307 realisations, 41 reversals**
