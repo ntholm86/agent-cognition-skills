@@ -21362,3 +21362,82 @@ and an explicit reset after every repair.
 
 1. Close remaining executable evaluator findings.
 2. Commit one baseline for the next fresh three-family round.
+
+## 2026-11-29 - evaluator-round-protocol-completion
+
+- target: ACS three-family convergence protocol and evaluator-counted repairs
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: commit-pinned Improve relay protocol established
+- delta: changing-checkout evaluator sessions -> counted immutable-artifact rounds
+- completes: evaluator-round-protocol-checkpoint
+
+### Action
+
+Defined two different evidence products:
+
+1. A writable sequential Improve relay: each model reads the latest local
+   skills, may change and commit, and the next model receives that artifact.
+2. A convergence silence lease: fresh three-family sessions on one unchanged
+   commit. A change by any model invalidates earlier silence, even though the
+   changing run still counts as a real Improve iteration.
+
+The public benchmark rules now require exact commit, prompt, skill versions,
+fresh sessions, independent evaluator communication boundaries, and a reset
+after each repair.
+
+Also closed the remaining executable findings with isolated record parsing,
+safe state classification, full multi-line/fenced marker handling, receipt
+truth, current authority/evidence gating, staged/committed append checks,
+root test scoping, historical convergence wording, BOM-safe UTF-8, and
+record-level evidence fidelity.
+
+Verification:
+
+- Full pytest suite passed.
+- Unit/integration suite passed.
+- `verify.py` passed.
+- Current `learning.md` source revision refreshed through this completion.
+
+### Prediction comparison
+
+Held. Evaluator sessions can now be attributed to exact commits and later
+skill changes cannot retroactively alter the counted artifact. Sequential
+repair sessions count as Improve runs, while only unchanged three-family
+silence counts toward replication.
+
+### Reflection
+
+[!REALIZATION] “All three models ran” is not the protocol. The counting
+object is an immutable artifact plus a fresh-session family round; model
+continuity is useful for repair, not for independent silence.
+
+Blind spot: the verifier can enforce artifact and record boundaries but cannot
+prove the hosting platform kept evaluators isolated from unseen external
+context.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - prior rounds changed checkout or prompt
+  while evaluators were running.
+- *About to declare silence:* not fired - a new fresh round must run on this
+  completion commit.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - prior local repair sessions
+  were useful but were not independent silence votes.
+- *Operator explicitly asked:* FIRED - the operator requested that every run
+  count properly.
+
+### Across-trail macro-Hansei
+
+The loop now separates three claims: Improve progress, repaired artifact
+quality, and convergence lease. That separation prevents a later fix from
+being mistaken as silence continuity and preserves the operator's intent
+that models may improve one another sequentially.
+
+Learning freshness: refreshed through this completion.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Start a fresh three-family Improve relay on this exact commit.

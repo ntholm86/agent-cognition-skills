@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 353 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — discover-current-conversation-evidence
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Retiring an evidence-writing mechanism does not retire its readers. The 2026-08-01 decision correctly stopped mandatory agent summaries, but Intent and Destination still asked future runs to recover intent from that old location. The remaining risk lies in reader assumptions about availability and provenance, not only stale paths. A future run can falsify this model by showing readers consistently discover current evidence without explicit source coverage, or by finding the new wording confuses independent capture with reconstructed testimony.
+Showing the most recent 60 markers. 354 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — discover-current-conversation-evidence
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 353 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — learn-acs-three-family-repair-arc
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] “Real silence” is a lease on an unchanged artifact from fresh independent evaluators. The authoring side may repair findings and rerun checks, but cannot count its own repair completion toward that lease.
+
+## 2026-11-29 — evaluator-round-protocol-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] “All three models ran” is not the protocol. The counting object is an immutable artifact plus a fresh-session family round; model continuity is useful for repair, not for independent silence.
 
 ---
 

@@ -9,10 +9,49 @@ This file is the public surface for replication evidence. It defines benchmarks,
 A benchmark run counts as replication evidence only if all conditions are met:
 
 1. Fresh session (no prior evaluator context in the same chat/thread).
-2. Evaluator family recorded (for example: Claude, GPT, Gemini).
-3. Target and task are the same benchmark ID and acceptance criteria.
-4. record is appended with outcome, delta, and session-file link.
-5. At least one additional evaluator family reruns the same benchmark before the result is marked **Replicated**.
+2. One unchanged artifact identity is recorded: commit SHA, exact prompt, and
+   local skill versions read. A checkout, prompt, Goal, or skill change invalidates
+   that round for silence.
+3. Evaluators do not read or message each other, and none inherits repair context
+   from another evaluator in the same round.
+4. Evaluator family and a session identifier are recorded (for example: Claude,
+   GPT, Gemini).
+5. Target and task are the same benchmark ID and acceptance criteria.
+6. The evaluator runs the local Improve contract and returns structured material
+   findings or bounded silence. A review-only method does not count.
+7. A record is appended with outcome, delta, artifact SHA, prompt hash/identifier,
+   skill versions, model family and session link/reference.
+8. Material findings invalidate silence for that artifact. Repair is performed
+   and committed separately.
+9. The next convergence round starts with new fresh sessions on the new
+   unchanged commit; continuing the old sessions is useful repair context but
+   is not independent evidence.
+10. At least three distinct evaluator families must independently report
+    silence on the same repaired artifact before the result is marked
+    **Replicated**.
+
+## Improvement relay and silence lease
+
+The full loop supports a writable model relay:
+
+1. A model runs the repository's Improve contract and may checkpoint, change,
+   verify, record, Learn and commit.
+2. The next model starts a fresh session on that exact resulting commit and
+   reads the updated local skills. Its run counts as a new Improve iteration.
+3. If it changes the artifact, all earlier silence claims on the previous
+   revision are invalidated and the relay continues.
+4. When a model reports silence, keep the commit unchanged. If the next model
+   also reports silence and then the third distinct family reports silence, the
+   three evaluations count because the final artifact identity is unchanged.
+5. If any evaluator changes the artifact, that evaluator's completion resets
+   the round, and another three-family silence sequence is required.
+6. Findings are not counted again as new silence failures once the repair
+   commit closes them. A later report of the same issue must reproduce an
+   actual remaining bypass or stale surface on the current commit.
+
+This separates useful sequential improvement from independent convergence:
+repair runs may inherit the artifact, but no silence vote may silently inherit
+a different revision.
 
 ## Historical-Era Policy
 

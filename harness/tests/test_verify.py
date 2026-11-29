@@ -32,6 +32,7 @@ BLOCKING_CHECKS = (
     "check_trigger_evaluation",
     "check_derived_artifact_freshness",
     "check_citation_version",
+    "check_learning_source_freshness",
 )
 
 

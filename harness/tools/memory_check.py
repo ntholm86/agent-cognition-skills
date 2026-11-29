@@ -226,9 +226,18 @@ def acknowledged_overrides(root: Path) -> set[str]:
         fields = dict(FIELD.findall(head))
         if fields.get("submission-state", "").strip() in {"rejected", "quarantined"}:
             continue
-        if "accepted" == fields.get("submission-state", "").strip() and not fields.get("acceptance-receipt"):
+        submission = fields.get("submission-state", "").strip()
+        receipt = fields.get("acceptance-receipt", "").strip()
+        if submission == "accepted" and (
+            not receipt
+            or receipt in {"unknown", "unknown/unavailable", "none", "TODO"}
+            or receipt.startswith("TODO ")
+        ):
             continue
         if text.count("[!DECISION]") == 0 and "outcome:" not in head:
+            continue
+        authority = fields.get("authority", "").strip().lower()
+        if not authority or "operator" not in authority and "author" not in authority:
             continue
         for value in re.findall(r"^-\s+overrides:\s*(.*)$", head, re.M):
             found.update(c.lower() for c in re.findall(r"[0-9a-fA-F]{7,40}", value))

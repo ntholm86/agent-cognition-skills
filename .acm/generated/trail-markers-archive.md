@@ -1416,6 +1416,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Self-targeting evaluations systematically under-detect target-agnosticity defects in the automatic services, because the evaluator's own repo is the one environment where repo-specific instructions succeed. Orient 1b was executable here for four months and would have failed on the first external target that reached an automatic Orient. Cold reads of the contracts should ask, for every command or file the contract names, "does this exist on a target that is not this repository?" - a question the Purpose lens already contains once the target's purpose is understood as generic, and one the previous evaluators did not ask of Orient.
 
+## 2026-09-05 — discover-current-conversation-evidence
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Retiring an evidence-writing mechanism does not retire its readers. The 2026-08-01 decision correctly stopped mandatory agent summaries, but Intent and Destination still asked future runs to recover intent from that old location. The remaining risk lies in reader assumptions about availability and provenance, not only stale paths. A future run can falsify this model by showing readers consistently discover current evidence without explicit source coverage, or by finding the new wording confuses independent capture with reconstructed testimony.
+
 ---
 
-**353 markers — 312 realisations, 41 reversals**
+**354 markers — 313 realisations, 41 reversals**

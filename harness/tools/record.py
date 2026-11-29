@@ -423,6 +423,19 @@ def _read_sources() -> str:
     return "\n".join(part if part.endswith("\n") else part + "\n" for part in parts)
 
 
+def _parse_sources() -> list[dict]:
+    """Parse legacy and bound records without allowing one file to merge into another."""
+    entries: list[dict] = []
+    if LOG.exists():
+        entries.extend(_parse_entries(_safe_read_log()))
+    for path in _record_files():
+        parsed = _parse_entries(_read_text(path))
+        if RECORD_NAME.match(path.name) and len(parsed) != 1:
+            raise RuntimeError(f"{path} must contain exactly one canonical record entry")
+        entries.extend(parsed)
+    return entries
+
+
 def _source_label() -> str:
     if TARGET is None or not TARGET.records:
         return "`.acm/audit-trail.md`"
@@ -539,7 +552,15 @@ def _new_record(args: argparse.Namespace) -> int:
     slug = _slugify(args.slug)
     body = None
     if args.body_file:
-        body = sys.stdin.read() if args.body_file == "-" else _read_text(Path(args.body_file))
+        if args.body_file == "-":
+            raw = sys.stdin.buffer.read()
+            try:
+                body = raw.decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                print(f"ERROR: --body-file - must be UTF-8 ({exc})", file=sys.stderr)
+                return 1
+        else:
+            body = _read_text(Path(args.body_file))
     mandate = _mandate_hash(TARGET.acm, res.memory)
     scope = TARGET.acm.relative_to(res.memory).as_posix()
     if not (TARGET.acm / "records").resolve().is_relative_to(res.memory.resolve()):
@@ -790,8 +811,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     if not _sources_exist():
         return _missing_sources()
 
-    text = _read_sources()
-    entries = _parse_entries(text)
+    entries = _parse_sources()
 
     if not entries:
         print("(no entries in .acm/audit-trail.md)")
@@ -886,8 +906,7 @@ def _render_markers(entries: list[dict], markdown: bool) -> str:
 def cmd_markers(args: argparse.Namespace) -> int:
     if not _sources_exist():
         return _missing_sources()
-    text = _read_sources()
-    entries = _parse_entries(text)
+    entries = _parse_sources()
     write = getattr(args, "write", False)
     if write:
         items: list[tuple[str, str, str, str]] = []
@@ -924,7 +943,7 @@ def cmd_summary(_args: argparse.Namespace) -> int:
     if not _sources_exist():
         return _missing_sources()
     text = _read_sources()
-    parsed = _parse_entries(text)
+    parsed = _parse_sources()
     visible = [entry for entry in parsed if not _entry_is_excluded(entry)]
     if not visible:
         print("(no usable records; all entries are rejected, quarantined or unavailable)")

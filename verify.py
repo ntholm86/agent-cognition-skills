@@ -311,54 +311,70 @@ def check_legacy_trail_append_only() -> list[str]:
         return []
     failures: list[str] = []
     try:
-        relative = ".acm/audit-trail.md"
         head = subprocess.run(
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
             capture_output=True, text=True, check=True,
         ).stdout.strip()
-        staged = subprocess.run(
-            ["git", "-C", str(ROOT), "show", f":{relative}"],
-            capture_output=True,
-            check=True,
-        ).stdout
-        committed = subprocess.run(
-            ["git", "-C", str(ROOT), "show", f"{head}:{relative}"],
-            capture_output=True,
-            check=True,
-        ).stdout
-        committed_text = committed.decode("utf-8", errors="replace").replace("\r\n", "\n")
-        current_text = (ROOT / relative).read_text(
-            encoding="utf-8", errors="replace"
-        ).replace("\r\n", "\n")
-        staged_text = staged.decode("utf-8", errors="replace").replace("\r\n", "\n")
-        if not current_text.startswith(committed_text):
-            failures.append(
-                ".acm/audit-trail.md is not an append-only extension of the committed trail; "
-                "never splice or reorder legacy entries"
-            )
-        if not staged_text.startswith(committed_text):
-            failures.append(
-                "staged .acm/audit-trail.md is not an append-only extension of HEAD"
-            )
         anchor = "675ca36e9c381ad274d60ea656061f348502f987"
-        commits = subprocess.run(
-            ["git", "-C", str(ROOT), "rev-list", "--reverse", f"{anchor}..{head}", "--", relative],
-            capture_output=True, text=True, check=True,
-        ).stdout.splitlines()
-        previous = subprocess.run(
-            ["git", "-C", str(ROOT), "show", f"{anchor}:{relative}"],
-            capture_output=True, check=True,
-        ).stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
-        for commit in commits:
-            changed = subprocess.run(
-                ["git", "-C", str(ROOT), "show", f"{commit}:{relative}"],
+        trails = sorted(LEGACY_SCOPE.rglob("audit-trail.md"))
+        for trail in trails:
+            relative = trail.relative_to(ROOT).as_posix()
+            committed_result = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f"{head}:{relative}"],
                 capture_output=True, check=True,
-            ).stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
-            if not changed.startswith(previous):
+            )
+            committed_text = committed_result.stdout.decode(
+                "utf-8", errors="replace"
+            ).replace("\r\n", "\n")
+            current_text = trail.read_text(
+                encoding="utf-8", errors="replace"
+            ).replace("\r\n", "\n")
+            if not current_text.startswith(committed_text):
                 failures.append(
-                    f"{commit[:7]} changed .acm/audit-trail.md before prior EOF"
+                    f"{relative} is not an append-only extension of the committed trail; "
+                    "never splice or reorder legacy entries"
                 )
-            previous = changed
+            staged_result = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f":{relative}"],
+                capture_output=True, check=False,
+            )
+            if staged_result.returncode == 0:
+                staged_text = staged_result.stdout.decode(
+                    "utf-8", errors="replace"
+                ).replace("\r\n", "\n")
+                if not staged_text.startswith(committed_text):
+                    failures.append(
+                        f"staged {relative} is not an append-only extension of HEAD"
+                    )
+
+            commits = subprocess.run(
+                ["git", "-C", str(ROOT), "rev-list", "--reverse", f"{anchor}..{head}", "--", relative],
+                capture_output=True, text=True, check=False,
+            ).stdout.splitlines()
+            anchor_result = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f"{anchor}:{relative}"],
+                capture_output=True, check=False,
+            )
+            if anchor_result.returncode != 0:
+                continue
+            previous = anchor_result.stdout.decode(
+                "utf-8", errors="replace"
+            ).replace("\r\n", "\n")
+            for commit in commits:
+                changed_result = subprocess.run(
+                    ["git", "-C", str(ROOT), "show", f"{commit}:{relative}"],
+                    capture_output=True, check=False,
+                )
+                if changed_result.returncode != 0:
+                    continue
+                changed = changed_result.stdout.decode(
+                    "utf-8", errors="replace"
+                ).replace("\r\n", "\n")
+                if not changed.startswith(previous):
+                    failures.append(
+                        f"{commit[:7]} changed {relative} before prior EOF"
+                    )
+                previous = changed
     except (OSError, subprocess.CalledProcessError):
         pass
     return failures
@@ -827,6 +843,27 @@ def check_derived_artifact_freshness() -> list[str]:
         failures.append(f"stale derived artifact generated/trail-markers-archive.md is older than the trail — {rerun}")
     return failures
 
+
+def check_learning_source_freshness() -> list[str]:
+    failures: list[str] = []
+    if SCOPE is None:
+        return failures
+    learning = SCOPE / "learning.md"
+    if not learning.is_file():
+        return failures
+    entries = _parse_entries(_trail_text())
+    if not entries:
+        return failures
+    latest_slug = entries[-1][1]
+    header = "\n".join(learning.read_text(encoding="utf-8", errors="replace").splitlines()[:8])
+    if latest_slug not in header:
+        failures.append(
+            f".acm/learning.md does not name the latest trail entry '{latest_slug}' in its source header"
+        )
+    if "derived view" not in header.lower():
+        failures.append(".acm/learning.md is not labelled as a derived view")
+    return failures
+
 def check_reversal_honesty_gate() -> list[str]:
     """Return review warnings for unmarked lexical cues, not proven reversals."""
     failures: list[str] = []
@@ -879,6 +916,9 @@ def check_session_files() -> list[str]:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     all_failures: list[str] = []
     if SCOPE is None:
         print(f"NOTE - no memory scope for this clone ({SCOPE_NOTE}); the trail checks are skipped.")
@@ -897,6 +937,7 @@ def main() -> int:
     all_failures.extend(check_trigger_evaluation())
     reversal_warnings = check_reversal_honesty_gate()
     all_failures.extend(check_derived_artifact_freshness())
+    all_failures.extend(check_learning_source_freshness())
     all_failures.extend(check_citation_version())
 
     if reversal_warnings:

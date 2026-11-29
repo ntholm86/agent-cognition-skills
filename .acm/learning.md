@@ -1,6 +1,6 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `acs-convergence-repair-completion`,
+_Derived view of the ACS trail through `evaluator-round-protocol-completion`,
 last refreshed 2026-11-29 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 
@@ -90,6 +90,12 @@ GPT-6.2 Sol and Gemini 4 Carbon on commit
     is not convergence; it must be independently challenged at the unchanged
     new artifact. Falsifiable: a fresh evaluator finds a material defect on
     the named bar.
+11. **Sequential improvement and independent silence are different evidence.**
+    A model may receive the previous model's committed artifact and make a real
+    Improve change. That run counts for progress. For silence, the final three
+    fresh families must evaluate the same unchanged commit; a later change
+    invalidates earlier silence votes. Falsifiable: a run is labeled a silence
+    vote after its artifact changes.
 
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 

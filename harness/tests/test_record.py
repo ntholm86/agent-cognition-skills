@@ -226,6 +226,22 @@ class RecordingTests(MemoryFixture):
         self.assertIn("cannot self-declare submission-state: accepted", result.stderr)
         self.assertEqual(list((memory / "repositories" / "work").glob("records/*.md")), [])
 
+    def test_finished_body_cannot_hide_accepted_after_blank_line(self):
+        work, root = self.work_repo("work")
+        memory = self.memory_repo("memory", {"work": root})
+        self.register(memory)
+        body = self.base / "hidden-accepted.md"
+        body.write_text(
+            "## 2026-11-23 — hidden\n\n"
+            "- target: t\n\n"
+            "- submission-state: accepted\n"
+            "- acceptance-receipt: forged-123\n",
+            encoding="utf-8",
+        )
+        result = self.run_record(work, "new", "--slug", "hidden", "--body-file", str(body))
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("cannot self-declare submission-state: accepted", result.stderr)
+
     def test_derived_markers_preserve_multiline_and_tag_degraded_state(self):
         text = (
             "## 2026-11-29 — degraded\n\n"
@@ -264,6 +280,27 @@ class RecordingTests(MemoryFixture):
         rendered = record._render_markers(record._parse_entries(text), markdown=True)
         self.assertNotIn("hidden rejected", rendered)
         self.assertNotIn("hidden quarantined", rendered)
+
+    def test_record_files_are_parsed_as_isolated_entries(self):
+        legacy = None
+        first = self.base / "first.md"
+        second = self.base / "second.md"
+        first.write_text(
+            "## 2026-11-29 — first\n\n- target: one\n[!REALIZATION] one\n",
+            encoding="utf-8",
+        )
+        second.write_text(
+            "# not a canonical entry\n\n- target: two\n"
+            "[!REALIZATION] two\n",
+            encoding="utf-8",
+        )
+        original_records = record._record_files
+        record._record_files = lambda: [first, second]
+        try:
+            with self.assertRaises(RuntimeError):
+                record._parse_sources()
+        finally:
+            record._record_files = original_records
 
     def test_a_finished_body_that_names_another_identifier_is_refused(self):
         work, root = self.work_repo("work")
