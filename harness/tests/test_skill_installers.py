@@ -52,7 +52,7 @@ class SkillInstallerCases:
         for skill in expected:
             self.assertEqual((self.target / skill / "SKILL.md").read_bytes(),
                              (self.source / skill / "SKILL.md").read_bytes())
-        self.assertIn("Installed PEA skills", result.stdout)
+        self.assertIn("Installed Agent Cognition Skills", result.stdout)
 
     def test_complete_operational_bundle_without_optional_files(self):
         self.assert_success()
@@ -112,7 +112,7 @@ class SkillInstallerCases:
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("missing required skill file", (result.stdout + result.stderr).lower())
                     self.assertFalse(self.target.exists())
-                    self.assertNotIn("Installed PEA skills", result.stdout)
+                    self.assertNotIn("Installed Agent Cognition Skills", result.stdout)
                 finally:
                     hidden.rename(original)
 

@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 340 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — readme-how-model-works-before-iteration-proof
-
-**[!REALIZATION]** The README arc has shifted from what the suite claims to how a first reader meets it; order, not wording, is now the unit of change. The iteration-count drift is the hand-maintained-snapshot defect class named on 2026-08-01 and 2026-08-02 recurring for at least the third time. Single-loop correction would bump 370 to 377 by hand; the governing variable is that published surfaces carry hand-maintained counts at all. That is a candidate destination-level policy (mechanically generated count, dated snapshot, or accepted documented staleness), not another artifact patch - surfaced to the operator as the top candidate next move rather than fixed in place.
+Showing the most recent 60 markers. 341 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — readme-one-skill-table-and-count-sync
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 340 older marker(s) are in `trail-markers-ar
 ## 2026-11-28 — acs-v9.0.0-release-1-completion
 
 **[!REVERSAL]** The first checkpoint commit omitted its four trigger-evaluation lines. The verifier caught this before release; the missing lines were appended to the still-current checkpoint entry, generated markers were refreshed, and verification reran before tagging.
+
+## 2026-11-29 — current-acs-branding-sweep
+
+**[!REALIZATION]** A repository rename is incomplete while its installers still teach the former product name. Operational output is a current public surface, not historical evidence, and must move with the canonical identity.
 
 ---
 

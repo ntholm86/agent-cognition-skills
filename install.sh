@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — copy PEA skills into a Copilot skills directory.
+# install.sh — copy Agent Cognition Skills into a Copilot skills directory.
 #
 # Usage:
 #   bash install.sh [target-dir] [--research]
@@ -76,7 +76,7 @@ if [ -f "$SRC/PRINCIPLES.md" ]; then
 fi
 
 echo ""
-echo "Installed PEA skills to: $DST"
+echo "Installed Agent Cognition Skills to: $DST"
 echo "Action: Run (/improve)"
 echo "Automatic: intent before work; record afterward; goal and learning when evidence requires them"
 if [ "$RESEARCH" -eq 1 ]; then

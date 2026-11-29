@@ -27,7 +27,7 @@ The operator workflow is **Run Improve**. Intent interprets each prompt, Record 
 
 ## Set up a memory and make a first record
 
-`<acs>` is your checkout of `agent-cognition-skills`. Memory is a repository of its own, never a folder in your code. Until the repository rename takes place, the checkout may still have the older `principles-of-earned-autonomy-skills-suite` folder name; the placeholder works with either path.
+`<acs>` is your checkout of `agent-cognition-skills`. Memory is a repository of its own, never a folder in your code.
 
 ```
 git init <memory-folder>

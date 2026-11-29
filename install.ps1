@@ -1,4 +1,4 @@
-# install.ps1 — copy PEA skills into a Copilot skills directory.
+# install.ps1 — copy Agent Cognition Skills into a Copilot skills directory.
 #
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 [-Target <path>] [-Research]
@@ -64,7 +64,7 @@ if (Test-Path $principles) {
 }
 
 Write-Host ""
-Write-Host "Installed PEA skills to: $Target"
+Write-Host "Installed Agent Cognition Skills to: $Target"
 Write-Host "Action: Run (/improve)"
 Write-Host "Automatic: intent before work; record afterward; goal and learning when evidence requires them"
 if ($Research) {

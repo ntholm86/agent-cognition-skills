@@ -19919,3 +19919,40 @@ Goal need: not triggered.
 2. Run the final cross-release DOI, link, archive, and synchronization audit.
 
 *** End Patch
+
+## 2026-11-29 - current-acs-branding-sweep
+
+- target: ACS installer and Quickstart surfaces
+- operator: Nils Holmager
+- agent: GitHub Copilot (Copilot SDK in VS Code)
+- skill: improve
+- outcome: current operational surfaces use Agent Cognition Skills terminology
+
+### Interpretation of the ask
+
+The operator requested a fleet-wide naming, SEO, and cross-project integrity audit after renaming the skills suite to Agent Cognition Skills (ACS). This entry records the source-repository portion: preserve historical evidence while removing stale live installer and Quickstart terminology.
+
+### Examination
+
+Searched current public docs and executable install surfaces for the former suite name and old checkout assumptions. Remaining hits in preserved experiment evidence, prior changelog entries, and the README's explicit rename statement are historical and should remain. Live installer output, comments, tests, and Quickstart text still described PEA skills or an obsolete pre-rename checkout.
+
+### Decision
+
+[!DECISION] Update only current operational surfaces to Agent Cognition Skills: install.ps1, install.sh, installer tests, and QUICKSTART.md. Keep historical and evidentiary references unchanged so the rename remains auditable.
+
+### Action
+
+Updated the four scoped files and ran 18 installer tests plus 10 subtests successfully. GitHub repository metadata and the public ACS website are handled in their respective repositories; this entry records the source-repository cleanup only.
+
+### Reflection
+
+[!REALIZATION] A repository rename is incomplete while its installers still teach the former product name. Operational output is a current public surface, not historical evidence, and must move with the canonical identity.
+
+- *Recurring finding-class:* fired; this was another late-stage rename residue, now scoped to executable installer output and live instructions.
+- *About to declare silence:* not fired; the cross-site publication and redirect audit continues outside this repository.
+- *Contradicts prior realization:* not fired; historical evidence boundaries remain unchanged.
+- *Operator explicitly asked:* fired; the operator requested the broader stale-term and SEO audit.
+
+### Across-trail macro-Hansei
+
+The repeated residue is now consistently at the rename boundary: historical records are accurate, while current executable output and onboarding text can lag the canonical name. The practical rule is to audit install scripts, status messages, tests, and onboarding docs as one surface whenever project identity changes.
