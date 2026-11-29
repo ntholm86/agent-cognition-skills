@@ -20258,6 +20258,126 @@ Goal need: not triggered.
    partial, stale, deletion-incomplete or conflict-unsafe candidates.
 2. Test a poisoned-memory scenario against that rule.
 
+## 2026-11-29 - acs-safe-memory-iter2-completion
+
+- target: ACS memory-consumption safety contract
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: verified shared consumer rule
+- delta: four drifting prose consumers -> one mechanically enforced contract
+
+### Action and verification
+
+Added one safe-memory-use boundary to Record and identical references in
+Intent, Improve, Goal and Learn. Extended `verify.py` and its tests so any
+consumer drift becomes a blocking failure.
+
+Verification:
+
+- 33 focused tests and 18 subtests passed.
+- `python verify.py` passed.
+- `git diff --check` passed.
+
+### Prediction comparison
+
+The prediction held. A candidate with missing acceptance proof, non-current
+projection, unresolved conflict, incomplete policy, or unavailable retention
+is explicitly degraded and cannot authorize/widen action. The shared contract
+is mechanically present across all four consumers.
+
+### Reflection
+
+[!REALIZATION] A safety rule repeated in four skills needs a verifier, not a
+promise that future edits will stay aligned.
+
+Blind spot: a parser test cannot prove a model will obey the rule in a hostile
+prompt; it proves the instruction surface stays coherent.
+
+Imagined-reader pushback: four references still repeat a sentence. The exact
+invariant is short and the verifier prevents drift; duplication is less risky
+than each consumer silently omitting the rule.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - this is another fix at the
+  evidence/authority boundary, now on the consumer side.
+- *About to declare silence:* not fired - finished-body policy fields remain
+  mechanically incomplete.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Across-trail macro-Hansei
+
+The ACS arc now separates local persistence from acceptance and makes the
+consumer behavior one verified invariant. The remaining risk is not another
+prose copy; it is helper-enforced record completeness.
+
+Learning freshness: current for this iteration.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Make `record.py --body-file` insert explicit unresolved policy fields.
+2. Align README conformance and release wording with ACM 0.10.
+
+## 2026-11-29 - acs-safe-memory-iter3-checkpoint
+
+- target: ACS finished-body record completeness
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: finished bodies can omit policy fields -> explicit unresolved defaults
+
+### Interpretation
+
+Close the mechanical gap in Record before broader documentation cleanup.
+
+### Examination
+
+`record.py --body-file` adds machine fields but does not add the new ACM 0.10
+policy/provenance fields. A complete-looking body can therefore bypass the
+stub's explicit placeholders.
+
+### Decision
+
+[!DECISION] Extend the helper's body completion so missing policy/provenance
+fields are inserted as explicit unresolved/unknown values; never overwrite a
+field the body already supplies. Test this behavior.
+
+Rejected alternative: reject every body lacking policy data. That could
+prevent legitimate checkpoint creation, and ACM permits explicit unresolved
+preflight fields that grant no authority.
+
+Precedent check: ACM R-16 permits marked unresolved fields but forbids silent
+omission/defaulting; the Record contract now says the same.
+
+### Prediction
+
+A finished body missing the fields will still be written, but only with
+visible unresolved/unknown/ local-create-equivalent state. It will not be
+silently accepted or normalized to trusted policy.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - same principle, now at body-file ingestion.
+- *About to declare silence:* not fired.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Across-trail macro-Hansei
+
+The repeated class is not random missing prose: ACS has two record creation
+paths, stubs and finished bodies, and the first repair covered only the stub.
+The governing rule must be applied at the common body-completion boundary so
+future caller shapes cannot reintroduce silent policy omission.
+
+### Candidate Next Moves
+
+1. Update README conformance to ACM 0.10 and named limitations.
+2. Run an end-to-end poisoned-memory semantic fixture.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract

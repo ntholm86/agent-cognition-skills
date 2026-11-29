@@ -1376,6 +1376,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** The count defect was never only drift: the metric never measured the claim. A number that counts trail entries cannot headline a claim about capability improvement, no matter how fresh it is. This resolves the standing count-policy question from the last two entries in an unexpected direction - the policy question was downstream of the definition question, and the definition now says: runs are claimed, improvements must be earned by classification. The deferred re-audit inherits the boundary rulings as its first task.
 
+## 2026-08-20 — publish-314-self-improvement-iterations
+
+**[!REALIZATION]** The count question resolved in three passes within one day - freshness, framing, definition - because each fix treated the previous symptom. The durable output is not 314 but the classification rule: future count updates reuse it instead of re-deriving judgment, which converts a recurring hand-maintained-number defect into a documented procedure. Also reversed within the day: the claim that the number was "stale by construction" at commit time - under the classified metric, presentation entries no longer move the headline number at all, which removes most of the drift pressure the earlier entries documented.
+
 ---
 
-**343 markers — 303 realisations, 40 reversals**
+**344 markers — 304 realisations, 40 reversals**

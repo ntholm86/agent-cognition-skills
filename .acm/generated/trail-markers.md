@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 343 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — publish-314-self-improvement-iterations
-
-**[!REALIZATION]** The count question resolved in three passes within one day - freshness, framing, definition - because each fix treated the previous symptom. The durable output is not 314 but the classification rule: future count updates reuse it instead of re-deriving judgment, which converts a recurring hand-maintained-number defect into a documented procedure. Also reversed within the day: the claim that the number was "stale by construction" at commit time - under the classified metric, presentation entries no longer move the headline number at all, which removes most of the drift pressure the earlier entries documented.
+Showing the most recent 60 markers. 344 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — readme-lifecycle-machine-diagram
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 343 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — acs-safe-memory-iter1-completion
 
 **[!REALIZATION]** For a prose-and-helper implementation, honesty about acceptance
+
+## 2026-11-29 — acs-safe-memory-iter2-completion
+
+**[!REALIZATION]** A safety rule repeated in four skills needs a verifier, not a
 
 ---
 

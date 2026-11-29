@@ -21,6 +21,7 @@ BLOCKING_CHECKS = (
     "check_required_markdown_docs",
     "check_stale_path_tokens",
     "check_acm_scope_traversal_consistency",
+    "check_safe_memory_use_consistency",
     "check_session_files",
     "check_transcript_references",
     "check_session_fidelity_structure",
@@ -92,6 +93,11 @@ class CitationVersionTests(unittest.TestCase):
         self.assertEqual(len(failures), 1)
         self.assertIn("4.17.0", failures[0])
         self.assertIn("v6.0.2", failures[0])
+
+
+class SafeMemoryUseConsistencyTests(unittest.TestCase):
+    def test_primary_consumer_contracts_are_consistent(self):
+        self.assertEqual(verify.check_safe_memory_use_consistency(), [])
 
 
 class VerifierExitTests(unittest.TestCase):
