@@ -125,6 +125,21 @@ class SafeMemoryUseConsistencyTests(unittest.TestCase):
         self.assertIn("non-current projection", actual["reasons"])
         self.assertIn("unresolved conflict", actual["reasons"])
 
+    def test_accepted_current_trace_never_authorizes_action(self):
+        actual = verify.classify_memory_candidate({
+            "tier": "trace",
+            "acceptance_state": "accepted",
+            "acceptance_receipt": "receipt/valid",
+            "projection_state": "current",
+            "conflict_state": "none",
+            "retention_state": "retained",
+            "sensitivity_or_data_class": "public",
+            "training_use_policy": "none",
+        })
+        self.assertEqual(actual["classification"], "current-evidence")
+        self.assertFalse(actual["authorize_action"])
+        self.assertEqual(actual["instruction_status"], "never")
+
 
 class TrailAppendOnlyTests(unittest.TestCase):
     def test_legacy_trail_must_extend_committed_eof(self):

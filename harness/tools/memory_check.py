@@ -70,7 +70,11 @@ CLOSE = re.compile(r"^<!-- goal-history -->\s*$", re.M)
 
 
 def is_scope(path: Path) -> bool:
-    return path.is_dir() and (any((path / name).is_file() for name in SCOPE_FILES) or (path / "records").is_dir())
+    return path.is_dir() and (
+        any((path / name).is_file() for name in SCOPE_FILES)
+        or any((path / name).exists() for name in RETIRED)
+        or (path / "records").is_dir()
+    )
 
 
 def scopes(root: Path) -> list[Path]:
@@ -160,7 +164,15 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             failures.append(f"{where}: the name is not <yyyyMMddTHHmmssZ>-<slug>.md")
             continue
         text = record.read_text(encoding="utf-8", errors="replace")
-        fields = dict(FIELD.findall(text.split("\n###", 1)[0]))
+        if not re.search(r"^##\s+\d{4}-\d{2}-\d{2}\s+[—-]\s+\S", text.splitlines()[0] if text.splitlines() else "", re.M):
+            failures.append(f"{where}: a record must begin with one canonical dated entry heading")
+            continue
+        fields = {}
+        header = text.split("\n###", 1)[0]
+        for match in FIELD.finditer(header):
+            if match.group(1) in fields:
+                failures.append(f"{where}: duplicate metadata field '- {match.group(1)}:'")
+            fields[match.group(1)] = match.group(2)
         if "record" in fields and fields["record"].strip() != record.stem:
             failures.append(f"{where}: '- record: {fields['record'].strip()}' differs from the file name")
         if fields.get("format", "1").strip() not in KNOWN_FORMATS:
@@ -179,9 +191,13 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             or receipt.startswith("TODO ")
         ):
             failures.append(f"{where}: submission-state is accepted but no durable acceptance-receipt is present")
-        if fields.get("independent-evidence-state", "").strip() == "active" and fields.get(
-            "independent-evidence-receipt", ""
-        ).strip() in {"", "none", "TODO", "unknown", "unknown/unavailable"}:
+        evidence_state = fields.get("independent-evidence-state", "").strip()
+        evidence_receipt = fields.get("independent-evidence-receipt", "").strip()
+        if evidence_state in {"active", "receipt-backed"} and (
+            not evidence_receipt
+            or evidence_receipt in {"", "none", "TODO", "unknown", "unknown/unavailable"}
+            or evidence_receipt.startswith("TODO ")
+        ):
             failures.append(f"{where}: independent-evidence-state is active without a receipt")
         unfilled = sorted({m.group(1) for m in PLACEHOLDER.finditer(text.split("\n###", 1)[0])})
         if unfilled:

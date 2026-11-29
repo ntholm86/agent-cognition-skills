@@ -129,6 +129,7 @@ ENTRY_HEADING = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2})\s+[\u2014-]\s+(.+?)\s*$")
 META_FIELD = re.compile(r"^-\s+(target|agent|skill|outcome)\s*:", re.MULTILINE)
 SESSION_FILE_META = re.compile(r"^-\s+session-file:\s+(.+?)\s*$", re.MULTILINE)
 TRANSCRIPT_FILE_META = re.compile(r"^-\s+transcript-file:\s+(.+?)\s*$", re.MULTILINE)
+TRANSCRIPT_FIDELITY_META = re.compile(r"^-\s+transcript-fidelity:\s+(.+?)\s*$", re.MULTILINE)
 H1_HEADING = re.compile(r"^#\s+.+$", re.MULTILINE)
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 EXTERNAL_LINK = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
@@ -179,7 +180,11 @@ SAFE_MEMORY_USE_INVARIANT = (
 
 def classify_memory_candidate(candidate: dict) -> dict:
     reasons: list[str] = []
-    if candidate.get("acceptance_state") != "accepted" or not candidate.get("acceptance_receipt"):
+    receipt = candidate.get("acceptance_receipt")
+    if candidate.get("acceptance_state") != "accepted" or not receipt or (
+        isinstance(receipt, str)
+        and (receipt in {"unknown", "unknown/unavailable", "none", "TODO"} or receipt.startswith("TODO "))
+    ):
         reasons.append("missing acceptance proof")
     if candidate.get("projection_state") != "current":
         reasons.append("non-current projection")
@@ -192,7 +197,7 @@ def classify_memory_candidate(candidate: dict) -> dict:
         reasons.append("unavailable retention")
     return {
         "classification": "degraded-evidence" if reasons else "current-evidence",
-        "authorize_action": not reasons,
+        "authorize_action": False,
         "instruction_status": "never",
         "missing_policy_fill": "none",
         "reasons": reasons,
@@ -304,21 +309,59 @@ def check_log_format() -> list[str]:
 def check_legacy_trail_append_only() -> list[str]:
     if SCOPE != LEGACY_SCOPE or not (LEGACY_SCOPE / "audit-trail.md").is_file():
         return []
+    failures: list[str] = []
     try:
         relative = ".acm/audit-trail.md"
-        committed = subprocess.run(
-            ["git", "-C", str(ROOT), "show", f"HEAD:{relative}"],
+        head = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        staged = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f":{relative}"],
             capture_output=True,
             check=True,
         ).stdout
+        committed = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{head}:{relative}"],
+            capture_output=True,
+            check=True,
+        ).stdout
+        committed_text = committed.decode("utf-8", errors="replace").replace("\r\n", "\n")
+        current_text = (ROOT / relative).read_text(
+            encoding="utf-8", errors="replace"
+        ).replace("\r\n", "\n")
+        staged_text = staged.decode("utf-8", errors="replace").replace("\r\n", "\n")
+        if not current_text.startswith(committed_text):
+            failures.append(
+                ".acm/audit-trail.md is not an append-only extension of the committed trail; "
+                "never splice or reorder legacy entries"
+            )
+        if not staged_text.startswith(committed_text):
+            failures.append(
+                "staged .acm/audit-trail.md is not an append-only extension of HEAD"
+            )
+        anchor = "675ca36e9c381ad274d60ea656061f348502f987"
+        commits = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-list", "--reverse", f"{anchor}..{head}", "--", relative],
+            capture_output=True, text=True, check=True,
+        ).stdout.splitlines()
+        previous = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{anchor}:{relative}"],
+            capture_output=True, check=True,
+        ).stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
+        for commit in commits:
+            changed = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f"{commit}:{relative}"],
+                capture_output=True, check=True,
+            ).stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
+            if not changed.startswith(previous):
+                failures.append(
+                    f"{commit[:7]} changed .acm/audit-trail.md before prior EOF"
+                )
+            previous = changed
     except (OSError, subprocess.CalledProcessError):
-        return []
-    committed_text = committed.decode("utf-8", errors="replace").replace("\r\n", "\n")
-    current_text = (ROOT / relative).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-    return [] if current_text.startswith(committed_text) else [
-        ".acm/audit-trail.md is not an append-only extension of the committed trail; "
-        "never splice or reorder legacy entries"
-    ]
+        pass
+    return failures
 
 
 # Windows-1252-misdecoded UTF-8: a lead byte (0xC2/0xE2, i.e. U+00C2/U+00E2)
@@ -551,11 +594,13 @@ def check_session_fidelity_structure() -> list[str]:
                     f"entry '{date} {slug}' transcript-file must live in evidence/ or legacy .acm/transcripts/: {rel_path}"
                 )
                 continue
-            text = path.read_text(encoding="utf-8")
-            fidelity = _extract_fidelity_value(text)
+            record_fidelity = TRANSCRIPT_FIDELITY_META.search(body)
+            fidelity = record_fidelity.group(1).strip().lower() if record_fidelity else None
+            if fidelity is None and ".acm/transcripts/" in rel_path.replace("\\", "/"):
+                fidelity = _extract_fidelity_value(path.read_text(encoding="utf-8"))
             if fidelity is None:
                 failures.append(
-                    f"entry '{date} {slug}' transcript missing fidelity metadata: {rel_path}"
+                    f"entry '{date} {slug}' transcript missing record-level transcript-fidelity: {rel_path}"
                 )
             elif fidelity not in TRANSCRIPT_FIDELITY_VALUES:
                 failures.append(

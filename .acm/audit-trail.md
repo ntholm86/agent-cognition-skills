@@ -21170,3 +21170,89 @@ Goal need: not triggered.
 1. Launch Opus, GPT and Gemini fresh sessions on this exact committed
    revision.
 2. Consolidate any remaining material findings and repeat only if needed.
+
+## 2026-11-29 - acs-convergence-repair-completion
+
+- target: ACS three-family material findings
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: new unchanged revision ready for fresh re-evaluation
+- delta: evaluator-reproduced false authority/state paths -> shared parser and
+  verified trust boundary
+- completes: acs-convergence-repair-checkpoint
+
+### Action and verification
+
+Repaired the material round-1 evaluator findings:
+
+- `record.py` now parses one isolated canonical header per record, preserves
+  multi-line markers, excludes rejected/quarantined unavailable records from
+  default projections, tags degraded entries, rejects duplicate state, and
+  applies the same classification to index/summary.
+- `memory_check.py` now requires ACM state fields, rejects receiptless
+  accepted and active/recept-backed evidence claims, requires canonical dated
+  headings, and scopes history acknowledgements to tracked valid records.
+- `verify.classify_memory_candidate` never authorizes trace/derived action,
+  rejects placeholder receipts, and is exercised against a real candidate.
+- Goal comments no longer confer authority; Intent-tier delegation requires
+  current-session confirmation or verified mandate state. Ungated action
+  requires independent capture or pauses for a human gate.
+- `verify.py` accepts canonical `evidence/` paths, uses record-level
+  transcript fidelity, and checks `HEAD -> staged -> working` plus historical
+  append-only transitions after the re-evaluation anchor.
+- Root `pytest`, CI unit tests, standalone skill envelopes, QUICKSTART,
+  INSTALLING, README historical convergence, and benchmark status now match
+  current claims.
+- The displaced checkpoint was reconciled at true EOF without rewriting
+  history.
+
+Verification:
+
+- 89 pytest tests passed, 6 skipped, 38 subtests passed.
+- 95 unittest tests passed, 6 skipped.
+- `python verify.py` passed.
+- `git diff --check` passed.
+
+### Prediction comparison
+
+Held. The repaired revision closes the evaluator-reproduced local paths:
+receiptless acceptance, hidden degraded state, Goal-marker authority, false
+evidence claims, stale/current projection ambiguity, root test collection,
+trail splice detection, and stale convergence wording.
+
+### Reflection
+
+[!REALIZATION] Independent evaluators found the same common mechanism at
+different edges: state declarations were not the state parser, and the checker
+did not own the whole lifecycle. The repair centralizes those semantics.
+
+Blind spot: no fresh evaluator has tested this revision yet.
+
+Imagined-reader pushback: the parser and state checks are more complex. Counter:
+they replace several inconsistent heuristics and are covered by adversarial
+tests for the exact bypass shapes.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - all three evaluator families exposed
+  authority/evidence state mismatches across independent surfaces.
+- *About to declare silence:* not fired - fresh round-2 revalidation is not yet
+  complete on this revision.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - prior local silence was
+  overturned by executable and independent evidence.
+- *Operator explicitly asked:* FIRED - the operator requested true silence.
+
+### Across-trail macro-Hansei
+
+This completion is not itself a silence claim. It creates the next unchanged
+artifact for independent revalidation and preserves the requirement that
+fresh sessions use the newly committed skill versions.
+
+Learning freshness: STALE - Learn must run after fresh revalidation.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Launch new Opus, GPT and Gemini Improve sessions on this exact commit.
+2. Repeat repair/revalidation only for remaining material findings.

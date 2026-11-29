@@ -494,14 +494,22 @@ POLICY_FIELD_DEFAULTS = {
 def _with_machine_fields(body: str, values: dict[str, str]) -> str:
     """Add the header lines the tool knows that a finished body lacks; refuse a body that names another identifier."""
     lines = body.replace("\r\n", "\n").split("\n")
-    heading = next((i for i, line in enumerate(lines) if line.startswith("## ")), -1)
+    heading = next((i for i, line in enumerate(lines) if ENTRY_HEADING.match(line)), -1)
+    if heading < 0:
+        raise RuntimeError("record body must begin with a canonical '## YYYY-MM-DD — slug' entry heading")
     start = heading + 1
-    if start < len(lines) and not lines[start].strip():
-        start += 1
     end = start
-    while end < len(lines) and lines[end].startswith("- "):
+    while end < len(lines) and not lines[end].startswith("###"):
         end += 1
-    present = {m.group(1): m.group(2).strip() for m in map(re.compile(r"^-\s+([a-z-]+):\s*(.*)$").match, lines[start:end]) if m}
+    present: dict[str, str] = {}
+    for line in lines[start:end]:
+        match = re.match(r"^-\s+([a-z-]+):\s*(.*)$", line)
+        if not match:
+            continue
+        name, value = match.group(1), match.group(2).strip()
+        if name in present:
+            raise RuntimeError(f"record header repeats '- {name}:'; conflicting metadata is rejected")
+        present[name] = value
     submission = present.get("submission-state")
     if submission == "accepted":
         raise RuntimeError(
@@ -518,7 +526,7 @@ def _with_machine_fields(body: str, values: dict[str, str]) -> str:
     )
     if not added:
         return "\n".join(lines)
-    if end == start:
+    if not any(lines[start:end]):
         added.append("")
     return "\n".join(lines[:start] + added + lines[start:])
 
@@ -635,8 +643,16 @@ def _parse_entries(text: str) -> list[dict]:
     current: dict | None = None
     last_date = ""
     pending_marker: tuple[str, int] | None = None
+    in_fence = False
+    in_header = False
 
     for line in lines:
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            pending_marker = None
+            continue
+        if in_fence:
+            continue
         heading = ANY_HEADING.match(line)
         if heading:
             pending_marker = None
@@ -648,6 +664,7 @@ def _parse_entries(text: str) -> list[dict]:
             else:
                 current = _heading_to_entry(heading.group(1), last_date)
             last_date = current["date"] or last_date
+            in_header = True
             continue
 
         if current is None:
@@ -660,15 +677,20 @@ def _parse_entries(text: str) -> list[dict]:
                 current["dated"] = True
                 last_date = body_date.group(1)
 
-        meta = META_FIELD.match(line)
-        if meta:
-            current[meta.group(1)] = meta.group(2).strip()
+        if line.startswith("###"):
+            in_header = False
+            pending_marker = None
             continue
 
-        state = STATE_FIELD.match(line)
-        if state:
-            current["states"][state.group(1)] = state.group(2).strip()
-            continue
+        if in_header:
+            meta = META_FIELD.match(line)
+            if meta:
+                current[meta.group(1)] = meta.group(2).strip()
+                continue
+            state = STATE_FIELD.match(line)
+            if state:
+                current["states"][state.group(1)] = state.group(2).strip()
+                continue
 
         marker = MARKER.search(line)
         if marker and line[: marker.start()].count('"') % 2 == 0:
@@ -700,7 +722,8 @@ def _entry_degradation(entry: dict) -> list[str]:
     if submission not in {"accepted", "rejected", "quarantined"} and submission:
         reasons.append(f"submission={submission}")
     if submission == "accepted" and (
-        not receipt or receipt in {"TODO", "unknown", "unknown/unavailable", "none"}
+        not receipt
+        or receipt in {"TODO", "unknown", "unknown/unavailable", "none"}
         or receipt.startswith("TODO ")
     ):
         reasons.append("accepted-without-receipt")
@@ -710,7 +733,7 @@ def _entry_degradation(entry: dict) -> list[str]:
         reasons.append(f"projection={projection}")
     if conflict and conflict not in {"none", "resolved"}:
         reasons.append(f"conflict={conflict}")
-    if retention in {"withheld", "held", "legal-hold", "erasure-incomplete", "erased", "unresolved", "unknown", "unavailable"}:
+    if retention != "retained":
         reasons.append(f"retention={retention}")
     for key in (
         "sensitivity-or-data-class",
@@ -726,14 +749,21 @@ def _entry_is_excluded(entry: dict) -> bool:
     states = entry.get("states", {})
     submission = states.get("submission-state")
     retention = states.get("retention-state")
-    return submission in {"rejected", "quarantined"} or retention in {"withheld", "legal-hold", "erasure-incomplete", "erased"}
+    return submission in {"rejected", "quarantined"} or retention in {
+        "withheld",
+        "held",
+        "legal-hold",
+        "erasure",
+        "erasure-incomplete",
+        "erased",
+    }
 
 
 def _render_index(entries: list[dict]) -> str:
     """Render entries as a terminal timeline."""
     lines: list[str] = []
 
-    for i, e in enumerate(entries, 1):
+    for i, e in enumerate((entry for entry in entries if not _entry_is_excluded(entry)), 1):
         icon = "·" if "silence" in e["outcome"].lower() else "▸"
         lines.append(f"{icon} Run {i:>2}  {e['date']}  {e['slug']}")
         if e["outcome"]:
@@ -894,13 +924,20 @@ def cmd_summary(_args: argparse.Namespace) -> int:
     if not _sources_exist():
         return _missing_sources()
     text = _read_sources()
+    parsed = _parse_entries(text)
+    visible = [entry for entry in parsed if not _entry_is_excluded(entry)]
+    if not visible:
+        print("(no usable records; all entries are rejected, quarantined or unavailable)")
+        return 0
+    target_slug = visible[-1]["slug"]
     lines = text.splitlines()
 
     # Find the last entry heading. Any level-2 heading counts, so a drifted
     # heading still surfaces the newest entry rather than an older canonical one.
     last_idx: int | None = None
     for i, line in enumerate(lines):
-        if ANY_HEADING.match(line):
+        heading = ANY_HEADING.match(line)
+        if heading and heading.group(1).endswith(target_slug):
             last_idx = i
     if last_idx is None:
         print("(no entries in .acm/audit-trail.md)")

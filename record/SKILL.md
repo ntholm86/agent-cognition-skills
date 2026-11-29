@@ -63,7 +63,8 @@ Besides the entry fields below, each record states `record`, `format`, `time`, `
 
 `record.py new` is a local create-only writer. It MUST NOT accept a body that
 self-declares `submission-state: accepted`; only an external acceptance
-mechanism may produce that state and durable receipt. A completion states `completes:`. A checkpoint carries interpretation, examination, decision, prediction and authority; completion carries action, validation, prediction comparison, reflection and next moves. Ordinary writers do not regenerate and commit derived views in a shared scope: the marker extract is generated locally on demand, `learning.md` is refreshed only by Learn (or by Work in its own runs), and each is labelled derived with its source revision. Committing and pushing memory records follows the memory-wide goal's policy; without one, leave them for the operator and say so.
+mechanism may produce that state and durable receipt. Its `records/` format is
+strictly one canonical dated entry per file.
 
 **Recording in legacy memory.** One file per scope, `.acm/audit-trail.md` or `.acm/<task>/audit-trail.md` (the goal file of such a memory may still be named `destination.md` or `mission.md`: read it as `goal.md`): append-only empirical trail, one `##` entry per recorded iteration, newest at the bottom, with `generated/trail-markers.md` regenerated alongside it when the helper is available. Legacy mode is `local-legacy`, never a claim that shared ACM accepted the record, unless a real receipt is later referenced.
 

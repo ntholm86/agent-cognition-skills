@@ -1408,6 +1408,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The two-day arc (cold eval -> fix finding 1 -> fix finding 2) is the convergence protocol working as designed rather than being waved through: the lease was NOT renewed at the first finding, both confirmed defects are now closed, and the lease-renewal test now passes cleanly to a different model family with an unchanged-after-fixes suite. The discipline cost is two small iterations; the payoff is that any silence a different family now declares is earned against a suite with zero known standing defects from the Kimi-family read.
 
+## 2026-09-05 — bounded-same-family-silence-no-manufactured-work
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The loop's honest output at this point in the arc is not another fix and not another survey - it is yielding. The Kimi-family evaluator has produced its total yield (two tooling-text defects, both closed); a fourth same-family run would be pattern-matching against its own prior reads. The convergence protocol's family-diversity requirement exists precisely for this moment: the family's blind spots are now the binding constraint, and no amount of additional same-family attention moves the artifact closer to trustworthy silence. The single action that advances the operator's stated goal (cold silence with the new model generation) is one this loop cannot perform on itself: a fresh-session evaluation by Claude, GPT, or Gemini against the current suite.
+
 ---
 
-**351 markers — 310 realisations, 41 reversals**
+**352 markers — 311 realisations, 41 reversals**

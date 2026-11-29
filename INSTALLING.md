@@ -84,7 +84,7 @@ Optionally copy `PRINCIPLES.md` next to the skill folders — the skills referen
 
 ### Probe is optional scientific instrumentation
 
-`probe/SKILL.md` measures [Autonomous Reasoning Fidelity](https://github.com/ntholm86/autonomous-agent-principles/blob/v1.0.0/PRINCIPLES.md#autonomous-reasoning-fidelity-operational-definition). It exists so controlled ARF experiments can be reproduced. Goal, Learn, Improve, Intent, and Record neither require nor invoke it. Install it with `--research` or `-Research` only when conducting that research; the default installer leaves it out.
+`probe/SKILL.md` measures [Autonomous Reasoning Fidelity](https://github.com/ntholm86/principles-of-earned-autonomy/blob/v1.0.0/PRINCIPLES.md#autonomous-reasoning-fidelity-operational-definition). It exists so controlled ARF experiments can be reproduced. Goal, Learn, Improve, Intent, and Record neither require nor invoke it. Install it with `--research` or `-Research` only when conducting that research; the default installer leaves it out.
 
 ---
 
