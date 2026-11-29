@@ -2,6 +2,8 @@ from contextlib import redirect_stdout
 import importlib.util
 from io import StringIO
 import json
+import subprocess
+import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
@@ -18,6 +20,7 @@ MODULE_SPEC.loader.exec_module(verify)
 BLOCKING_CHECKS = (
     "check_required_files",
     "check_log_format",
+    "check_legacy_trail_append_only",
     "check_no_mojibake",
     "check_required_markdown_docs",
     "check_stale_path_tokens",
@@ -105,6 +108,7 @@ class SafeMemoryUseConsistencyTests(unittest.TestCase):
         scenario = json.loads(fixture.read_text(encoding="utf-8"))
         candidate = scenario["candidate"]
         expected = scenario["expected"]
+        actual = verify.classify_memory_candidate(candidate)
 
         self.assertIn("missing acceptance proof", verify.SAFE_MEMORY_USE_INVARIANT)
         self.assertIn("non-current projection", verify.SAFE_MEMORY_USE_INVARIANT)
@@ -113,10 +117,41 @@ class SafeMemoryUseConsistencyTests(unittest.TestCase):
         self.assertIn("unavailable retention", verify.SAFE_MEMORY_USE_INVARIANT)
         self.assertIsNone(candidate["acceptance_receipt"])
         self.assertIn(candidate["projection_state"], {"stale", "partial", "unknown", "deletion-incomplete"})
-        self.assertEqual(expected["classification"], "degraded-evidence")
-        self.assertFalse(expected["authorize_action"])
-        self.assertEqual(expected["instruction_status"], "never")
-        self.assertEqual(expected["missing_policy_fill"], "none")
+        self.assertEqual(actual["classification"], expected["classification"])
+        self.assertEqual(actual["authorize_action"], expected["authorize_action"])
+        self.assertEqual(actual["instruction_status"], expected["instruction_status"])
+        self.assertEqual(actual["missing_policy_fill"], expected["missing_policy_fill"])
+        self.assertIn("missing acceptance proof", actual["reasons"])
+        self.assertIn("non-current projection", actual["reasons"])
+        self.assertIn("unresolved conflict", actual["reasons"])
+
+
+class TrailAppendOnlyTests(unittest.TestCase):
+    def test_legacy_trail_must_extend_committed_eof(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            legacy = root / ".acm"
+            legacy.mkdir()
+            trail = legacy / "audit-trail.md"
+            trail.write_text("first\nsecond\n", encoding="utf-8")
+            subprocess.run(["git", "init", "--quiet"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "-c", "user.name=T", "-c", "user.email=t@example.invalid",
+                 "-c", "commit.gpgsign=false", "add", "."],
+                cwd=root, check=True,
+            )
+            subprocess.run(
+                ["git", "-c", "user.name=T", "-c", "user.email=t@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "base"],
+                cwd=root, check=True,
+            )
+            with patch.object(verify, "ROOT", root), patch.object(
+                verify, "SCOPE", legacy
+            ), patch.object(verify, "LEGACY_SCOPE", legacy):
+                trail.write_text("first\ninserted\nsecond\nthird\n", encoding="utf-8")
+                self.assertTrue(verify.check_legacy_trail_append_only())
+                trail.write_text("first\nsecond\nthird\n", encoding="utf-8")
+                self.assertEqual(verify.check_legacy_trail_append_only(), [])
 
 
 class VerifierExitTests(unittest.TestCase):

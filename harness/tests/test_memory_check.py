@@ -18,7 +18,27 @@ GOOD_GOAL = (
 )
 GOOD_RECORD = (
     "## 2026-11-22 — thing\n\n- record: 20261122T010203Z-thing\n- time: 2026-11-22T01.02.03Z\n- scope: memory-wide\n"
-    "- agent: a\n- authority: the author\n- session: s1\n- mandate: memory at abc\n\n### Decision\n\n[!DECISION] x\n"
+    "- agent: a\n- authority: the author\n- session: s1\n- mandate: memory at abc\n"
+    "- sensitivity-or-data-class: public\n- retention-state: retained\n"
+    "- retention-policy-revision: r1\n- training-use-policy: none\n"
+    "- provenance: agent-self-report\n- source-or-derivation: source\n"
+    "- conflict-state: none\n- projection-state: current\n"
+    "- submission-state: local-create\n- acceptance-receipt: unknown/unavailable\n\n"
+    "- independent-evidence-state: none\n- independent-evidence-receipt: none\n\n"
+    "### Decision\n\n[!DECISION] x\n"
+)
+
+CURRENT_RECORD_FIELDS = (
+    "- sensitivity-or-data-class: public\n"
+    "- retention-state: retained\n"
+    "- retention-policy-revision: r1\n"
+    "- training-use-policy: none\n"
+    "- provenance: agent-self-report\n"
+    "- source-or-derivation: source\n"
+    "- conflict-state: none\n"
+    "- projection-state: current\n"
+    "- submission-state: local-create\n"
+    "- acceptance-receipt: unknown/unavailable\n"
 )
 
 
@@ -103,8 +123,26 @@ class MemoryCheckTests(unittest.TestCase):
         self.write("records/20261122T010203Z-thing.md", "## 2026-11-22 — thing\n\n- record: 20261122T010203Z-thing\n\n### Decision\n")
         failures, warnings = self.run_check()
         self.assertEqual(failures, [])
-        self.assertEqual(len(warnings), 1)
+        self.assertEqual(len(warnings), 2)
         self.assertIn("authority", warnings[0])
+
+    def test_accepted_without_receipt_fails_and_missing_state_warns(self):
+        forged = GOOD_RECORD.replace(
+            "\n\n### Decision",
+            "\n" + CURRENT_RECORD_FIELDS.replace(
+                "- submission-state: local-create", "- submission-state: accepted"
+            ) + "\n### Decision",
+        )
+        self.write("records/20261122T010203Z-thing.md", forged)
+        failures, warnings = self.run_check()
+        self.assertTrue(any("accepted" in failure and "receipt" in failure for failure in failures))
+
+        self.write(
+            "records/20261122T010203Z-thing.md",
+            GOOD_RECORD.replace("- independent-evidence-receipt: none\n", ""),
+        )
+        _, warnings = self.run_check()
+        self.assertTrue(any("ACM state field" in warning for warning in warnings))
 
     def test_an_unknown_record_format_fails_and_a_missing_one_is_format_one(self):
         self.write("records/20261122T010203Z-thing.md", GOOD_RECORD.replace("- time:", "- format: 9\n- time:"))
@@ -155,6 +193,7 @@ class MemoryCheckTests(unittest.TestCase):
             "records/20261122T020304Z-override.md",
             GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T020304Z-override").replace("- time:", f"- overrides: {sha}\n- time:"),
         )
+        git("add", "."); git("commit", "--quiet", "-m", "acknowledge")
         self.assertEqual(memory_check.history_failures(self.root), [])
 
     def test_a_learning_view_must_be_labelled_and_not_older_than_its_scope_records(self):

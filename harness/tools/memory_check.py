@@ -45,7 +45,26 @@ KNOWN_FORMATS = {"1"}
 RECORD_NAME = re.compile(r"^\d{8}T\d{6}Z-[a-z0-9][a-z0-9-]*\.md$")
 FIELD = re.compile(r"^-\s+([a-z-]+):\s*(.*)$", re.M)
 ATTRIBUTION = ("record", "time", "scope", "agent", "authority", "session", "mandate")
-PLACEHOLDER = re.compile(r"^-\s+(operator|agent|authority|session|outcome|delta):\s*TODO\b", re.M)
+PLACEHOLDER = re.compile(
+    r"^-\s+(operator|agent|authority|session|outcome|delta|sensitivity-or-data-class|"
+    r"retention-state|retention-policy-revision|training-use-policy|submission-state|"
+    r"acceptance-receipt|independent-evidence-state|independent-evidence-receipt):\s*TODO\b",
+    re.M,
+)
+STATE_FIELDS = (
+    "sensitivity-or-data-class",
+    "retention-state",
+    "retention-policy-revision",
+    "training-use-policy",
+    "provenance",
+    "source-or-derivation",
+    "conflict-state",
+    "projection-state",
+    "submission-state",
+    "acceptance-receipt",
+    "independent-evidence-state",
+    "independent-evidence-receipt",
+)
 OPEN = re.compile(r"^<!-- current-goal: complete -->\s*$", re.M)
 CLOSE = re.compile(r"^<!-- goal-history -->\s*$", re.M)
 
@@ -149,6 +168,21 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
         missing = [name for name in ATTRIBUTION if name not in fields]
         if missing:
             warnings.append(f"{where}: no {', '.join(missing)} (R-16 attribution)")
+        missing_state = [name for name in STATE_FIELDS if name not in fields]
+        if missing_state:
+            warnings.append(f"{where}: no ACM state field(s): {', '.join(missing_state)}")
+        submission = fields.get("submission-state", "").strip()
+        receipt = fields.get("acceptance-receipt", "").strip()
+        if submission == "accepted" and (
+            not receipt
+            or receipt in {"TODO", "unknown", "unknown/unavailable", "none"}
+            or receipt.startswith("TODO ")
+        ):
+            failures.append(f"{where}: submission-state is accepted but no durable acceptance-receipt is present")
+        if fields.get("independent-evidence-state", "").strip() == "active" and fields.get(
+            "independent-evidence-receipt", ""
+        ).strip() in {"", "none", "TODO", "unknown", "unknown/unavailable"}:
+            failures.append(f"{where}: independent-evidence-state is active without a receipt")
         unfilled = sorted({m.group(1) for m in PLACEHOLDER.finditer(text.split("\n###", 1)[0])})
         if unfilled:
             warnings.append(f"{where}: unfilled stub field(s): {', '.join(unfilled)}")
@@ -157,10 +191,29 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
 
 def acknowledged_overrides(root: Path) -> set[str]:
     found: set[str] = set()
+    tracked: set[Path] = set()
+    try:
+        tracked_output = subprocess.run(
+            ["git", "-C", str(root), "ls-files"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        tracked = {root / line for line in tracked_output.splitlines() if line}
+    except (OSError, subprocess.CalledProcessError):
+        pass
     for record in root.rglob("records/*.md"):
         if ".git" in record.relative_to(root).parts:
             continue
+        if tracked and record not in tracked:
+            continue
+        text = record.read_text(encoding="utf-8", errors="replace")
         head = record.read_text(encoding="utf-8", errors="replace").split("\n###", 1)[0]
+        fields = dict(FIELD.findall(head))
+        if fields.get("submission-state", "").strip() in {"rejected", "quarantined"}:
+            continue
+        if "accepted" == fields.get("submission-state", "").strip() and not fields.get("acceptance-receipt"):
+            continue
+        if text.count("[!DECISION]") == 0 and "outcome:" not in head:
+            continue
         for value in re.findall(r"^-\s+overrides:\s*(.*)$", head, re.M):
             found.update(c.lower() for c in re.findall(r"[0-9a-fA-F]{7,40}", value))
     return found

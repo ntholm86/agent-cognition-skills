@@ -22,6 +22,9 @@ jobs:
       - name: Run verify.py
         run: python verify.py
 
+      - name: Run Python unit tests
+        run: python -m unittest discover -s harness/tests -v
+
       - name: Set up Node.js for the reproducible pilot
         uses: actions/setup-node@v4
         with:

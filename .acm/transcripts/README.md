@@ -1,11 +1,14 @@
-# Transcript Artifacts
+# Legacy Transcript Artifacts - Retired Layout
 
-This directory stores verbatim transcript exports for high-fidelity runs.
+Historical `.acm/transcripts/` and `.acm/sessions/` artifacts remain evidence but
+are not the current evidence layout. New independent capture is referenced at
+the active scope's `evidence/<date>-<slug>.md`, with a capture receipt and
+fidelity metadata.
 
-- Use one file per run: `YYYY-MM-DD-<slug>.md`.
-- Link each transcript from the corresponding audit entry using `transcript-file:`.
-- Keep per-session summaries in `.acm/sessions/`.
-- Do not replace summaries with transcript dumps; they serve different audit roles.
+- Do not add new runs here.
+- Legacy records may continue to reference these files.
+- Prefer `transcript-file: evidence/<date>-<slug>.md` for a new run.
+- The verifier accepts legacy paths only for historical evidence.
 
 Required transcript metadata (inside each transcript file):
 

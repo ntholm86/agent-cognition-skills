@@ -82,9 +82,21 @@ It creates `<memory-folder>/repositories/<id>/records/<UTC yyyyMMddTHHmmssZ>-fir
 - skill: improve
 - outcome: TODO
 - delta: TODO
+- sensitivity-or-data-class: TODO
+- retention-state: TODO
+- retention-policy-revision: TODO
+- training-use-policy: TODO
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: TODO
+- projection-state: TODO
+- submission-state: TODO
+- acceptance-receipt: TODO
+- independent-evidence-state: TODO
+- independent-evidence-receipt: TODO
 ```
 
-`mandate:` is the first 12 hex characters of the governing `goal.md` (`none` when no goal governs). If the name already exists the command exits non-zero and writes nothing; run it again for a new timestamp. Replace every `TODO` before the record counts; the checker below warns about the ones left. Finally:
+`mandate:` is the first 12 hex characters of the governing `goal.md` (`none` when no goal governs). If the name already exists the command exits non-zero and writes nothing; run it again for a new timestamp. Replace every `TODO` with an explicit policy/state value, or use `unresolved`/`unknown/unavailable` when that is truthful. Never self-declare `accepted` without a durable receipt. The checker below warns or fails on invalid or incomplete values. Finally:
 
 ```
 python <acs>/harness/tools/memory_check.py <memory-folder>

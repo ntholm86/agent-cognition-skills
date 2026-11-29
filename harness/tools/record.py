@@ -266,6 +266,10 @@ ENTRY_LABEL_HEADING = re.compile(r"^Entry:\s*(.+?)\s*$")
 # Date carried in the entry body when the heading itself lacks one.
 BODY_DATE = re.compile(r"^-\s+(?:\*\*)?[Dd]ate(?:\*\*)?:\s*(\d{4}-\d{2}-\d{2})")
 META_FIELD = re.compile(r"^-\s+(target|outcome|delta):\s*(.+)$")
+STATE_FIELD = re.compile(
+    r"^-\s+(submission-state|acceptance-receipt|projection-state|conflict-state|"
+    r"retention-state|sensitivity-or-data-class|training-use-policy):\s*(.+)$"
+)
 MARKER = re.compile(
     r"(?:^\s*(?:[-*]\s+|\d+\.\s+)?|[.!?][ \t]+)"
     r"(?:\*\*`?)?\[!(DECISION|REVERSAL|REALIZATION)\](?:`?\*\*)?[ \t]+(.+?)\s*$"
@@ -299,6 +303,8 @@ LEGACY_HEADER = """\
 - projection-state: unavailable
 - submission-state: local-legacy
 - acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
 """
 
 # A bound-scope record carries the attribution record/SKILL.md requires (ACM R-16); a record without a `format` line is format 1.
@@ -327,8 +333,10 @@ RECORD_HEADER = """\
 - source-or-derivation: source
 - conflict-state: unknown
 - projection-state: unavailable
-- submission-state: TODO (accepted, rejected, queued, quarantined, local-legacy or unknown/unavailable)
+- submission-state: TODO (local-create, rejected, queued, quarantined, local-legacy or unknown/unavailable; accepted only by external receipt)
 - acceptance-receipt: TODO (durable receipt reference or unknown/unavailable)
+- independent-evidence-state: TODO (active, unavailable, none or receipt-backed)
+- independent-evidence-receipt: TODO (durable capture receipt or none)
 """
 
 STUB_BODY = """\
@@ -389,7 +397,7 @@ TODO
 def _read_text(path: Path) -> str:
     """Read a trail file, gracefully falling back if utf-8 strict decoding fails."""
     try:
-        return path.read_text(encoding="utf-8")
+        return path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:
         # Fallback for Windows-1252 / ANSI encoded files containing em-dashes etc.
         return path.read_text(encoding="utf-8", errors="replace")
@@ -476,8 +484,10 @@ POLICY_FIELD_DEFAULTS = {
     "source-or-derivation": "source",
     "conflict-state": "unknown",
     "projection-state": "unavailable",
-    "submission-state": "unknown/unavailable",
+    "submission-state": "local-create",
     "acceptance-receipt": "unknown/unavailable",
+    "independent-evidence-state": "none",
+    "independent-evidence-receipt": "none",
 }
 
 
@@ -492,6 +502,12 @@ def _with_machine_fields(body: str, values: dict[str, str]) -> str:
     while end < len(lines) and lines[end].startswith("- "):
         end += 1
     present = {m.group(1): m.group(2).strip() for m in map(re.compile(r"^-\s+([a-z-]+):\s*(.*)$").match, lines[start:end]) if m}
+    submission = present.get("submission-state")
+    if submission == "accepted":
+        raise RuntimeError(
+            "record.py cannot self-declare submission-state: accepted; an external "
+            "acceptance mechanism must create or reference the durable receipt"
+        )
     if "record" in present and present["record"] != values["record"]:
         raise RuntimeError(f"the body's '- record: {present['record']}' names another identifier than {values['record']}; omit the line and the tool adds it")
     added = [f"- {name}: {values[name]}" for name in MACHINE_FIELDS if name not in present]
@@ -592,6 +608,7 @@ def _new_entry(date: str, slug: str, dated: bool) -> dict:
         "reversals": [],
         "realizations": [],
         "dated": dated,
+        "states": {},
     }
 
 
@@ -617,10 +634,12 @@ def _parse_entries(text: str) -> list[dict]:
     entries: list[dict] = []
     current: dict | None = None
     last_date = ""
+    pending_marker: tuple[str, int] | None = None
 
     for line in lines:
         heading = ANY_HEADING.match(line)
         if heading:
+            pending_marker = None
             if current is not None:
                 entries.append(current)
             m = ENTRY_HEADING.match(line)
@@ -646,14 +665,68 @@ def _parse_entries(text: str) -> list[dict]:
             current[meta.group(1)] = meta.group(2).strip()
             continue
 
+        state = STATE_FIELD.match(line)
+        if state:
+            current["states"][state.group(1)] = state.group(2).strip()
+            continue
+
         marker = MARKER.search(line)
         if marker and line[: marker.start()].count('"') % 2 == 0:
             kind = marker.group(1).lower() + "s"
-            current[kind].append(marker.group(2).strip())
+            content = marker.group(2).strip()
+            current[kind].append(content)
+            pending_marker = (kind, len(current[kind]) - 1)
+            continue
+
+        if pending_marker and line.strip() and not line.startswith(("-", "*", "#", ">")):
+            kind, index = pending_marker
+            current[kind][index] = current[kind][index] + " " + line.strip()
+        elif not line.strip():
+            pending_marker = None
 
     if current is not None:
         entries.append(current)
     return entries
+
+
+def _entry_degradation(entry: dict) -> list[str]:
+    states = entry.get("states", {})
+    reasons: list[str] = []
+    submission = states.get("submission-state", "local-legacy")
+    receipt = states.get("acceptance-receipt", "unknown/unavailable")
+    projection = states.get("projection-state", "unknown")
+    conflict = states.get("conflict-state", "unknown")
+    retention = states.get("retention-state", "unresolved")
+    if submission not in {"accepted", "rejected", "quarantined"} and submission:
+        reasons.append(f"submission={submission}")
+    if submission == "accepted" and (
+        not receipt or receipt in {"TODO", "unknown", "unknown/unavailable", "none"}
+        or receipt.startswith("TODO ")
+    ):
+        reasons.append("accepted-without-receipt")
+    elif submission in {"rejected", "quarantined"}:
+        reasons.append(f"submission={submission}")
+    if projection and projection != "current":
+        reasons.append(f"projection={projection}")
+    if conflict and conflict not in {"none", "resolved"}:
+        reasons.append(f"conflict={conflict}")
+    if retention in {"withheld", "held", "legal-hold", "erasure-incomplete", "erased", "unresolved", "unknown", "unavailable"}:
+        reasons.append(f"retention={retention}")
+    for key in (
+        "sensitivity-or-data-class",
+        "training-use-policy",
+    ):
+        value = states.get(key, "unresolved")
+        if not value or value in {"TODO", "unresolved"} or value.startswith("TODO "):
+            reasons.append(f"{key}={value or 'missing'}")
+    return list(dict.fromkeys(reasons))
+
+
+def _entry_is_excluded(entry: dict) -> bool:
+    states = entry.get("states", {})
+    submission = states.get("submission-state")
+    retention = states.get("retention-state")
+    return submission in {"rejected", "quarantined"} or retention in {"withheld", "legal-hold", "erasure-incomplete", "erased"}
 
 
 def _render_index(entries: list[dict]) -> str:
@@ -667,6 +740,9 @@ def _render_index(entries: list[dict]) -> str:
             lines.append(f"         outcome:  {e['outcome']}")
         if e["delta"] and e["delta"].upper() != "TODO":
             lines.append(f"         delta:    {e['delta']}")
+        degradation = _entry_degradation(e)
+        if degradation:
+            lines.append(f"         state:    DEGRADED: {', '.join(degradation)}")
         for d in e["decisions"]:
             truncated = d if len(d) <= 80 else d[:77] + "..."
             lines.append(f"         decided:  {truncated}")
@@ -747,10 +823,14 @@ def _render_markers(entries: list[dict], markdown: bool) -> str:
     """
     items: list[tuple[str, str, str, str]] = []  # (date, slug, kind, content)
     for e in entries:
+        degradation = _entry_degradation(e)
+        if _entry_is_excluded(e):
+            continue
+        prefix = f"[DEGRADED: {', '.join(degradation)}] " if degradation else ""
         for r in e["realizations"]:
-            items.append((e["date"], e["slug"], "REALIZATION", r))
+            items.append((e["date"], e["slug"], "REALIZATION", prefix + r))
         for r in e["reversals"]:
-            items.append((e["date"], e["slug"], "REVERSAL", r))
+            items.append((e["date"], e["slug"], "REVERSAL", prefix + r))
 
     if markdown:
         recent = items[-MARKERS_RECENT_COUNT:] if len(items) > MARKERS_RECENT_COUNT else items
@@ -782,10 +862,14 @@ def cmd_markers(args: argparse.Namespace) -> int:
     if write:
         items: list[tuple[str, str, str, str]] = []
         for e in entries:
+            degradation = _entry_degradation(e)
+            if _entry_is_excluded(e):
+                continue
+            prefix = f"[DEGRADED: {', '.join(degradation)}] " if degradation else ""
             for r in e["realizations"]:
-                items.append((e["date"], e["slug"], "REALIZATION", r))
+                items.append((e["date"], e["slug"], "REALIZATION", prefix + r))
             for r in e["reversals"]:
-                items.append((e["date"], e["slug"], "REVERSAL", r))
+                items.append((e["date"], e["slug"], "REVERSAL", prefix + r))
         recent = items[-MARKERS_RECENT_COUNT:] if len(items) > MARKERS_RECENT_COUNT else items
         archived = items[:-MARKERS_RECENT_COUNT] if len(items) > MARKERS_RECENT_COUNT else []
 
@@ -824,6 +908,11 @@ def cmd_summary(_args: argparse.Namespace) -> int:
 
     # Print from the last heading to EOF, but cap at 80 lines for digest size.
     body = lines[last_idx:]
+    entries = _parse_entries("\n".join(lines))
+    if entries:
+        degradation = _entry_degradation(entries[-1])
+        if degradation:
+            body = [f"Current entry state: DEGRADED: {', '.join(degradation)}", ""] + body
     if len(body) > 80:
         body = body[:80] + ["", f"... ({len(lines) - last_idx - 80} more lines; see .acm/audit-trail.md)"]
     print("\n".join(body))

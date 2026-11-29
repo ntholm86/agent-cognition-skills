@@ -84,7 +84,11 @@ Intent and Record operate automatically around the work. Goal and Learn activate
 
 **314 runs improved the suite itself** — its skills, reasoning, memory, or architecture — out of **377 self-targeted runs** in the public trail; the rest were consistency, evidence, and onboarding work, recorded the same way. The earliest 30 rely on bulk or reconstructed provenance; runs 31 onward have per-run GENBA or audit-trail records preserved in git, though one commit can contain multiple runs. The full provenance breakdown — including git SHAs, verification commands, the classification rule behind the 314, and an honest account of what is independently verifiable — is in [ITERATION-COUNT.md](./.acm/ITERATION-COUNT.md).
 
-Convergence was declared only when **three independent evaluators from distinct model families** (Claude, GPT, Gemini) each ran the loop and found nothing left to change.
+Three independent evaluator families historically reached silence on the much
+smaller `v3.1.0` baseline on 2026-04-24. That pre-contract, pre-current-Goal
+evidence remains historical and does not establish convergence for ACS
+v9.0.0 or its Unreleased contract. The current lease is open until fresh,
+family-diverse evaluators are silent on the unchanged current artifact.
 
 > "LLMs struggle to self-correct their responses without external feedback, and at times, their performance even degrades after self-correction."
 >

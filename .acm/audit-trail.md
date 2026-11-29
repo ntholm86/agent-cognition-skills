@@ -21022,3 +21022,151 @@ services exist.
 
 1. Add a semantic poisoned-memory verifier fixture.
 2. Align README conformance language with explicit limitations.
+
+## 2026-11-29 - reconcile-acs-safe-memory-checkpoint-order
+
+- target: `.acm/audit-trail.md` append-only order and displaced checkpoint
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: displaced `acs-safe-memory-iter2-checkpoint` explicitly reconciled
+
+### Reconciliation
+
+Commit history shows `acs-safe-memory-iter2-checkpoint` was appended before
+later iteration entries, but those later entries were inserted above it in the
+legacy file. The checkpoint is not an open route: its committed completion is
+present earlier in the file as `acs-safe-memory-iter2-completion`.
+
+Historical lines are not moved or rewritten. This EOF record supersedes the
+displaced ordering and names the correction so a reader does not treat the
+physical EOF checkpoint as newest or unresolved.
+
+The same issue affected evidence order for iteration 6: the checkpoint was
+followed in git chronology by the completion record, even though some internal
+trail text was physically inserted before the earlier checkpoint.
+
+[!REVERSAL] The previous safe-memory arc treated file position and commit
+history as equivalent. The independent evaluators disproved that; from this
+point the verifier checks that each new legacy trail is a literal append over
+the prior committed EOF.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - Observable Autonomy depended on
+  append-only order, and several same-day commits violated it.
+- *About to declare silence:* not fired - the repair still requires a verifier
+  and fresh evaluator round.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - the prior claim that the trail
+  was honest did not survive commit-position review.
+- *Operator explicitly asked:* FIRED - the operator requested true silence.
+
+### Across-trail macro-Hansei
+
+The defect survived green tests because no check compared committed EOF with
+the next working copy. Append-only evidence must be mechanically tied to
+commit order, not merely validated by date and heading.
+
+Learning freshness: STALE until the new EOF is reflected.
+Goal need: not triggered.
+
+## 2026-11-29 - acs-convergence-repair-completion
+
+- target: ACS three-family material findings
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: consolidated evaluator findings repaired
+- delta: local bounded silence -> re-evaluable three-family repair revision
+- completes: acs-convergence-repair-checkpoint
+
+### Action and verification
+
+Repairs implemented:
+
+1. `record.py` preserves trust state and full marker paragraphs in derived
+   reads; rejected/quarantined/unavailable records are excluded or tagged
+   degraded.
+2. Receiptless or self-declared `accepted` is rejected by helper and memory
+   checker; finished bodies receive explicit unresolved state.
+3. Goal HTML markers no longer establish authority; current-session
+   confirmation or verified Intent state is required. Ungated action requires
+   verified independent capture or a human gate.
+4. Canonical `evidence/` paths are accepted, historical transcript paths are
+   marked legacy, and independent-evidence state/receipt are in the envelope.
+5. A new verifier guard requires legacy trail working content to extend the
+   committed EOF. The displaced iteration-2 checkpoint is reconciled at EOF
+   without rewriting history.
+6. Root `pytest` is scoped to `harness/tests`; CI runs the Python suite.
+7. Probe uses the same ACM/safe-memory boundary; Quickstart and standalone
+   fallbacks use the full envelope.
+8. The README and benchmark matrix no longer imply current three-family
+   convergence from the invalidated historical `v3.1.0` chain.
+9. BOM input no longer duplicates record headers.
+
+Verification:
+
+- `python -m pytest -q`: 88 passed, 6 skipped, 38 subtests passed.
+- `python -m unittest discover -s harness/tests -v`: 94 passed, 6 skipped.
+- `python verify.py`: passed.
+- `git diff --check`: passed.
+
+### Prediction comparison
+
+The consolidation prediction held at the local contract bar:
+
+- a quarantined/rejected record no longer supplies a trusted derived marker;
+- a self-declared accepted body is rejected without a durable receipt;
+- a stale/uncertain candidate is classified degraded by real code;
+- Goal comments alone no longer grant action authority;
+- a trail splice fails the append-only guard;
+- root tests collect only the intended suite;
+- historical convergence is labeled open for the current artifact.
+
+Not accomplished: live external ACM/AEP services, platform security, arbitrary
+model obedience, or independent cross-family silence.
+
+### Reflection
+
+[!REALIZATION] The previous silence failed because the code path, authority
+path, projection path, evidence path and claim path had different definitions
+of “accepted.” One shared state transition and one append-order verifier close
+the common mechanism.
+
+Falsifiable model: a future evaluator should now target external/runtime
+behavior or genuinely missing semantic boundaries, not the repaired local
+state/claim inconsistencies.
+
+Blind spot: this repair was performed by the authoring side using evaluator
+findings; it must now face fresh sessions before silence can count.
+
+Imagined-reader pushback: adding more verifier fields increases ceremony.
+Counter: each field closes one evaluator-reproduced false-success path, and
+the common envelope is centralized rather than independently duplicated.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - every evaluator found a different
+  surface of the same false-authority/evidence truth failure family.
+- *About to declare silence:* not fired - three fresh evaluators must rerun.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - the prior local silence did
+  not cover material read/projection/authority defects.
+- *Operator explicitly asked:* FIRED - the operator requested real silence.
+
+### Across-trail macro-Hansei
+
+The next revision is suitable for an independent revalidation round. It closes
+the material evaluator findings without broadening ACS's claimed platform or
+service ownership. If this revision receives silence from all three fresh
+families, it will be evidence for the named local contract only; operational
+deployment claims remain separately gated.
+
+Learning freshness: STALE for the repair arc; Learn follows after the
+revalidation outcome is durable.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Launch Opus, GPT and Gemini fresh sessions on this exact committed
+   revision.
+2. Consolidate any remaining material findings and repeat only if needed.

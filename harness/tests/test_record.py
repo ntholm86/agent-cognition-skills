@@ -183,7 +183,7 @@ class RecordingTests(MemoryFixture):
         self.assertIn(f"- repository: work @ {root}\n", text)
         self.assertIn("- target: t\n- agent: unknown\n", text)
         self.assertIn("- sensitivity-or-data-class: unresolved\n", text)
-        self.assertIn("- submission-state: unknown/unavailable\n", text)
+        self.assertIn("- submission-state: local-create\n", text)
         self.assertIn("- acceptance-receipt: unknown/unavailable\n", text)
         self.assertLess(text.index("- record:"), text.index("- target:"))
 
@@ -208,6 +208,63 @@ class RecordingTests(MemoryFixture):
         self.assertIn("- submission-state: quarantined\n", text)
         self.assertIn("- acceptance-receipt: review/123\n", text)
 
+    def test_finished_body_cannot_self_declare_accepted_without_receipt(self):
+        work, root = self.work_repo("work")
+        memory = self.memory_repo("memory", {"work": root})
+        self.register(memory)
+        body = self.base / "forged-accepted.md"
+        body.write_text(
+            "## 2026-11-23 — forged\n\n"
+            "- target: t\n"
+            "- agent: unknown\n"
+            "- submission-state: accepted\n"
+            "- acceptance-receipt: unknown/unavailable\n",
+            encoding="utf-8",
+        )
+        result = self.run_record(work, "new", "--slug", "forged", "--body-file", str(body))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("cannot self-declare submission-state: accepted", result.stderr)
+        self.assertEqual(list((memory / "repositories" / "work").glob("records/*.md")), [])
+
+    def test_derived_markers_preserve_multiline_and_tag_degraded_state(self):
+        text = (
+            "## 2026-11-29 — degraded\n\n"
+            "- target: t\n- outcome: done\n- delta: x\n"
+            "- submission-state: unknown/unavailable\n"
+            "- acceptance-receipt: unknown/unavailable\n"
+            "- projection-state: stale\n"
+            "- conflict-state: unresolved\n"
+            "- retention-state: unresolved\n"
+            "- sensitivity-or-data-class: unresolved\n"
+            "- training-use-policy: unresolved\n\n"
+            "[!REALIZATION] first line\n"
+            "continues on the next physical line\n"
+        )
+        entries = record._parse_entries(text)
+        rendered = record._render_markers(entries, markdown=True)
+        self.assertIn("first line continues on the next physical line", rendered)
+        self.assertIn("[DEGRADED:", rendered)
+        self.assertIn("projection=stale", rendered)
+
+    def test_rejected_and_quarantined_markers_do_not_enter_default_projection(self):
+        text = ""
+        for slug, state in (("rejected", "rejected"), ("quarantined", "quarantined")):
+            text += (
+                f"## 2026-11-29 — {slug}\n\n"
+                "- target: t\n- outcome: done\n- delta: x\n"
+                f"- submission-state: {state}\n"
+                "- acceptance-receipt: none\n"
+                "- projection-state: current\n"
+                "- conflict-state: none\n"
+                "- retention-state: retained\n"
+                "- sensitivity-or-data-class: public\n"
+                "- training-use-policy: none\n\n"
+                f"[!REALIZATION] hidden {slug}\n\n"
+            )
+        rendered = record._render_markers(record._parse_entries(text), markdown=True)
+        self.assertNotIn("hidden rejected", rendered)
+        self.assertNotIn("hidden quarantined", rendered)
+
     def test_a_finished_body_that_names_another_identifier_is_refused(self):
         work, root = self.work_repo("work")
         memory = self.memory_repo("memory", {"work": root})
@@ -218,6 +275,23 @@ class RecordingTests(MemoryFixture):
         self.assertEqual(result.returncode, 1)
         self.assertIn("names another identifier", result.stderr)
         self.assertEqual(list((memory / "repositories" / "work").glob("records/*.md")), [])
+
+    def test_a_finished_body_with_utf8_bom_does_not_duplicate_headers(self):
+        work, root = self.work_repo("work")
+        memory = self.memory_repo("memory", {"work": root})
+        self.register(memory)
+        body = self.base / "bom-body.md"
+        body.write_bytes(
+            b"\xef\xbb\xbf"
+            + "## 2026-11-23 — done\n\n- target: t\n- agent: unknown\n\n".encode("utf-8")
+        )
+        result = self.run_record(work, "new", "--slug", "bom", "--body-file", str(body))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        written = next((memory / "repositories" / "work" / "records").glob("*.md"))
+        text = written.read_text(encoding="utf-8")
+        self.assertEqual(text.count("## 2026-11-23"), 1)
+        self.assertEqual(text.count("- record:"), 1)
+        self.assertIn("- submission-state: local-create", text)
 
     def test_mandate_is_the_hash_of_the_narrowest_governing_goal(self):
         import hashlib

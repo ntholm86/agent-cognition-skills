@@ -11,9 +11,14 @@
   state cannot widen authority. Finished bodies receive visible unresolved
   defaults without overwriting supplied policy. The README names current ACM
   0.10-dev limitations, and a hostile-memory fixture exercises the degraded
-  evidence outcome. `record/SKILL.md` 3.8.0 -> 3.9.0;
-  `improve/SKILL.md` 3.28.0 -> 3.28.1; `intent/SKILL.md` 1.17.0 -> 1.17.1;
-  `goal/SKILL.md` 4.0.1 -> 4.0.2; `learn/SKILL.md` 3.3.0 -> 3.3.1.
+  evidence outcome. Subsequent independent-evaluator repair preserves degraded
+  state in derived reads, rejects receiptless or self-declared acceptance,
+  verifies Goal authority and append-only trail order, fails closed without a
+  human gate when independent capture is unverified, runs the Python suite in
+  CI, and bounds historical convergence claims.
+  `record/SKILL.md` 3.8.0 -> 3.9.1; `improve/SKILL.md` 3.28.0 -> 3.28.2;
+  `intent/SKILL.md` 1.17.0 -> 1.17.2; `goal/SKILL.md` 4.0.1 -> 4.0.3;
+  `learn/SKILL.md` 3.3.0 -> 3.3.2; `probe/SKILL.md` 3.9.1 -> 3.9.2.
   ACS product and citation metadata remain v9.0.0 until a separate release
   decision.
 
