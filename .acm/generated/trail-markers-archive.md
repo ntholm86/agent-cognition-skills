@@ -1388,6 +1388,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** "Not good enough" from the operator is a stopping signal, not an iteration prompt. The correct response to a final quality ruling on a presentation artifact is clean removal, not another draft. The capability gained (render pipeline, constraint list) is real and recorded even though the artifact is gone.
 
+## 2026-08-20 — remove-lifecycle-diagram-not-good-enough
+
+**[!REVERSAL]** The lifecycle diagram was added and removed within the same session. The reversible-cost discipline held (one clean insertion, one clean removal), but the arc shows a draft-approve-render loop that could have checkpointed visually earlier. Reusable lesson: for visual artifacts, render and show before proposing, not after - the local mermaid-cli pipeline now makes that cheap.
+
 ---
 
-**346 markers — 306 realisations, 40 reversals**
+**347 markers — 306 realisations, 41 reversals**

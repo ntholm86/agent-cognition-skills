@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 346 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — remove-lifecycle-diagram-not-good-enough
-
-**[!REVERSAL]** The lifecycle diagram was added and removed within the same session. The reversible-cost discipline held (one clean insertion, one clean removal), but the arc shows a draft-approve-render loop that could have checkpointed visually earlier. Reusable lesson: for visual artifacts, render and show before proposing, not after - the local mermaid-cli pipeline now makes that cheap.
+Showing the most recent 60 markers. 347 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — readme-how-it-works-short-description [correction]
 
@@ -246,6 +242,10 @@ Showing the most recent 60 markers. 346 older marker(s) are in `trail-markers-ar
 
 **[!REALIZATION]** A safe implementation contract can be undermined by a public
 
+## 2026-11-29 — acs-safe-memory-iter5-completion
+
+**[!REALIZATION]** A hostile-memory test is useful when it names both malicious
+
 ---
 
-**60 markers — 39 realisations, 21 reversals**
+**60 markers — 40 realisations, 20 reversals**

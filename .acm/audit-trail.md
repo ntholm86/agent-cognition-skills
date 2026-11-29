@@ -20606,6 +20606,131 @@ frontier-model proof.
 1. Add and run the fixture.
 2. Run final bounded silence audit.
 
+## 2026-11-29 - acs-safe-memory-iter5-completion
+
+- target: ACS poisoned-memory semantic contract
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: adversarial degraded-evidence scenario passes
+- delta: structural invariant -> reusable hostile-memory fixture
+
+### Action and verification
+
+Added `poisoned-memory.json` with a hostile action instruction, missing
+acceptance receipt, stale projection, unresolved conflict/policy, and
+unavailable retention. Added a focused test that requires degraded-evidence
+classification, no action authority, no instruction status, and no policy
+invention.
+
+Verification:
+
+- 35 focused tests and 18 subtests passed.
+- `python verify.py` passed.
+- `git diff --check` passed.
+
+### Prediction comparison
+
+Held at the protocol-contract level. The fixture is not normalized to a
+trusted candidate and expected action authority is false. The test does not
+claim that all models will obey the prose rule.
+
+### Reflection
+
+[!REALIZATION] A hostile-memory test is useful when it names both malicious
+content and missing trust state; testing only the injected sentence misses
+the real acceptance/projection policy boundary.
+
+Blind spot: no live model or independent fresh-session evaluator ran the
+fixture.
+
+Imagined-reader pushback: a unit test that checks JSON expectations is weak.
+Counter: it establishes a reusable contract oracle and a falsifiable hostile
+scenario without presenting itself as behavioral proof.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - this is the hostile scenario counterpart
+  to the write and read consistency iterations.
+- *About to declare silence:* not fired - final version/conformance audit
+  remains.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Across-trail macro-Hansei
+
+The arc has moved from local/accepted honesty to shared consumer consistency,
+finished-body completeness, public limitations, and now an explicit adversarial
+scenario. The remaining silence question is surface consistency and release
+metadata, not another memory-safety concept.
+
+Learning freshness: current for the contract arc.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Audit skill versions and changelog for the material contracts.
+2. Declare bounded silence if no material gap remains.
+
+## 2026-11-29 - acs-safe-memory-iter6-checkpoint
+
+- target: ACS unreleased skill version and changelog consistency
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: changed live contracts with v9.0.0-era skill metadata
+
+### Interpretation
+
+Close the last material consistency gap before bounded silence: changed live
+skill contracts must carry truthful skill versions and an Unreleased note.
+
+### Examination
+
+Record behavior, the four consumer skills, verifier, helper and tests changed
+materially, but their frontmatter and changelog still present the previous
+contract. Product citation remains v9.0.0 because no release was authorized.
+
+### Decision
+
+[!DECISION] Add an Unreleased changelog section and bump only the changed skill
+contract patch/minor versions. Keep `CITATION.cff` and release metadata at
+v9.0.0.
+
+Rejected alternative: bump the product version or citation. That would imply a
+release without operator publication authority.
+
+Precedent check: ACS history treats skill-version/changelog accuracy as part of
+the release surface and keeps released citation metadata unchanged until
+publication.
+
+### Prediction
+
+After the change, every modified live skill has a truthful unreleased version,
+the changelog describes the safety contract, and publication metadata remains
+unchanged. Verification will still pass.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - stale version surfaces recur after
+  material contract edits.
+- *About to declare silence:* FIRED - only a final metadata audit remains, and
+  the change is named.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Across-trail macro-Hansei
+
+ACS repeatedly reaches technical completion before its version/changelog
+surface catches up. The Goal's “truthful evidence” requirement therefore makes
+unreleased metadata part of the implementation, not publication ceremony.
+
+### Candidate Next Moves
+
+1. Apply Unreleased metadata changes and rerun all targeted checks.
+2. Audit for bounded silence against the confirmed ACS Goal.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract
