@@ -20257,3 +20257,57 @@ Goal need: not triggered.
 1. Update Intent/Improve's memory-read contract to reject unavailable,
    partial, stale, deletion-incomplete or conflict-unsafe candidates.
 2. Test a poisoned-memory scenario against that rule.
+
+## 2026-11-29 - acs-safe-memory-iter2-checkpoint
+
+- target: ACS memory-consumption safety contract
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: local consumer drift -> one verified degraded-state rule
+
+### Interpretation
+
+Continue the confirmed ACS Goal by preventing stale, conflicting, incomplete or
+unknown memory from becoming trusted action context.
+
+### Examination
+
+Record now exposes submission and policy state, but Improve, Intent, Goal and
+Learn each independently describe how memory is read. Their shared rule is not
+mechanically checked, so future skill edits could drift.
+
+### Decision
+
+[!DECISION] Define one memory-use safety rule in Record and make all four
+consumer skills reference it through an identical enforced paragraph. Verify
+that drift mechanically in `verify.py`.
+
+Alternative rejected: copy a full state checklist into four skills. It would
+be longer and likely drift.
+
+Precedent check: the repo already verifies one shared ACM traversal paragraph
+across these files, and the confirmed Goal asks for one short testable
+invariant.
+
+### Prediction
+
+After the change, any consumer missing the shared rule fails verification. A
+poisoned, stale or incomplete candidate is treated as degraded data and cannot
+authorize an action. The change will not add a retrieval engine or claim ACM
+services exist.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired - this is a new consumer-side gap after
+  the write-side repair.
+- *About to declare silence:* not fired - a material shared contract change is
+  planned.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Candidate Next Moves
+
+1. Add a semantic poisoned-memory verifier fixture.
+2. Align README conformance language with explicit limitations.
