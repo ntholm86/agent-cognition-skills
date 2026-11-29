@@ -20111,3 +20111,69 @@ future ACS runs consume.
 1. Refresh ACS Learning against the confirmed Goal and this trail record.
 2. Run ACS Improve on the highest-leverage contract gap while preserving
    current Work compatibility.
+
+## 2026-11-29 - acs-safe-memory-iter1-checkpoint
+
+- target: ACS record acceptance-state contract
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: legacy-local write presented ambiguously -> explicit submission state
+
+### Interpretation of the ask
+
+Run Improve on ACS until bounded silence against the confirmed safe-memory
+cognition Goal. Start with the highest-leverage shared contract, not with
+downstream wording.
+
+### Examination
+
+Purpose: the public trail is evidence, not a shared-memory acceptance service.
+The helper writes legacy `.acm/` entries and currently uses “created/appended”
+language without exposing that the resulting record is not backed by an ACM
+acceptance receipt.
+
+Challenge: adding policy fields directly is insufficient if the agent can still
+call a local write accepted.
+
+### Decision
+
+[!DECISION] Make acceptance state explicit in the Record contract and helper:
+bound write returns `accepted` only when the tool's collision-safe create
+succeeds; legacy in-repo append is reported as `local-legacy`, not accepted;
+any unresolved storage or policy outcome is `unknown/unavailable` rather than
+success-shaped.
+
+Rationale: one boundary fix propagates to every skill and prevents Work/ACS
+consumers from mistaking empirical local evidence for governed acceptance.
+
+Alternative rejected: add ACM 0.10 fields to documentation only. That would
+describe completeness while leaving the old misleading outcome.
+
+Precedent check: ACM R-06/R-11/R-18 and the confirmed ACS Goal require explicit
+failure/degraded states and a durable accepted receipt; the current helper has
+no acceptance receipt for legacy mode.
+
+### Prediction
+
+After the change, tests will verify distinct accepted, rejected, local-legacy,
+queued, and unknown/unavailable wording. A legacy append will no longer print
+or imply accepted shared-source status. This will not create a shared-memory
+service or claim a local file has an external receipt.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired - this is the first implementation
+  iteration against the newly confirmed safe-memory Goal.
+- *About to declare silence:* not fired - this is a checkpoint for a planned
+  change.
+- *Contradicts prior `[!REALIZATION]`:* not fired - it extends the existing
+  explicit-failure and evidence-honesty rules.
+- *Operator explicitly asked:* not fired - the operator asked to improve until
+  silence, not for a full arc-level reflection at this checkpoint.
+
+### Candidate Next Moves
+
+1. Add ACM 0.10 policy/projection fields to the record envelope.
+2. Propagate submission-state handling through Intent/Improve/Learn/Goal.
