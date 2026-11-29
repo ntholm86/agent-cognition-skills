@@ -20886,6 +20886,89 @@ local coverage.
 1. Independent fresh-session review of ACS safe-memory contract behavior.
 2. Port the settled invariant to Work and test its lightweight route.
 
+## 2026-11-29 - acs-convergence-repair-checkpoint
+
+- target: ACS three-family material findings
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: bounded local silence -> externally challenged repair cycle
+
+### Interpretation
+
+Complete the three-family convergence round. Opus, GPT and Gemini all ran
+Improve on unchanged commit `c6746095c5e2a8583b72e4d4efc19eee8a029b96` and
+found material issues. Consolidate only findings that violate an existing Goal
+or explicit claim, repair them as one coherent arc, then launch fresh evaluator
+sessions on the new unchanged revision.
+
+### Decision
+
+[!DECISION] Repair the convergent findings in six clusters:
+
+1. Derived readers preserve ACM trust/degradation state and full markers.
+2. Acceptance state cannot be self-declared without a receipt.
+3. `goal.md` delegation and ungated action require verified current authority;
+   independent-capture unavailability is a human-gate failure.
+4. New legacy-trail changes must append after committed EOF and displaced
+   checkpoints receive an explicit reconciliation record.
+5. CI/root tests and standalone skill fallbacks match live contracts.
+6. Historical convergence and hostile-test claims state their actual evidence.
+
+Alternative rejected: fix only the findings common to all three evaluators.
+The Goal requires material independent findings to be considered; not sharing
+wording does not make a concrete violation non-material.
+
+Precedent check: ACM R-16/R-18/R-19/R-20, the confirmed ACS Goal, the Record
+contract, and PEA Operator's Intent/Observable Autonomy all support the repair.
+
+### Prediction
+
+After the repair:
+
+- Quarantined/rejected/unavailable records cannot silently enter derived
+  conclusions.
+- Receiptless `accepted` is rejected.
+- Goal-based delegation is limited to verified current authority or current
+  session confirmation.
+- New trail writes cannot splice before prior EOF.
+- Root pytest and CI execute the intended suite.
+- README/benchmarks bound historical convergence honestly.
+
+What will not happen: ACS will not create a shared acceptance service, fabricate
+independent capture, erase historical lines, or claim production conformance.
+
+### Authority
+
+The operator explicitly requested silence and continued Improve after the
+three-family findings. Routine implementation work may proceed; publication,
+release, and external platform claims remain human-gated.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - authority/evidence ambiguity recurred
+  through write, read, Goal, projection and claim surfaces.
+- *About to declare silence:* not fired; silence was overturned by independent
+  evaluators.
+- *Contradicts prior `[!REALIZATION]`:* FIRED - the prior bounded-silence
+  record missed executable read/projection and Goal-authority defects.
+- *Operator explicitly asked:* FIRED - the operator requested the convergence
+  cycle and true silence.
+
+### Across-trail macro-Hansei
+
+The defect is not six unrelated omissions. The safe-memory arc hardened record
+declarations but not the consumers, authority boundary, or evidence projections.
+The repair must therefore cover the complete claim lifecycle: accepted state,
+derived read, action authority, trail order, test claim, and public conclusion.
+
+### Candidate Next Moves
+
+1. Repair `record.py` and `memory_check.py` as one state boundary.
+2. Repair Goal/AEP authority and evidence gates.
+3. Repair trail/claim/CI consistency.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract
