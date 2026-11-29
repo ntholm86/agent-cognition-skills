@@ -1,5 +1,7 @@
 # learning.md - autonomous-agent-skills
 
+_Derived from the ACS trail through `acs-safe-memory-iter6-completion`, last refreshed 2026-11-29 by Learn. Agent-authored and replaceable; Goal remains authoritative._
+
 ## EAOM delegation addendum - 2026-11-29
 
 Source: EAOM task record `20261129T142800Z-delegation-goal-process-checkpoint`
@@ -30,6 +32,35 @@ Work:
 
 The Goal states the destination. Improve still chooses the implementation
 route.
+
+## ACS safe-memory contract arc - 2026-11-29
+
+1. **ACS now distinguishes evidence persistence from shared acceptance.**
+   Local create, replay and legacy trail writes cannot claim an acceptance
+   receipt. Falsifiable: helper output or a skill calls local persistence
+   accepted without a receipt reference.
+2. **All primary consumers share one verified degraded-memory boundary.**
+   Improve, Intent, Goal and Learn apply the same exact rule; stale projection,
+   missing acceptance, unresolved conflict, incomplete policy, or unavailable
+   retention cannot widen authority. Falsifiable: one consumer treats any of
+   those states as trusted action context.
+3. **Record completeness covers both caller shapes.** Stub creation and
+   finished-body completion expose the same unresolved policy/provenance state.
+   Falsifiable: `--body-file` silently omits a required state field.
+4. **Public claims now match the implementation boundary.** README names ACM
+   0.10-dev and states that ACS lacks a shared acceptance service, authoritative
+   projection service, platform enforcement and independent evidence capture.
+   Falsifiable: a public claim implies conformance or a platform guarantee the
+   implementation does not provide.
+5. **The hostile-memory fixture is a contract oracle, not a behavior proof.**
+   It establishes the expected degraded result for poisoned text plus missing
+   trust state. Falsifiable: live or independent-model testing behaves
+   differently from the fixture's stated boundary.
+6. **The arc reached bounded silence on ACS's local contract surfaces only.**
+   The named bar covers skill prose, `record.py`, verifier, tests, README and
+   Unreleased metadata. Bars not tested: fresh-session obedience, cross-family
+   evaluation, live shared acceptance/projection services, platform DLP/security,
+   production recovery, and release readiness.
 
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 

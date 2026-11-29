@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 348 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — readme-failure-list-scannable-eight
-
-**[!REALIZATION]** The failure list is the suite's claim in miniature: each bold term is a mechanism's reason to exist. Keeping the list honest - every entry maps to a mechanism, no mechanism invents a list entry - is the same discipline the 314 classification applied to the count. The list is now the cheapest audit surface in the README: a skeptic can check eight claims instead of reading eight sections.
+Showing the most recent 60 markers. 349 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-04 — cold-convergence-eval-verifypy-hint-path-fix
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 348 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — acs-safe-memory-iter6-completion
 
 **[!REALIZATION]** For ACS, “contract complete” includes release truthfulness:
+
+## 2026-11-29 — learn-acs-safe-memory-contract-arc
+
+**[!REALIZATION]** ACS has enough local contract evidence to let other umbrella
 
 ---
 

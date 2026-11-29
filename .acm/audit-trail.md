@@ -20822,6 +20822,70 @@ Goal need: not triggered.
 1. Refresh ACS Learning through the full arc.
 2. Independent fresh-session review of the poisoned-memory fixture and contract.
 
+## 2026-11-29 - learn-acs-safe-memory-contract-arc
+
+- target: ACS safe-memory contract arc
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: learn
+- outcome: Learning refreshed; bounded silence preserved with external limits
+
+### Interpretation
+
+Read the six ACS Improve iterations as one arc and distinguish the claims the
+repo now supports from the guarantees still outside the local contract.
+
+### Arc claims
+
+1. The arc repaired one repeated authority/evidence defect family at six
+   boundaries: helper output, consumers, finished bodies, public claims,
+   hostile-memory scenario, and release metadata.
+2. The safe-memory invariant is one mechanically checked rule rather than six
+   independent checklists.
+3. ACS now represents missing policy and acceptance as uncertainty instead of
+   fabricating state.
+4. The strongest remaining uncertainty is not another local prose mismatch;
+   it is live/fresh-session behavior and external service/platform proof.
+
+[!REALIZATION] ACS has enough local contract evidence to let other umbrella
+projects consume its boundary, but its own learning must continue to state
+that local persistence, a receipt reference, and a platform guarantee are
+different claims.
+
+### Loop effectiveness
+
+The work followed the confirmed Goal and used verification at each layer.
+Iteration 6 found stale unreleased metadata rather than inventing another
+policy mechanism, showing the loop remained sensitive to evidence truth.
+
+Quality bar: internal consistency and testable local contract behavior across
+skill prose, helper, verifier, README, Unreleased metadata and hostile fixture.
+
+Not tested: live model obedience, fresh-session/cross-family reviewers,
+external ACM services, AEP/platform security, production recovery or release.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - the same authority/evidence drift appeared
+  at multiple surfaces; the Learn arc names that family.
+- *About to declare silence:* FIRED - bounded silence was declared in iteration
+  6, so the arc limits are repeated here.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked for an arc-level reflection:* not fired - this is
+  the automatic Learn handoff from Improve.
+
+### Across-trail macro-Hansei
+
+The useful next work is external challenge, not another local field. It should
+test the boundary through fresh sessions, real service states and platform
+failure modes; another same-session prose pass would mostly repeat the current
+local coverage.
+
+### Candidate Next Moves
+
+1. Independent fresh-session review of ACS safe-memory contract behavior.
+2. Port the settled invariant to Work and test its lightweight route.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract

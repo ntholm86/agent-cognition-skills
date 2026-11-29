@@ -1396,6 +1396,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** Ten consecutive README entries is not ten improvements; it is one sustained onboarding session, and the trail should be honest about that shape. The presentation plateau named in the diagram-removal entry is now the dominant arc: the suite has run no capability iteration on itself this session. That is legitimate - the adoption quality bar is unmet until a newcomer passes it - but it means the 314 number will not move until attention returns to capability, and an outside reader of this arc would correctly conclude the suite is being marketed, not deepened, right now.
 
+## 2026-08-20 — readme-failure-list-scannable-eight
+
+**[!REALIZATION]** The failure list is the suite's claim in miniature: each bold term is a mechanism's reason to exist. Keeping the list honest - every entry maps to a mechanism, no mechanism invents a list entry - is the same discipline the 314 classification applied to the count. The list is now the cheapest audit surface in the README: a skeptic can check eight claims instead of reading eight sections.
+
 ---
 
-**348 markers — 307 realisations, 41 reversals**
+**349 markers — 308 realisations, 41 reversals**
