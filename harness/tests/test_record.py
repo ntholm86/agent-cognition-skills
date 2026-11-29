@@ -182,7 +182,31 @@ class RecordingTests(MemoryFixture):
         self.assertIn("- scope: repositories/work\n", text)
         self.assertIn(f"- repository: work @ {root}\n", text)
         self.assertIn("- target: t\n- agent: unknown\n", text)
+        self.assertIn("- sensitivity-or-data-class: unresolved\n", text)
+        self.assertIn("- submission-state: unknown/unavailable\n", text)
+        self.assertIn("- acceptance-receipt: unknown/unavailable\n", text)
         self.assertLess(text.index("- record:"), text.index("- target:"))
+
+    def test_finished_body_keeps_explicit_policy_values(self):
+        work, root = self.work_repo("work")
+        memory = self.memory_repo("memory", {"work": root})
+        self.register(memory)
+        body = self.base / "explicit-body.md"
+        body.write_text(
+            "## 2026-11-23 — explicit\n\n"
+            "- target: t\n"
+            "- agent: unknown\n"
+            "- sensitivity-or-data-class: public\n"
+            "- submission-state: quarantined\n"
+            "- acceptance-receipt: review/123\n",
+            encoding="utf-8",
+        )
+        result = self.run_record(work, "new", "--slug", "explicit", "--body-file", str(body))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        text = next((memory / "repositories" / "work" / "records").glob("*.md")).read_text(encoding="utf-8")
+        self.assertIn("- sensitivity-or-data-class: public\n", text)
+        self.assertIn("- submission-state: quarantined\n", text)
+        self.assertIn("- acceptance-receipt: review/123\n", text)
 
     def test_a_finished_body_that_names_another_identifier_is_refused(self):
         work, root = self.work_repo("work")

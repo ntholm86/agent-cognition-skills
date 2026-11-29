@@ -20378,6 +20378,122 @@ future caller shapes cannot reintroduce silent policy omission.
 1. Update README conformance to ACM 0.10 and named limitations.
 2. Run an end-to-end poisoned-memory semantic fixture.
 
+## 2026-11-29 - acs-safe-memory-iter3-completion
+
+- target: ACS finished-body record completeness
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: complete records carry explicit policy and state defaults
+- delta: silent omission -> explicit unresolved or supplied policy fields
+
+### Action and verification
+
+Updated `record.py` so `--body-file` adds missing sensitivity, retention,
+training-use, provenance, conflict, projection, submission, and receipt fields.
+Explicit values supplied by the body remain unchanged.
+
+Verification:
+
+- 34 focused tests and 18 subtests passed.
+- `python verify.py` passed.
+- `git diff --check` passed.
+
+### Prediction comparison
+
+Held. A finished body can still be recorded as preflight or unfinished work,
+but its missing policy is visible and the submission is not silently accepted.
+No policy value was inferred and no receipt was fabricated.
+
+### Reflection
+
+[!REALIZATION] Stub-only completeness is not enough: the helper must enforce
+the same visible uncertainty at the finished-body boundary.
+
+Blind spot: this is structural metadata enforcement; it does not verify that a
+caller supplied truthful classifications.
+
+Imagined-reader pushback: defaulting to `unresolved` is success-shaped. Counter:
+it is paired with `unknown/unavailable` receipt/submission state and cannot
+authorize a governed action.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - the third iteration closed a second
+  caller shape for the same missing-state class.
+- *About to declare silence:* not fired - README and conformance surfaces
+  still need ACM 0.10 alignment and semantic proof.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Across-trail macro-Hansei
+
+The arc is now at a coherent write boundary: stubs and finished bodies expose
+the same policy/provenance uncertainty. Repeated fixes occurred because those
+two caller shapes bypassed one another, not because the Goal was wrong.
+
+Learning freshness: current for this iteration.
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Align README conformance and release claims with ACM 0.10.
+2. Add an end-to-end semantic poisoned-memory scenario.
+
+## 2026-11-29 - acs-safe-memory-iter4-checkpoint
+
+- target: ACS public conformance claims
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: stale ACM conformance wording -> explicit ACS 0.10 limitations
+
+### Interpretation
+
+Continue until the public ACS claim surface accurately states what the skills
+do and do not implement after ACM 0.10.
+
+### Examination
+
+README currently says ACS follows specification v0.8.0 and describes a 2026-11
+implementation matrix before the new 0.10 receipt/projection/policy states.
+That text can imply conformance where the implementation only emits explicit
+local state and unresolved fields.
+
+### Decision
+
+[!DECISION] Update README conformance to ACM 0.10-dev/current text and name the
+new limits plainly: no shared acceptance receipt service, no authoritative
+projection-state service, no policy-classification oracle, and no independent
+evidence capture.
+
+Rejected alternative: leave the version current while silently carrying a
+stale matrix. That would make the claim less trustworthy than the code.
+
+Precedent check: the ACS Goal says unmet requirements are stated plainly;
+ACM Learning and the prior AEP carry-forward separate component contracts
+from platform controls.
+
+### Prediction
+
+A reader will see that ACS follows the current specification by contract and
+explicit limitation, not that ACS is conformant or production-ready. No
+release or version number is changed.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired - public conformance drift is a new
+  surface after the shared contract was made executable.
+- *About to declare silence:* not fired.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Candidate Next Moves
+
+1. Add a semantic poisoned-memory test fixture after claim surfaces are true.
+2. Run final skill-wide consistency and bounded silence audit.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract

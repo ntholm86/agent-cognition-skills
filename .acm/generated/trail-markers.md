@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 344 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — readme-lifecycle-machine-diagram
-
-**[!REALIZATION]** Presentation runs cluster: when the operator's attention is on how the suite presents, that is where the iterations go - eight of the last ten entries. Under the 2026-08-20 classification rule none of them move the self-improvement number, which is the metric working as intended: the count no longer rewards polishing the shop window. The open question for the next arc is whether the suite's capability work resumes after the presentation plateau, or whether presentation is what the target currently needs most. Evidence for the latter: the adoption quality bar is unmet until a newcomer passes it.
+Showing the most recent 60 markers. 345 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — remove-lifecycle-diagram-not-good-enough
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 344 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — acs-safe-memory-iter2-completion
 
 **[!REALIZATION]** A safety rule repeated in four skills needs a verifier, not a
+
+## 2026-11-29 — acs-safe-memory-iter3-completion
+
+**[!REALIZATION]** Stub-only completeness is not enough: the helper must enforce
 
 ---
 

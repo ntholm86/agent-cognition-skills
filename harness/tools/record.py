@@ -467,6 +467,18 @@ def _mandate_hash(scope: Path, memory: Path) -> str:
 
 
 MACHINE_FIELDS = ("record", "format", "time", "scope", "repository", "mandate")
+POLICY_FIELD_DEFAULTS = {
+    "sensitivity-or-data-class": "unresolved",
+    "retention-state": "unresolved",
+    "retention-policy-revision": "unresolved",
+    "training-use-policy": "unresolved",
+    "provenance": "agent-self-report",
+    "source-or-derivation": "source",
+    "conflict-state": "unknown",
+    "projection-state": "unavailable",
+    "submission-state": "unknown/unavailable",
+    "acceptance-receipt": "unknown/unavailable",
+}
 
 
 def _with_machine_fields(body: str, values: dict[str, str]) -> str:
@@ -483,6 +495,11 @@ def _with_machine_fields(body: str, values: dict[str, str]) -> str:
     if "record" in present and present["record"] != values["record"]:
         raise RuntimeError(f"the body's '- record: {present['record']}' names another identifier than {values['record']}; omit the line and the tool adds it")
     added = [f"- {name}: {values[name]}" for name in MACHINE_FIELDS if name not in present]
+    added.extend(
+        f"- {name}: {default}"
+        for name, default in POLICY_FIELD_DEFAULTS.items()
+        if name not in present
+    )
     if not added:
         return "\n".join(lines)
     if end == start:
