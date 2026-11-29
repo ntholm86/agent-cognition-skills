@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 342 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-08-20 — conservative-count-framing-no-overclaim
-
-**[!REALIZATION]** The count defect was never only drift: the metric never measured the claim. A number that counts trail entries cannot headline a claim about capability improvement, no matter how fresh it is. This resolves the standing count-policy question from the last two entries in an unexpected direction - the policy question was downstream of the definition question, and the definition now says: runs are claimed, improvements must be earned by classification. The deferred re-audit inherits the boundary rulings as its first task.
+Showing the most recent 60 markers. 343 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-08-20 — publish-314-self-improvement-iterations
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 342 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — current-acs-cross-link-audit
 
 **[!REALIZATION]** Permanent redirects are recovery infrastructure, not canonical source metadata. Current repositories should point directly to the new address even when the old address still resolves.
+
+## 2026-11-29 — acs-safe-memory-iter1-completion
+
+**[!REALIZATION]** For a prose-and-helper implementation, honesty about acceptance
 
 ---
 

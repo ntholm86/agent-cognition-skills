@@ -289,6 +289,16 @@ LEGACY_HEADER = """\
 - skill: {skill}
 - outcome: TODO
 - delta: TODO
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
 """
 
 # A bound-scope record carries the attribution record/SKILL.md requires (ACM R-16); a record without a `format` line is format 1.
@@ -309,6 +319,16 @@ RECORD_HEADER = """\
 - skill: {skill}
 - outcome: TODO
 - delta: TODO
+- sensitivity-or-data-class: TODO (policy class or unresolved; never inferred)
+- retention-state: TODO (retained, withheld, held, erasure or unresolved)
+- retention-policy-revision: TODO (policy revision or unresolved)
+- training-use-policy: TODO (policy reference or unresolved)
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: TODO (accepted, rejected, queued, quarantined, local-legacy or unknown/unavailable)
+- acceptance-receipt: TODO (durable receipt reference or unknown/unavailable)
 """
 
 STUB_BODY = """\
@@ -503,8 +523,12 @@ def _new_record(args: argparse.Namespace) -> int:
     except RuntimeError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-    verb = "created record" if created else "identical record already accepted"
+    verb = "created record" if created else "identical local record replay"
     print(f"{verb}: {path}")
+    if created:
+        print("submission-state: local-create; no shared acceptance receipt supplied")
+    else:
+        print("submission-state: local idempotent replay; no new acceptance proved")
     return 0
 
 
@@ -534,6 +558,7 @@ def cmd_new(args: argparse.Namespace) -> int:
     start_line = existing.count("\n") + 1
     end_line = new_text.count("\n")
     print(f"appended stub: {LOG.relative_to(ROOT).as_posix()} lines {start_line}-{end_line}")
+    print("submission-state: local-legacy; not accepted shared ACM source")
     print(f"  date: {date}")
     print(f"  slug: {args.slug}")
     return 0

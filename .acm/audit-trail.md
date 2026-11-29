@@ -20177,3 +20177,83 @@ service or claim a local file has an external receipt.
 
 1. Add ACM 0.10 policy/projection fields to the record envelope.
 2. Propagate submission-state handling through Intent/Improve/Learn/Goal.
+
+## 2026-11-29 - acs-safe-memory-iter1-completion
+
+- target: ACS record acceptance-state contract
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: explicit local-versus-shared submission state
+- delta: success-shaped local writes -> honest ACM 0.10 state contract
+
+### Interpretation of the ask
+
+Continue Improve from the confirmed ACS Goal until bounded silence, preserving
+the public `.acm/` trail as empirical evidence.
+
+### Action and verification
+
+Updated `record/SKILL.md`, `record.py`, and focused record tests. New stubs
+carry ACM 0.10 policy/provenance fields as explicit TODO or unresolved values.
+The helper reports `local-create`, idempotent local replay, or `local-legacy`
+instead of claiming a shared acceptance receipt. The Skill treats `accepted`
+as dependent on an actual receipt.
+
+Verification:
+
+- `pytest -q harness/tests/test_record.py harness/tests/test_verify.py`
+- 32 tests and 17 subtests passed.
+- `python verify.py` passed.
+- `git diff --check` passed.
+
+### Prediction comparison
+
+The prediction held. A bound or legacy helper write no longer implies shared
+ACM acceptance, and tests enforce that wording. The change did not create a
+service, fabricate a receipt, or invent policy values.
+
+### Reflection
+
+[!REALIZATION] For a prose-and-helper implementation, honesty about acceptance
+state is the first safety boundary: local persistence is evidence of a write,
+not proof that shared policy accepted it.
+
+Falsifiable model: the remaining major ACS gap is not terminology in Record;
+it is whether Intent/Improve consistently require and act on these states
+before consequential work.
+
+Blind spot: this iteration did not execute a real shared-memory acceptance
+service because ACS does not own one.
+
+Imagined-reader pushback: `local-create` adds another state. Counter: it prevents
+the more dangerous ambiguity of calling uncertain persistence `accepted`.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - this iteration closes the same
+  evidence-versus-authority ambiguity that required the Goal confirmation.
+- *About to declare silence:* not fired - state consumption still needs
+  propagation across the skill surfaces.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired - the request was implementation work,
+  not an independent arc read.
+
+### Across-trail macro-Hansei
+
+The arc shows ACS repeatedly conflating durable local artifacts with governed
+authority or acceptance. The Goal, the helper message, and the Record contract
+now separate those claims at the common entry point. The next remaining defect
+class is consumer behavior: other skills reading memory must refuse stale or
+uncertain state rather than merely record it accurately.
+
+Learning freshness: current for the iteration; a broader Learn remains after
+the remaining ACS surfaces are aligned.
+
+Goal need: not triggered.
+
+### Candidate Next Moves
+
+1. Update Intent/Improve's memory-read contract to reject unavailable,
+   partial, stale, deletion-incomplete or conflict-unsafe candidates.
+2. Test a poisoned-memory scenario against that rule.

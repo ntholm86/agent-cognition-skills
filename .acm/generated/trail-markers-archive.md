@@ -1372,6 +1372,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** The count is now synchronized across three surfaces by hand for the fifth time, and this entry plus the website entry make the true parser count 293 (380 self-targeted) the moment they are committed - the published 377 is stale by construction at commit time. This is the strongest evidence yet for the deferred destination-level policy: any hand-maintained published number is a snapshot that begins drifting immediately, and the honest fixes are mechanical generation, an explicit as-of convention, or accepted documented staleness. The question stays with the operator.
 
+## 2026-08-20 — conservative-count-framing-no-overclaim
+
+**[!REALIZATION]** The count defect was never only drift: the metric never measured the claim. A number that counts trail entries cannot headline a claim about capability improvement, no matter how fresh it is. This resolves the standing count-policy question from the last two entries in an unexpected direction - the policy question was downstream of the definition question, and the definition now says: runs are claimed, improvements must be earned by classification. The deferred re-audit inherits the boundary rulings as its first task.
+
 ---
 
-**342 markers — 302 realisations, 40 reversals**
+**343 markers — 303 realisations, 40 reversals**

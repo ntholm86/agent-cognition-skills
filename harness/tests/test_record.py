@@ -161,6 +161,10 @@ class RecordingTests(MemoryFixture):
         self.assertIn("- scope: repositories/work\n", text)
         self.assertIn(f"- repository: work @ {root}\n", text)
         self.assertIn("- mandate: none\n", text)
+        self.assertIn("- sensitivity-or-data-class: TODO", text)
+        self.assertIn("- submission-state: TODO", text)
+        self.assertIn("- acceptance-receipt: TODO", text)
+        self.assertIn("submission-state: local-create", result.stdout)
         self.assertFalse((work / ".acm").exists())
 
     def test_a_finished_body_gets_the_header_lines_the_tool_knows(self):
@@ -317,6 +321,7 @@ class RecordingTests(MemoryFixture):
         result = self.run_record(work, "new", "--slug", "legacy-entry")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("legacy in-repo memory", result.stderr)
+        self.assertIn("submission-state: local-legacy; not accepted shared ACM source", result.stdout)
         self.assertIn("legacy-entry", log.read_text(encoding="utf-8"))
         self.assertFalse((work / ".acm" / "records").exists())
 
