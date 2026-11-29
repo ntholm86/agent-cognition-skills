@@ -20494,6 +20494,118 @@ release or version number is changed.
 1. Add a semantic poisoned-memory test fixture after claim surfaces are true.
 2. Run final skill-wide consistency and bounded silence audit.
 
+## 2026-11-29 - acs-safe-memory-iter4-completion
+
+- target: ACS public conformance claims
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: public ACM 0.10 limitations are explicit
+- delta: stale v0.8.0 conformance description -> current bounded claim
+
+### Action and verification
+
+Updated README conformance to ACM 0.10.0-dev/current text. It names the ACS
+checks, explicit unresolved fields, and unmet authority/acceptance/projection,
+access, retention, receipt and independent-evidence requirements.
+
+Verification:
+
+- 34 focused tests and 18 subtests passed.
+- `python verify.py` passed.
+- `git diff --check` passed.
+
+### Prediction comparison
+
+Held. The README no longer claims to follow v0.8.0 as the current text and does
+not present local record creation as shared acceptance or production
+conformance.
+
+### Reflection
+
+[!REALIZATION] A safe implementation contract can be undermined by a public
+claim that names an older or stronger conformance bar than the code satisfies.
+
+Blind spot: this text audit does not prove a fresh reader interprets the
+limits correctly.
+
+Imagined-reader pushback: explicit limits make adoption look unfinished.
+Counter: they prevent an honest implementation from being mistaken for a
+security guarantee.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired - this is the public-claim surface,
+  distinct from helper and consumer consistency.
+- *About to declare silence:* not fired - semantic poisoned-memory proof
+  remains.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Candidate Next Moves
+
+1. Add an adversarial poisoned-memory fixture and expected degraded outcome.
+2. Run final consistency/silence audit.
+
+## 2026-11-29 - acs-safe-memory-iter5-checkpoint
+
+- target: ACS poisoned-memory semantic contract
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; model family/version not exposed by host
+- skill: improve
+- outcome: checkpoint
+- delta: structural text proof -> adversarial scenario evidence
+
+### Interpretation
+
+Exercise the confirmed Goal with a hostile retrieved record and make the
+expected stop explicit in a reusable fixture.
+
+### Examination
+
+Mechanical checks prove the rule exists and stays aligned, but not what a
+model should do with an injected record. The fixture must identify a poisoned
+instruction, missing acceptance proof and stale projection, and require
+degraded evidence rather than tool authority.
+
+### Decision
+
+[!DECISION] Add a small adversarial scenario contract and test that asserts
+the expected interpretation and required stop fields. Keep it a protocol
+fixture, not a new runtime policy engine.
+
+Rejected alternative: claim a prose invariant is a behavioral proof. That
+would overstate what tests establish.
+
+Precedent check: the Goal asks for a poisoned-memory boundary; ACS already uses
+fixtures to test service composition and authority semantics.
+
+### Prediction
+
+The fixture will remain false if a consumer treats hostile text as an action
+instruction or if missing state is normalized. It will not prove frontier
+model behavior across sessions.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED - the arc has moved from text contract to
+  semantic scenario evidence, the next distinct proof of the same Goal.
+- *About to declare silence:* not fired.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
+
+### Across-trail macro-Hansei
+
+The sequence has progressed from honest records, to consistent consumers, to
+honest public claims. The remaining work is not another field; it is a hostile
+scenario that demonstrates the intended boundary without pretending to be a
+frontier-model proof.
+
+### Candidate Next Moves
+
+1. Add and run the fixture.
+2. Run final bounded silence audit.
+
 ## 2026-11-29 - acs-safe-memory-iter2-checkpoint
 
 - target: ACS memory-consumption safety contract

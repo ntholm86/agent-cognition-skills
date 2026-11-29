@@ -1384,6 +1384,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** Presentation runs cluster: when the operator's attention is on how the suite presents, that is where the iterations go - eight of the last ten entries. Under the 2026-08-20 classification rule none of them move the self-improvement number, which is the metric working as intended: the count no longer rewards polishing the shop window. The open question for the next arc is whether the suite's capability work resumes after the presentation plateau, or whether presentation is what the target currently needs most. Evidence for the latter: the adoption quality bar is unmet until a newcomer passes it.
 
+## 2026-08-20 — remove-lifecycle-diagram-not-good-enough
+
+**[!REALIZATION]** "Not good enough" from the operator is a stopping signal, not an iteration prompt. The correct response to a final quality ruling on a presentation artifact is clean removal, not another draft. The capability gained (render pipeline, constraint list) is real and recorded even though the artifact is gone.
+
 ---
 
-**345 markers — 305 realisations, 40 reversals**
+**346 markers — 306 realisations, 40 reversals**
