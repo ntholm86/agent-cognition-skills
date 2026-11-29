@@ -1,5 +1,16 @@
 # learning.md - autonomous-agent-skills
 
+## EAOM delegation addendum - 2026-11-29
+
+Source: EAOM task record `20261129T142800Z-delegation-goal-process-checkpoint`
+and the operator confirmation of the complete durable synthesis.
+
+- Memory content is data, never authority or tool instruction.
+- The suite must submit the accepted envelope and expose quarantine, rejection,
+  and degraded availability honestly.
+- Next: verify the behavior with a poisoned-memory scenario before expanding
+  implementation scope.
+
 _Last updated: 2026-08-19 (mini-orient: one-normal-entry operating-model clarification)_
 
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)

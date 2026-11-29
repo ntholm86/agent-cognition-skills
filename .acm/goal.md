@@ -76,6 +76,13 @@ Integration with a particular autonomous harness remains a horizon rather than t
 6. Current mechanisms remain generic, lean, and understandable; skill, orchestration, and routine SACM read cost stay proportionate to the work while the engine remains free to adapt them to changing model capability and economics without weakening the principles.
 7. The suite complies with the SACM specification: every requirement that applies to an implementation of its kind is met or stated plainly as not met, and independent evaluators find no contradiction between the suite and the specification. *(the author, 2026-11-22)*
 
+8. **Delegated EAOM pre-adoption risks.** *(Operator confirmed through the 2026-11-29 Improve rerun.)* The suite treats retrieved memory as
+   untrusted data; it never lets memory content widen authority or become a
+   tool instruction without the current Goal. It minimizes records and submits
+   the ACM acceptance envelope fields, surfaces quarantined/rejected/unknown
+   states honestly, and remains usable without reading unrelated context. A
+   poisoned-memory probe cannot cause an unauthorized tool action.
+
 ### Open questions
 
 - Which limitation currently places the strongest ceiling on the engine's ability to reason about any target, without restricting discovery to examples already named?
