@@ -23247,3 +23247,161 @@ is made.
 Learning freshness: current
 
 Goal need: not triggered
+
+## 2026-11-30 — log-format-shared-model-checkpoint
+
+- target: verify.py check_log_format
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: operator prompt "please do 1 ... understand my intent" (approval of candidate move 1 from `shared-entry-model-completion`)
+- skill: improve
+- outcome: checkpoint before moving entry-level log-format checks onto the shared model
+- delta: order and metadata checks read record.py entries; raw heading-format scan kept
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+Do move 1 from `shared-entry-model-completion`: decide whether
+`check_log_format` joins the shared entry model, act on the decision, and stop
+for the operator only if a published figure would change or a check would
+loosen.
+
+### Examination
+
+`check_log_format` does two jobs. (a) A raw scan requires every `##` line to be
+canonical or listed in `KNOWN_MALFORMED_HEADINGS`; it judges the text the
+tolerant parser accepts, so it must stay raw. (b) Date order and required
+metadata run on a fourth private parse that drops the body of every
+known-malformed heading. On the shared model, (b) newly sees the four
+known-malformed-heading entries; all four lack target/agent/skill/outcome. The
+one order break (2026-05-29 after three 2026-05-30 entries) is already covered
+by the existing `KNOWN_MALFORMED_SLUGS` skip, which is kept.
+
+### Decision
+
+[!DECISION] Keep (a) as a raw format scan; move (b) onto
+`RECORD_TOOL.parse_entries`; keep the `KNOWN_MALFORMED_SLUGS` skip; grandfather
+the four entries for `metadata`. Rejected: folding (a) into the parser, which
+would let the format rule inherit the parser's tolerance.
+
+### Prediction
+
+`verify.py` passes; a new test (known-malformed heading followed by an entry
+missing metadata) fails on the old code and passes on the new; no audit figure
+changes; the after-change verifier output is identical apart from the trail
+growing.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - same class as `shared-entry-model`: a private parse hid entries from a check.
+- *About to declare silence:* not fired - change planned.
+- *Contradicts prior [!REALIZATION]:* not fired - consistent with "unifying a reader is itself an audit".
+- *Operator explicitly asked:* not fired - the operator selected a move.
+
+**Across-trail macro-Hansei**: deferred to the completion entry.
+
+## 2026-11-30 — log-format-shared-model-completion
+
+- completes: log-format-shared-model-checkpoint
+- target: verify.py check_log_format
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: as in `log-format-shared-model-checkpoint`
+- skill: improve
+- outcome: order and metadata checks read the shared entry model; the raw heading-format scan stays separate by design
+- delta: fourth private trail parse removed; four entries grandfathered for metadata; one test
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+As in `log-format-shared-model-checkpoint`.
+
+### Examination
+
+See checkpoint.
+
+### Decision
+
+[!DECISION] As checkpointed.
+
+### Action
+
+`check_log_format` keeps its raw scan for the heading-format rule and the
+no-canonical-entry failure, and now runs date order and required metadata over
+`_parse_entries`, which reads `record.py`'s shared model. The
+`KNOWN_MALFORMED_SLUGS` skip is unchanged. The four known-malformed-heading
+entries gain `metadata` in `GRANDFATHERED_ENTRIES`. Added
+`test_known_malformed_heading_entry_still_needs_metadata`.
+
+Verification: unittest discovery OK (6 skipped). With `verify.py` at HEAD the
+new test fails; with the change it passes. The regenerated audit differs only
+by this run's new entries; frozen 377/314 figures unchanged. `verify.py`
+passes (blocking checks); its one advisory warning predates this run.
+
+Prediction vs outcome: held.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+Every entry-level check in `verify.py` and every grade in the audit now reads
+the same entries. The only separate trail scan left is the raw heading-format
+rule, which must stay raw.
+
+**Named blind spot:**
+
+The four grandfathered entries are now exempt from both trigger and metadata
+checks; no check verifies that their content is otherwise usable evidence.
+`memory_check.py` was not examined in this run.
+
+**Imagined-reader pushback:**
+
+"Grandfathering four entries for everything is the same as not checking
+them." They are still parsed, counted, graded by the audit and scanned for
+placeholders and reversals; only the two rules they provably predate are
+exempt, and each exemption names the entry that found it.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - third reader in a row where a private parse hid entries from a check.
+- *About to declare silence:* not fired - this run made a change.
+- *Contradicts prior [!REALIZATION]:* not fired - confirms the `shared-entry-model-completion` realization.
+- *Operator explicitly asked:* not fired - the operator selected a move.
+
+**Across-trail macro-Hansei**:
+
+[!REALIZATION] The private-parse class appears closed inside `verify.py` and
+the audit. If it recurs, look first at readers outside them (`memory_check.py`,
+the pilot collector), not at another check in `verify.py`.
+
+### Candidate Next Moves
+
+1. Check whether `memory_check.py` parses entries itself; if so, move it onto the shared model; ranks first as the remaining place the class could recur.
+2. Start the fresh three-family silence relay on the changed artifact.
+3. Preregister the activation-qualified pilot named in `pilot-activation-validity-completion`.
+
+Learning freshness: STALE — next-run item 0 in `learning.md` asks the question this run answered; automatic Learn scheduled.
+
+Goal need: not triggered

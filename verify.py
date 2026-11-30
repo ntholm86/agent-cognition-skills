@@ -271,41 +271,23 @@ def check_log_format() -> list[str]:
     if "\ufffd" in text:
         failures.append("the trail contains U+FFFD replacement characters")
 
-    entries: list[tuple[str, str, str]] = []
-    current_date: str | None = None
-    current_slug: str | None = None
-    current_body: list[str] = []
-    # Any level-2 heading must be a recognisable entry heading. Previously only
-    # date-leading headings were checked, so a dateless heading matched nothing
-    # and silently became body text of the preceding entry.
+    # Any level-2 heading must be a recognisable entry heading. This raw scan
+    # is the format rule; it stays separate from the shared entry model, which
+    # deliberately tolerates drifted headings.
     any_heading = re.compile(r"^##\s+\S")
+    canonical = 0
     for line in text.splitlines():
-        m = ENTRY_HEADING.match(line)
-        if m:
-            if current_date is not None:
-                entries.append((current_date, current_slug or "", "\n".join(current_body)))
-            current_date, current_slug = m.group(1), m.group(2)
-            current_body = []
-        elif any_heading.match(line):
-            if line.rstrip() in KNOWN_MALFORMED_HEADINGS:
-                if current_date is not None:
-                    entries.append((current_date, current_slug or "", "\n".join(current_body)))
-                current_date = None
-                current_slug = None
-                current_body = []
-                continue
+        if ENTRY_HEADING.match(line):
+            canonical += 1
+        elif any_heading.match(line) and line.rstrip() not in KNOWN_MALFORMED_HEADINGS:
             failures.append(f"malformed entry heading in the trail: {line}")
-        elif current_date is not None:
-            current_body.append(line)
-    if current_date is not None:
-        entries.append((current_date, current_slug or "", "\n".join(current_body)))
 
-    if not entries:
+    if not canonical:
         failures.append("the trail contains no entries matching '## YYYY-MM-DD — slug'")
         return failures
 
     prev_date: str | None = None
-    for date, slug, body in entries:
+    for date, slug, body in _parse_entries(text):
         if slug in KNOWN_MALFORMED_SLUGS:
             continue
         if prev_date is not None and date < prev_date:
@@ -705,13 +687,14 @@ GRANDFATHERED_ENTRIES: dict[str, set[str]] = {
     "pilot-activation-validity-completion": {"placeholder"},
     "iteration-procedure-audit-checkpoint": {"placeholder"},
     "iteration-procedure-audit-completion": {"placeholder"},
-    # Non-canonical headings that verify.py folded into the preceding entry
-    # until it adopted record.py's shared entry model; checked alone for the
-    # first time in "shared-entry-model-completion".
-    "acm-scope-stop-conditions-propagated": {"trigger"},
-    "cross-model-replication-layered-improve": {"trigger"},
-    "orient-after-cross-model-replication": {"trigger"},
-    "conditional-routing-experiment-case-3": {"trigger"},
+    # Non-canonical headings that verify.py folded into the preceding entry or
+    # dropped until it adopted record.py's shared entry model; checked alone for
+    # the first time in "shared-entry-model-completion" (trigger) and
+    # "log-format-shared-model-completion" (metadata).
+    "acm-scope-stop-conditions-propagated": {"trigger", "metadata"},
+    "cross-model-replication-layered-improve": {"trigger", "metadata"},
+    "orient-after-cross-model-replication": {"trigger", "metadata"},
+    "conditional-routing-experiment-case-3": {"trigger", "metadata"},
     "Improve: name the protocol-vs-structural limitation in README": {"metadata", "trigger"},
     "protocol-vs-structural-limitation-readme [correction]": {"trigger"},
     # Pre-existing entries committed before the v3.8.0 reflection contract's

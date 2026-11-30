@@ -1488,6 +1488,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Reverses the wording decision of the preceding entry (readme-convergence-is-operator-arranged): the label "You arrange it", the operator-addressed closing sentence, and Workflow step 3 are withdrawn. The finding that "Automatic" was wrong stands.
 
+## 2026-09-09 — named-task-scopes-inside-repo-acm
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The ACM scope axis was specified as a filesystem property, but the unit of memory that actually needs separating is the mandate, not the directory. Tasks in one bounded context share files and diverge in purpose; a scope keyed to the confirmed mandate follows purpose, and the existing Intent gate is already where purpose is confirmed. This is the same move as the 2026-08-16 authority arc (authority from explicit mandate, not from context or silence) applied to memory placement.
+
 ---
 
-**371 markers — 324 realisations, 47 reversals**
+**372 markers — 325 realisations, 47 reversals**

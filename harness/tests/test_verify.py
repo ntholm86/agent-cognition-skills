@@ -117,6 +117,18 @@ class UnfilledPlaceholderTests(unittest.TestCase):
         self.assertEqual([slug for _, slug, _ in entries], ["first", "second"])
         self.assertNotIn("body two", entries[0][2])
 
+    def test_known_malformed_heading_entry_still_needs_metadata(self):
+        body = (
+            "- target: t\n- agent: a\n- skill: s\n- outcome: o\n\n"
+            "## Entry: drifted\n\nno metadata here\n"
+        )
+        with synthetic_trail(body, "first"), patch.object(
+            verify, "KNOWN_MALFORMED_HEADINGS", frozenset({"## Entry: drifted"})
+        ):
+            failures = verify.check_log_format()
+        self.assertEqual(len(failures), 4)
+        self.assertTrue(all("'2026-09-05 drifted'" in f for f in failures))
+
 
 class CitationVersionTests(unittest.TestCase):
     def check(self, changelog: str, citation: str) -> list[str]:

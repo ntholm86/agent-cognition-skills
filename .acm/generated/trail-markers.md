@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 371 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-09 — named-task-scopes-inside-repo-acm
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The ACM scope axis was specified as a filesystem property, but the unit of memory that actually needs separating is the mandate, not the directory. Tasks in one bounded context share files and diverge in purpose; a scope keyed to the confirmed mandate follows purpose, and the existing Intent gate is already where purpose is confirmed. This is the same move as the 2026-08-16 authority arc (authority from explicit mandate, not from context or silence) applied to memory placement.
+Showing the most recent 60 markers. 372 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-09 — harness-tools-tier-aligned-to-current-contracts
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 371 older marker(s) are in `trail-markers-ar
 ## 2026-11-30 — shared-entry-model-completion
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The fix for a recurring disagreement class was structural and also surfaced evidence the old structure hid: four entries had never been checked alone, and two complete runs had been undercounted. Unifying a reader is itself an audit; its diff should be measured and shown before it lands.
+
+## 2026-11-30 — log-format-shared-model-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The private-parse class appears closed inside `verify.py` and the audit. If it recurs, look first at readers outside them (`memory_check.py`, the pilot collector), not at another check in `verify.py`.
 
 ---
 
