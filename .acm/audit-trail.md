@@ -24657,3 +24657,40 @@ unchanged (prose only).
 ### Validation
 
 test_record passes (prose change only). Held.
+## 2026-11-30 — quick-wins-checkpoint
+
+- record: 20261130T164339Z-quick-wins-checkpoint
+- format: legacy-iteration
+- time: 2026-11-30T16.43.39Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ ecb7aa0
+- target: harness/tools/record.py
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- skills: ecb7aa076e1c unchanged
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bars 8 and 9
+- authority: operator Proceed with routine gates delegated (2026-11-30); operator rule: "every time we change the skills we need to re-install them"
+- skill: improve
+- outcome: checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Decision and prediction
+
+[!DECISION] Q1: 'record.py skills' also compares the installed files with
+the skills clone it runs from (or --source) and reports "outdated" with the
+files when the source has newer text, so a forgotten reinstall shows in
+Improve's start-of-run check and in each record's skills field. Q2: legacy
+entries without policy fields read as degraded in summary and index.
+
+Prediction: new tests pass; existing tests pass; on this machine the check
+reports unchanged after reinstall and outdated after a source edit.
