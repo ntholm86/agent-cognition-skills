@@ -1,6 +1,6 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `learn-relay1-silence-identity`,
+_Derived view of the ACS trail through `learn-record-isolation-state-boundary`,
 last refreshed 2026-11-30 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 
@@ -76,11 +76,19 @@ GPT-6.2 Sol and Gemini 4 Carbon on commit
    degraded-state laundering, Goal-marker authority, fixture vacuity, stale
    derived views, and append-order gaps. Falsifiable: a header, marker or
    authority variant bypasses the repaired shared parser and verifier.
-8. **State is now consumed as one parsed boundary.** `record.py` isolates
-   records, parses header metadata, rejects duplicate/forged receipt state,
-   preserves degraded markers, excludes rejected/quarantined/unavailable
-   records, and redacts index/summary output. Falsifiable: a body or derived
-   reader still produces trusted output from an excluded candidate.
+8. **State is now consumed as one parsed boundary.** `record.py` stores
+   isolated physical lines per parsed entry, renders `summary` and `index`
+   counts exclusively from non-excluded entries, fails closed on blank or
+   duplicate state headers, preserves degraded markers, and—together with
+   `memory_check.py` and `verify.py`—rejects multi-entry `--body-file`
+   submissions and unreceipted acceptance or active independent-evidence
+   claims. Falsifiable: a CLI command, checker, or derived reader still emits
+   unredacted output, inflated counts, or undegraded markers from an excluded
+   or receiptless candidate. *(Revised 2026-11-30 from
+   `record-isolation-state-boundary-checkpoint`/`-completion`, after live
+   reproduction on `2b5b1be` exposed raw-slice `summary` leakage, unfiltered
+   `index` totals, blank/duplicate header bypasses, and multi-entry
+   `--body-file` acceptance.)*
 9. **Intent-tier authority is distinct from trace data.** Goal text grants
    durable action authority only through current-session confirmation or
    verified mandate state. Ungated action pauses when independent capture is
@@ -106,6 +114,19 @@ GPT-6.2 Sol and Gemini 4 Carbon on commit
     Falsifiable: the next relay evaluator cannot record silence, pass the
     hook, and keep identity without touching non-trail files. *(2026-11-30,
     `relay1-silence-identity-checkpoint`/`-completion`.)*
+13. **Sequential relay runs continue to surface executable edge gaps and reset
+    silence honestly.** Following `c848cb8`, two sequential relay iterations
+    landed bounded improvements rather than premature silence: CLI `--help`
+    discoverability in `verify.py` (`verify-cli-help-checkpoint`/`-completion`)
+    and isolated/fail-closed state-boundary enforcement across `record.py`,
+    `memory_check.py`, and `verify.py`
+    (`record-isolation-state-boundary-checkpoint`/`-completion`). No silence
+    claim holds on the changed artifact; bars not tested by this Learn read
+    include fresh three-family evaluation on the new commit, bound-memory
+    relay execution, live external-target obedience, and unassisted newcomer
+    comprehension. Falsifiable: an evaluator counts pre-reset runs toward
+    convergence on the post-`record-isolation-state-boundary` artifact.
+    *(2026-11-30, `learn-record-isolation-state-boundary`.)*
 
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 
@@ -193,6 +214,7 @@ From the 2026-05-30 baseline to committed HEAD before the latest repair, the liv
 - Never let routine delegation answer Goal, approve direction change, cross an operator-declared consequential gate, or authorize cognitive-capability reduction.
 - Prefer purpose tests over trigger taxonomies and mechanism examples; apply prior genericity reversals at decision time before adding skill conditions.
 - Preserve append-only Trail history and regenerate derived ACM artifacts after every append.
+- Keep downstream `record.py` commands consuming parsed, visibility-filtered entry objects rather than re-slicing raw concatenated trail text, and emit visible Intent/Step 4 narration in chat before or alongside tool calls rather than batching silent tool reads (`record-isolation-state-boundary-completion`, 2026-11-30).
 
 ## Loop-effectiveness notes
 

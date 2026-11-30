@@ -22059,3 +22059,60 @@ Goal need: not triggered
 1. Remove stale installed `mission` skills (`name: mission`) in `install.sh` and `install.ps1`, fix the misattributed v7.0.0 comment from the v8.0.0 rename, and add installer tests so v7 upgraders do not keep conflicting `mission` and `goal` skills.
 2. Ignore `##` headings inside fenced code blocks in `verify.py`'s `check_log_format()` and `_parse_entries()`, matching `record.py` so trail entries quoting markdown examples cannot trigger false heading failures.
 3. Update `QUICKSTART.md`'s `record.py new` stub example to match `RECORD_HEADER` (`- format: 1`, `conflict-state: unknown`, `projection-state: unavailable`).
+
+## 2026-11-30 — learn-record-isolation-state-boundary
+
+- target: `.acm/learning.md` after `record-isolation-state-boundary-completion`
+- operator: Nils Holmager (`@ntholm86`)
+- agent: unknown (GitHub Copilot SDK in VS Code; model family/version not exposed by host or stated in prompt)
+- session: GitHub Copilot SDK in VS Code session `dbd0e819-cc10-44bb-98e6-072a6d688f0e`
+- authority: automatic Learn scheduled by Improve Step 7 in the same `CHANGED` relay run (`63d9a0d`)
+- mandate: `sha256:8e2e88069ad7` (`.acm/goal.md` current section, read and unchanged)
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+- skill: learn
+- outcome: `learning.md` refreshed through `learn-record-isolation-state-boundary` (Claim 8 revised, Claim 13 and one sourced operational rule added; silence lease explicitly open)
+- delta: updated derived-view header, refined Claim 8, added Claim 13, and added one operational rule from `record-isolation-state-boundary-completion`
+
+### Interpretation of the ask
+
+Intent (automatic, inherited from Improve Step 7): refresh `.acm/learning.md` by small sourced items after `verify-cli-help-completion` (`2b5b1be`) and `record-isolation-state-boundary-completion` (`63d9a0d`) so Claim 8 matches actual state-boundary behavior and the next fresh evaluator starts with a current (`0`-lag) derived view, without changing any target code or `goal.md`.
+
+### Examination
+
+- **Scope statement (Step 1):** Read the trail from `learn-relay1-silence-identity` through `record-isolation-state-boundary-completion` against `.acm/goal.md` and assess what post-`c848cb8` relay runs changed in current claims, candidate next moves, and loop-effectiveness evidence.
+- **Freshness guard (Step 1b):** Derived marker files exist in `.acm/generated/`; ran `python harness/tools/record.py markers --write` (`400` entries -> `60` recent markers, `362` archived markers) and read the new trail entries directly from `.acm/audit-trail.md` before updating `.acm/learning.md`.
+
+### Reflection
+
+**Arc claims & operational rules updated:**
+
+- **Claim 8 revised:** Records that `record.py` now isolates physical entry lines during parsing, computes `summary` and `index` totals strictly over visible entries, fails closed on blank or duplicate state headers, and—with `memory_check.py` and `verify.py`—rejects multi-entry `--body-file` inputs and unreceipted active independent evidence (`record-isolation-state-boundary-checkpoint`/`-completion`).
+- **Claim 13 added (bounded per Step 5a):** Records the two sequential `CHANGED` relay runs (`verify-cli-help-completion`, `record-isolation-state-boundary-completion`) that each reset the silence sequence, and explicitly bounds what remains untested (fresh three-family evaluation on the new commit, bound-memory relay execution, live external-target obedience, unassisted newcomer comprehension).
+- **Operational rule added:** Downstream `record.py` commands must consume parsed, visibility-filtered entry objects rather than re-slicing raw concatenated text, and agents must surface visible Intent/Step 4 narration in chat alongside tool calls rather than batching silent tool reads.
+
+**Double-loop & deutero-learning evaluation (Steps 3b & 4):**
+
+- **Double-loop check (Step 3b):** Resolved to **no Goal defect**. Recurrence of state-boundary bypasses arose from commands bypassing existing parser helpers via raw line slicing, while `.acm/goal.md` bar 8 already specifies the single-boundary invariant clearly.
+- **Deutero-learning check (Step 4):** `[!REALIZATION]` Two distinct error-detection mechanisms proved complementary in this run: adversarial execution probes against CLI subcommands caught data-flow bypasses that prior text and unit checks missed, while the operator's live observation caught silent tool-call batching that `verify.py` cannot see in a committed trail. Trail verification checks artifact structure after the fact; real-time narration visibility remains a live host/session execution property.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED — reflects the recurring raw-text-bypass vs parsed-boundary class documented in `record-isolation-state-boundary-completion`.
+- *About to declare silence:* not fired — Learn refreshes `learning.md` after a `CHANGED` run and declares the convergence lease open.
+- *Contradicts prior `[!REALIZATION]`:* FIRED — updates Claim 8's pre-repair claim about `summary`/`index` redaction and header isolation.
+- *Operator explicitly asked:* not fired — automatic Learn scheduled by Improve Step 7.
+
+### Across-trail macro-Hansei
+
+The sequential relay is functioning as intended: rather than rubber-stamping silence after `c848cb8`, successive runs found a CLI ergonomics gap (`2b5b1be`) and an executable safe-memory isolation gap (`63d9a0d`), resetting the round each time. Candidate next moves from `record-isolation-state-boundary-completion` (stale `mission` installer cleanup, fenced headings in `verify.py`, `QUICKSTART.md` stub alignment) remain visible for subsequent evaluators without forcing premature work into this run.
