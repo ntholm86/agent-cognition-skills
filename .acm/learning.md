@@ -1,7 +1,7 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `countable-round-protocol-implementation-complete`,
-last refreshed 2026-11-29 by Learn. Agent-authored and replaceable; Goal
+_Derived view of the ACS trail through `learn-relay1-silence-identity`,
+last refreshed 2026-11-30 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 
 ## EAOM delegation addendum - 2026-11-29
@@ -93,9 +93,19 @@ GPT-6.2 Sol and Gemini 4 Carbon on commit
 11. **Sequential improvement and independent silence are different evidence.**
     A model may receive the previous model's committed artifact and make a real
     Improve change. That run counts for progress. For silence, the final three
-    fresh families must evaluate the same unchanged commit; a later change
-    invalidates earlier silence votes. Falsifiable: a run is labeled a silence
-    vote after its artifact changes.
+    fresh families must evaluate the same unchanged evaluated content; a later
+    change invalidates earlier silence votes, but a commit that only records a
+    vote (trail and generated aids) does not. Falsifiable: a run is labeled a
+    silence vote after its artifact changes. *(Revised 2026-11-30 from
+    `relay1-silence-identity-completion`.)*
+12. **A counting rule is countable only once it has executed on a vote.**
+    The protocol's checks had been tested on repair commits. Recording an
+    actual silence vote would have changed the commit and forced a
+    `learning.md` relabel, which voided the vote. A stale `learning.md` is now
+    read as stale (verifier note), not rewritten by non-Learn writers.
+    Falsifiable: the next relay evaluator cannot record silence, pass the
+    hook, and keep identity without touching non-trail files. *(2026-11-30,
+    `relay1-silence-identity-checkpoint`/`-completion`.)*
 
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 

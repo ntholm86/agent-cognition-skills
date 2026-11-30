@@ -4,23 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 355 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — destination-acceptance-requires-authority-evidence
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A downstream synthesizer can reintroduce authority that ingress correctly withheld. Destination's final write gate remained intact, yet its input rule could label silence as past agreement. Acceptance status must survive handoffs alongside the evidence itself; a future run can falsify the usefulness of this correction if readers still promote unconfirmed narration or reject legitimate scoped delegation under the new wording.
-
-## 2026-09-05 — astra-bounded-contract-silence
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A model-diverse improvement method needs both stages: models may contribute material changes during development, but independent silence must concern the resulting common artifact. A same-session stopping result can signal that this evaluator has no further material contribution within its bar without pretending to be the fresh independent vote that validates its own changes. Candidate lists must remain optional for that stopping condition to be usable.
-
-## 2026-09-05 — astra-bounded-contract-silence
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Corrected the preceding runs' forward-looking emphasis on live-test candidates as the natural next work. The operator's active objective is frontier-family convergence, and a list of possible tests must not silently turn that into an open-ended testing program. The prior authorized fixes and the evidential limits of their checks remain valid; the priority inference changes.
-
-## 2026-09-05 — improve-destination-authorship-clause
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] "Operator-held" has been carried by the suite with three different meanings at once: never written by a skill (Improve, since v3.10.0), written by Destination after confirmation and committed by the operator (Trail and Destination), and revised only by the operator (the repo's own destination header). The contracts now share one meaning; the operator's own header still carries the oldest. A concept whose authority semantics change needs every sentence that defines it re-read, not only the surfaces on the migration's list - and the suite has no mechanism for that other than fresh cold reads, which is what the operator's family rotation is providing.
+Showing the most recent 60 markers. 359 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — correction-destination-authorship-is-approval-not-authorship
 
@@ -245,6 +229,22 @@ Showing the most recent 60 markers. 355 older marker(s) are in `trail-markers-ar
 ## 2026-11-29 — countable-round-protocol-implementation-complete
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The counting unit is the immutable artifact plus a fresh-family round, not conversation continuity.
+
+## 2026-11-30 — relay1-silence-identity-checkpoint
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The counting arc keeps defining evidence objects by their storage location (commit, file position, header) rather than by what they attest to. Each repair closed one place where storage and meaning diverged. The governing variable is not yet wrong (Goal and PRINCIPLES already separate the artifact from its evaluation record); the implementation drifted from it. This is a single-loop fix, and no Goal revision is warranted.
+
+## 2026-11-30 — relay1-silence-identity-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Making the countable-round protocol *stricter* without checking how the vote is recorded made it unexecutable. The checks were tested on repair commits, never on the action they exist to count: a silence vote that is recorded and committed. Falsifiable claim: the next evaluator in this relay can declare silence, record it, pass the hook, and leave the evaluated identity intact without touching any non-trail file. If any part of that fails, the counting protocol is still not executable.
+
+## 2026-11-30 — relay1-silence-identity-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The checkpoint planned a separate checkpoint commit and "no verifier code change". Both were reversed. The checkpoint was written to the append-only trail before any change but stayed uncommitted, and it is committed together with this completion. The verifier check is part of the same defect: under rule 2, a silence vote that must also rewrite `learning.md` changes evaluated content and voids its own round. 2. `verify.py`: a `learning.md` that names no existing trail entry in backticks, or is not labelled a derived view, still fails. A view that is behind the trail now prints `NOTE - ... N trail entr(y/ies) behind; treat it as stale until Learn refreshes it`. That matches Improve step 1 and Record ("refreshed only by Learn"). Staleness stays visible on every run, and a fabricated source label still fails. I judge this a gain in evidence integrity, not a capability reduction. It is flagged here so the author can disagree. 3. `harness/BENCHMARKS.md`: rule 2 says that recording an evaluation is not an artifact change. It gives the identity check (`git diff --quiet <voted-sha> <sha> -- . ':(exclude).acm/audit-trail.md' ':(exclude).acm/records' ':(exclude).acm/generated'`), states that `learning.md` is evaluated content (Learn waits until the round closes), and covers bound memory. Relay step 4 now says "records and commits only its evaluation". How-to step 3 points to rule 7 instead of the legacy `session-file:`, and step 4 updates the Results Matrix only when a round closes. 4. Tests: `LearningSourceTests` covers a lagging view (no failure, visible note), a current view, and an unknown source without a derived label (fails).
+
+## 2026-11-30 — learn-relay1-silence-identity
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The previous header (`countable-round-protocol-implementation-complete`) had been set by an Improve commit with no Learn record. Freshness labels need the verifier's new lag note, not header matching, to stay truthful.
 
 ---
 

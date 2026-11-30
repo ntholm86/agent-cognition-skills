@@ -10,8 +10,17 @@ A benchmark run counts as replication evidence only if all conditions are met:
 
 1. Fresh session (no prior evaluator context in the same chat/thread).
 2. One unchanged artifact identity is recorded: commit SHA, exact prompt, and
-   local skill versions read. A checkout, prompt, Goal, or skill change invalidates
-   that round for silence.
+   local skill versions read. A checkout, prompt, Goal, or skill change, or any
+   other change to evaluated content, invalidates that round for silence.
+   Recording an evaluation is not such a change (PRINCIPLES, Convergence Is
+   Silence: "The only output is the evaluation record"). In legacy in-repo
+   memory, a later commit whose only difference is the append-only trail and
+   its generated aids keeps the evaluated identity; exit 0 from
+   `git diff --quiet <voted-sha> <sha> -- . ':(exclude).acm/audit-trail.md' ':(exclude).acm/records' ':(exclude).acm/generated'`
+   means the same artifact. `learning.md` is evaluated content, so Learn
+   refreshes wait until the round closes; a stale `learning.md` is read as
+   stale, not rewritten. With memory in a separate bound repository, recording
+   leaves the work commit unchanged.
 3. Evaluators do not read or message each other, and none inherits repair context
    from another evaluator in the same round.
 4. Evaluator family and a session identifier are recorded (for example: Claude,
@@ -40,9 +49,10 @@ The full loop supports a writable model relay:
    reads the updated local skills. Its run counts as a new Improve iteration.
 3. If it changes the artifact, all earlier silence claims on the previous
    revision are invalidated and the relay continues.
-4. When a model reports silence, keep the commit unchanged. If the next model
-   also reports silence and then the third distinct family reports silence, the
-   three evaluations count because the final artifact identity is unchanged.
+4. When a model reports silence, it records and commits only its evaluation
+   (rule 2). If the next model also reports silence and then the third distinct
+   family reports silence, the three evaluations count because the evaluated
+   artifact identity is unchanged.
 5. If any evaluator changes the artifact, that evaluator's completion resets
    the round, and another three-family silence sequence is required.
 6. Findings are not counted again as new silence failures once the repair
@@ -91,8 +101,8 @@ Status legend:
 
 1. Pick a benchmark ID from the set above.
 2. Run it in a fresh session under the listed evaluator family.
-3. Append an audit entry to `.acm/audit-trail.md` with `outcome`, `delta`, and `session-file:`.
-4. Update the matching cell in the Results Matrix above with a short anchor to the audit entry.
+3. Append an audit entry to `.acm/audit-trail.md` with the fields of rule 7.
+4. When a round closes, update the matching cell in the Results Matrix above with a short anchor to the audit entries and the evaluated SHA. During an open round leave it unchanged (rule 2); the closing update records the round and is not part of what it evaluated.
 5. If a benchmark reaches the replication rules and historical-era policy, mark its Status as **Replicated**.
 
 ## Out of Scope

@@ -21,6 +21,12 @@
   `learn/SKILL.md` 3.3.0 -> 3.3.3; `probe/SKILL.md` 3.9.1 -> 3.9.3.
   ACS product and citation metadata remain v9.0.0 until a separate release
   decision.
+- **A recorded silence vote no longer voids its own round.** The benchmark
+  rules identify the evaluated artifact so that trail-only commits keep it;
+  `learning.md`, skills, Goal and the Results Matrix still reset or wait for
+  round closure. `verify.py` no longer requires every trail append to relabel
+  `learning.md`: a lagging learning view is reported as a note, and a source
+  label naming no trail entry still fails.
 
 ## v9.0.0 - 2026-11-28
 

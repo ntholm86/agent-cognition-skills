@@ -210,5 +210,30 @@ class VerifierExitTests(unittest.TestCase):
         self.assertNotIn("WARNING", output)
 
 
+class LearningSourceTests(unittest.TestCase):
+    TRAIL = "## 2026-11-29 - learn-arc\n\nbody\n\n## 2026-11-30 - silence-vote\n\nbody\n"
+
+    def check(self, header: str):
+        with tempfile.TemporaryDirectory() as tmp:
+            scope = Path(tmp)
+            (scope / "learning.md").write_text(header + "\n", encoding="utf-8")
+            with patch.multiple(verify, SCOPE=scope, _trail_text=Mock(return_value=self.TRAIL)):
+                return verify.check_learning_source_freshness(), verify.learning_source_lag()
+
+    def test_lagging_learning_is_visible_but_does_not_block_recording(self):
+        failures, lag = self.check("_Derived view of the trail through `learn-arc`._")
+        self.assertEqual(failures, [])
+        self.assertIn("learn-arc", lag)
+        self.assertIn("1 trail entr", lag)
+
+    def test_current_learning_has_no_lag(self):
+        self.assertEqual(self.check("_Derived view through `silence-vote`._"), ([], None))
+
+    def test_unknown_source_and_missing_label_fail(self):
+        failures, lag = self.check("_Synthesis through `invented-entry`._")
+        self.assertEqual(len(failures), 2)
+        self.assertIsNone(lag)
+
+
 if __name__ == "__main__":
     unittest.main()

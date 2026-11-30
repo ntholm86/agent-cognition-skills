@@ -844,25 +844,51 @@ def check_derived_artifact_freshness() -> list[str]:
     return failures
 
 
-def check_learning_source_freshness() -> list[str]:
-    failures: list[str] = []
+def _learning_source_position() -> tuple[str | None, int, int] | None:
+    """Return (named source slug, its trail index, latest index), or None.
+
+    The source is the newest trail entry whose slug the learning header names
+    in backticks. A learning view behind the trail is legitimate: consumers
+    treat it as unusable until Learn refreshes it. Requiring every trail
+    append to name itself here forced non-Learn writers to relabel the view.
+    """
     if SCOPE is None:
-        return failures
+        return None
     learning = SCOPE / "learning.md"
     if not learning.is_file():
-        return failures
+        return None
     entries = _parse_entries(_trail_text())
     if not entries:
-        return failures
-    latest_slug = entries[-1][1]
+        return None
     header = "\n".join(learning.read_text(encoding="utf-8", errors="replace").splitlines()[:8])
-    if latest_slug not in header:
-        failures.append(
-            f".acm/learning.md does not name the latest trail entry '{latest_slug}' in its source header"
-        )
+    named = set(re.findall(r"`([^`]+)`", header))
+    source = max((i for i, (_, slug, _) in enumerate(entries) if slug in named), default=None)
+    if source is None:
+        return None, -1, len(entries) - 1
+    return entries[source][1], source, len(entries) - 1
+
+
+def check_learning_source_freshness() -> list[str]:
+    failures: list[str] = []
+    position = _learning_source_position()
+    if position is None:
+        return failures
+    if position[0] is None:
+        failures.append(".acm/learning.md does not name an existing trail entry as its source")
+    header = "\n".join((SCOPE / "learning.md").read_text(encoding="utf-8", errors="replace").splitlines()[:8])
     if "derived view" not in header.lower():
         failures.append(".acm/learning.md is not labelled as a derived view")
     return failures
+
+
+def learning_source_lag() -> str | None:
+    position = _learning_source_position()
+    if position is None or position[0] is None or position[1] == position[2]:
+        return None
+    return (
+        f".acm/learning.md is derived through '{position[0]}', {position[2] - position[1]} "
+        "trail entr(y/ies) behind; treat it as stale until Learn refreshes it"
+    )
 
 def check_reversal_honesty_gate() -> list[str]:
     """Return review warnings for unmarked lexical cues, not proven reversals."""
@@ -940,6 +966,9 @@ def main() -> int:
     all_failures.extend(check_learning_source_freshness())
     all_failures.extend(check_citation_version())
 
+    lag = learning_source_lag()
+    if lag:
+        print(f"NOTE - {lag}.")
     if reversal_warnings:
         print(f"WARNING - {len(reversal_warnings)} possible unrecorded reversal(s); review context:")
         for warning in reversal_warnings:

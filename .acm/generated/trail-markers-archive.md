@@ -1424,6 +1424,22 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Replaced the initial legacy-qualified directory phrase with ".acm/sessions/ (including legacy summaries)" in both bullets after that reader result. The second check reported four clear passes and one pass with a caveat about Trail's export destination. Its conclusion explicitly found the READ behavior unambiguous and no new setup requirement; the caveat concerns Trail's separate WRITE convention and does not prohibit reading an existing independent record elsewhere. This is semantic scenario evidence, not an observed host integration or a family-diverse evaluation. The checks cover transcript-only, legacy-only, reconstructed-versus-linked-independent, no-capture, and independently captured sessions records.
 
+## 2026-09-05 — destination-acceptance-requires-authority-evidence
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A downstream synthesizer can reintroduce authority that ingress correctly withheld. Destination's final write gate remained intact, yet its input rule could label silence as past agreement. Acceptance status must survive handoffs alongside the evidence itself; a future run can falsify the usefulness of this correction if readers still promote unconfirmed narration or reject legitimate scoped delegation under the new wording.
+
+## 2026-09-05 — astra-bounded-contract-silence
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A model-diverse improvement method needs both stages: models may contribute material changes during development, but independent silence must concern the resulting common artifact. A same-session stopping result can signal that this evaluator has no further material contribution within its bar without pretending to be the fresh independent vote that validates its own changes. Candidate lists must remain optional for that stopping condition to be usable.
+
+## 2026-09-05 — astra-bounded-contract-silence
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Corrected the preceding runs' forward-looking emphasis on live-test candidates as the natural next work. The operator's active objective is frontier-family convergence, and a list of possible tests must not silently turn that into an open-ended testing program. The prior authorized fixes and the evidential limits of their checks remain valid; the priority inference changes.
+
+## 2026-09-05 — improve-destination-authorship-clause
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] "Operator-held" has been carried by the suite with three different meanings at once: never written by a skill (Improve, since v3.10.0), written by Destination after confirmation and committed by the operator (Trail and Destination), and revised only by the operator (the repo's own destination header). The contracts now share one meaning; the operator's own header still carries the oldest. A concept whose authority semantics change needs every sentence that defines it re-read, not only the surfaces on the migration's list - and the suite has no mechanism for that other than fresh cold reads, which is what the operator's family rotation is providing.
+
 ---
 
-**355 markers — 313 realisations, 42 reversals**
+**359 markers — 316 realisations, 43 reversals**
