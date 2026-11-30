@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Check the memory at the start of a run.** `record/SKILL.md` now says to run `memory_check.py --history` on a bound memory once at the start of a run, before relying on its records, and to report the result, as the Work skill already does. The author's private memory had accumulated 266 failures unnoticed. `record/SKILL.md` 3.12.0 -> 3.13.0.
+
 - **`record.py` resolves memory-wide work.** When the working directory is not a git repository and has no legacy `.acm/`, `record.py` uses the memory-wide scope of the one registered memory, or of the memory named with the new `--memory` option; several registered memories without `--memory` are ambiguous (exit 3), and an unbound git repository stays unbound. A task scope inside it works with `--scope`, so memory-wide tasks such as the EAOM task can now write through the helper. `repository` reads `none (memory-wide)`. `record/SKILL.md` 3.11.0 -> 3.12.0.
 
 - **A record file may omit its heading.** A bound record named `<yyyyMMddTHHmmssZ>-<slug>.md` already carries its date and slug, so the shared parser now supplies the `## <date> — <slug>` heading when the file has none and reads the file as that one entry, its own level-2 headings as sections. `memory_check.py`, `index`, `summary` and `markers` treat such files alike; a file with its own heading still may not hold a second entry. On the author's private memory this cleared 192 failures, 77 of them in the EAOM task scope. Chosen by the author over grandfathering. `record/SKILL.md` 3.10.0 -> 3.11.0.

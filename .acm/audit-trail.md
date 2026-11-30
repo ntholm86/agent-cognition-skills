@@ -24591,3 +24591,69 @@ a folder under the system temp path.
 [!REALIZATION] With two registered memories (personal and work),
 memory-wide work must name its memory; the tool's refusal to guess
 enforces the memory-wide goal's separation of personal and work memory.
+## 2026-11-30 — memory-check-at-start-checkpoint
+
+- record: 20261130T161858Z-memory-check-at-start-checkpoint
+- format: legacy-iteration
+- time: 2026-11-30T16.18.58Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 6537b1c
+- target: record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- skills: 6537b1c64a36 unchanged
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bars 7 and 10
+- authority: operator Proceed with routine gates delegated (2026-11-30)
+- skill: improve
+- outcome: checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Decision and prediction
+
+[!DECISION] One Record clause: when memory_check.py is available, run it
+with --history on a bound memory before relying on its records, and say
+what it reported. Work already requires this; ACS did not, and acm-personal
+went unchecked until 266 failures had accumulated. Prediction: tests pass
+unchanged (prose only).
+## 2026-11-30 — memory-check-at-start-completion
+
+- record: 20261130T161948Z-memory-check-at-start-completion
+- format: legacy-iteration
+- time: 2026-11-30T16.19.48Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 6537b1c
+- target: record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- skills: 6537b1c64a36 unchanged
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bars 7 and 10
+- authority: operator Proceed with routine gates delegated (2026-11-30)
+- skill: improve
+- outcome: Record requires the start-of-run memory check where available
+- delta: record/SKILL.md 3.13.0; CHANGELOG Unreleased
+- completes: memory-check-at-start-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Validation
+
+test_record passes (prose change only). Held.
