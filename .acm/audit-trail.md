@@ -24354,3 +24354,44 @@ record through it. No code change. Prediction: test_record passes
 unchanged; the clause removes the omission wherever the helper is present.
 Limit: an installed-only setup (no clone) has no helper, so prose remains
 the only enforcement there.
+## 2026-11-30 — record-through-helper-completion
+
+- record: 20261130T152720Z-record-through-helper-completion
+- format: legacy-iteration
+- time: 2026-11-30T15.27.20Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 4d4f014
+- target: record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bars 8 and 10
+- authority: operator chose route B1 (2026-11-30)
+- skill: improve
+- outcome: Record requires the helper for every record when it is available
+- delta: one clause in record/SKILL.md (3.9.4); CHANGELOG Unreleased
+- completes: record-through-helper-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Validation
+
+test_record and test_memory_check: 50 tests OK (1 skipped). No code changed.
+
+### Prediction comparison
+
+Held. Not yet shown behaviorally: a rerun of probe M on gpt-6.2-sol with
+the helper available would test whether the clause is followed.
+
+[!REALIZATION] This entry, like the others in this session, was written by
+hand rather than through the helper, because this trail is legacy and the
+helper's legacy path only appends a TODO stub. The clause therefore bites
+hardest on bound memory, where --body-file completes a finished record.

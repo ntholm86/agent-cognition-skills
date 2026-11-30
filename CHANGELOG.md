@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Write records through the helper when it is available.** On a second model family (gpt-6.2-sol) ACS agents omitted every policy field from hand-written records (EAOM LF-04, quality bar 8). `record.py new` already stamps the time from the clock and adds each missing state field, so `record/SKILL.md` now says to write every record through it when available. No code change. An installed-only setup without the skills clone has no helper, so its records still depend on the model following the prose. `record/SKILL.md` 3.9.3 -> 3.9.4.
+
 - **Record times must be possible.** `memory_check.py --history` now warns for each record named for a time more than five minutes after the commit that first added it; such a time is impossible, so the record is ordered by history instead (EAOM LF-13, quality bar 10). It warns rather than fails because accepted records are create-only. On the author's private memory it flagged 112 records, including 56 of the EAOM task scope, and no record stamped from the system clock. `record/SKILL.md` now says `time` and the name timestamp are read from the system clock when the record is written, never typed or estimated. `record/SKILL.md` 3.9.2 -> 3.9.3.
 
 - **One trail entry model.** `verify.py` and the iteration audit now read
