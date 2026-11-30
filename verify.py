@@ -44,6 +44,9 @@ Checks:
 17. Public iteration claims are bounded by a fresh machine audit and cannot
     restore the invalidated “314 self-improvement iterations” headline without
     a denominator-aligned evidence result.
+18. Trail entries carry no unfilled `record.py` stub placeholder (a line whose
+    content is `TODO`), so the gate agrees with the iteration audit, which
+    grades such entries below a full procedure record.
 
 Exit code: 0 if all blocking checks pass (review warnings may remain), 1 otherwise.
 """
@@ -691,7 +694,16 @@ MACRO_HANSEI_HEADING = re.compile(
 # Key: exact slug; Value: set of check names to skip.
 # "metadata" — skips the required-field check in check_log_format().
 # "trigger"  — skips the trigger-evaluation check in check_trigger_evaluation().
+# "placeholder" — skips check_unfilled_placeholders().
 GRANDFATHERED_ENTRIES: dict[str, set[str]] = {
+    # Unfilled record.py stub text committed before the placeholder gate existed;
+    # explained by "stub-residue-gate-completion".
+    "rename-hunch-compass-plain-english-retrospect": {"placeholder"},
+    "retrospect-run-2": {"placeholder"},
+    "pilot-activation-validity-checkpoint": {"placeholder"},
+    "pilot-activation-validity-completion": {"placeholder"},
+    "iteration-procedure-audit-checkpoint": {"placeholder"},
+    "iteration-procedure-audit-completion": {"placeholder"},
     "Improve: name the protocol-vs-structural limitation in README": {"metadata", "trigger"},
     "protocol-vs-structural-limitation-readme [correction]": {"trigger"},
     # Pre-existing entries committed before the v3.8.0 reflection contract's
@@ -799,6 +811,34 @@ def check_trigger_evaluation() -> list[str]:
                 f"entry '{date} {slug}' has a fired trigger but no 'Across-trail macro-Hansei' subsection"
             )
 
+    return failures
+
+
+UNFILLED_PLACEHOLDER_LINE = re.compile(
+    r"^\s*(?:(?:[-*]|\d+\.)\s+)?(?:\*[^*]+\*\s*|[A-Za-z][\w-]*:\s+)?(?:\[!DECISION\]\s*)?"
+    r"TODO(?:\s*$|\s+(?:\(|—|-|or\b))"
+)
+
+
+def check_unfilled_placeholders() -> list[str]:
+    """Reject trail entries that still carry record.py stub placeholders.
+
+    audit_iterations.py grades any entry containing TODO below a full procedure
+    record, so certifying such an entry here would let the gate and the audit
+    disagree about the same evidence.
+    """
+    failures: list[str] = []
+    if not _trail_files():
+        return failures
+    for date, slug, body in _parse_entries(_trail_text()):
+        if "placeholder" in GRANDFATHERED_ENTRIES.get(slug, set()):
+            continue
+        for line in body.splitlines():
+            if UNFILLED_PLACEHOLDER_LINE.match(line):
+                failures.append(
+                    f"entry '{date} {slug}' has an unfilled template placeholder: {line.strip()[:80]}"
+                )
+                break
     return failures
 
 
@@ -1026,6 +1066,7 @@ def main() -> int:
     all_failures.extend(check_transcript_references())
     all_failures.extend(check_session_fidelity_structure())
     all_failures.extend(check_trigger_evaluation())
+    all_failures.extend(check_unfilled_placeholders())
     reversal_warnings = check_reversal_honesty_gate()
     all_failures.extend(check_derived_artifact_freshness())
     all_failures.extend(check_learning_source_freshness())

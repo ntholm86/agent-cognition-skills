@@ -4,19 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 365 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — astra-post-advisory-bounded-silence
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Withdrew the combined authorization prompt as a prerequisite to completing this evaluation. The evaluator owns the finding and silence verdict; the operator's correction explicitly assigns that judgment here. This does not grant permission for unrelated changes, consequential tradeoffs, or a new commit. No product change is proposed by this run.
-
-## 2026-09-05 — improve-fourth-trigger-lost-its-object
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The suite has been reading its own execution record only for gating (verify.py) and never as evidence about whether its instructions produce the behavior they describe. Two model families executed opposite readings of one trigger for a month within the same trail, and the disagreement was visible in the trigger lines the whole time; nobody counted. A contract's meaning is not established by the contracts agreeing with each other but by the execution record agreeing with the contract - and the trail, parsed rather than read, is where that check is cheap.
-
-## 2026-09-09 — silence-records-carry-family-artifact-independence
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The convergence lease was added to the Destination on 2026-08-09 while the trail was in its least attributable stretch: 80 of the 98 host-only entries fall in August. A governing rule can be introduced on top of evidence that cannot satisfy it, and nothing in the suite noticed, because the rule consumed a field no contract had ever defined. The general shape: when a new rule starts consuming an existing evidence field, the field's definition has to be re-read against the rule's needs - the same operation as re-reading a term whose meaning changed (2026-09-05 realization), applied to evidence instead of authority.
+Showing the most recent 60 markers. 368 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-09 — readme-convergence-is-operator-arranged
 
@@ -245,6 +233,18 @@ Showing the most recent 60 markers. 365 older marker(s) are in `trail-markers-ar
 ## 2026-11-30 — acs-delegation-goal-provenance-confirmed
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A current Goal can be semantically correct yet appear stale when its reconciliation label and embedded compatibility history lag the active mandate. Current files should carry the live direction and names; the trail should carry evolution.
+
+## 2026-11-30 — stub-residue-gate-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Single-loop symptom, not a Goal defect. The recurring fix is "add a check to one reader so it agrees with another"; the governing variable is implementation structure, not `goal.md`: entry validity has no single definition, so each new consumer re-derives it and gaps reopen. Goal bar 8 already asks for one short testable boundary; the route is one shared entry model that the verifier, `record.py` and the audit all import. No Goal revision is proposed.
+
+## 2026-11-30 — stub-residue-gate-correction
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The gate's first real input was its author's own record, and it failed there. Testing a trail check against synthetic fragments and the existing trail was not enough; the entry that records the change is part of the test set.
+
+## 2026-11-30 — stub-residue-gate-correction
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] `stub-residue-gate-completion` states the prediction "prose mentioning TODO will not be flagged" held. It did not. After that entry was appended, `verify.py` flagged the completion itself: a wrapped prose line began "TODO passes; grandfathered slug skipped". The first pattern (`TODO\b` at line start after prefixes) matched any line starting with the word. The pattern now matches only the template shapes `record.py` emits: a bare `TODO`, or `TODO` followed by `(`, `—`, `-` or `or`. A regression case for wrapped prose was added. The mutation check still flags exactly the six grandfathered entries and nothing else. The completion entry is left unchanged per append-only discipline; this entry supersedes its prediction-comparison sentence.
 
 ---
 

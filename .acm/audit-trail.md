@@ -22713,3 +22713,247 @@ Learning freshness: not yet needed - this cleanup preserves the confirmed
 2026-11-29 direction and changes no Goal meaning.
 
 Goal need: completed through explicit operator confirmation in this session.
+
+## 2026-11-30 — stub-residue-gate-checkpoint
+
+- target: agent-cognition-skills repository (scope: repo, legacy in-repo memory)
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: operator Confirm at Intent gate and Proceed at Improve action gate, this session
+- skill: improve
+- outcome: checkpoint before adding an unfilled-placeholder gate to verify.py
+- delta: verify.py will reject template TODO residue in trail entries
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+Operator prompt: "Use the improve skill on C:\git\AI work\agent-cognition-skills".
+Intent narration (confirmed): run one Improve iteration on the whole repository
+(repo scope, legacy in-repo `.acm/`; `record.py resolve` reports it unbound to
+`C:\git\acm-personal`), find the limitation that most constrains the 2026-11-29
+Goal, and change, argue for redesign, or declare bounded silence. Rejected
+reading: treating the attached `improve/SKILL.md` as the target rather than the
+procedure.
+
+### Examination
+
+Read memory-wide goal (personal SACM), repo `goal.md` bounded section,
+`learning.md` (verifier: 5 entries behind, stale), recent markers and the last
+five trail entries. `verify.py` passes; pytest is not installed in `.venv`.
+Lenses: Purpose (Goal bars 3 and 4: durable evidence and bounded research
+claims), Inconsistency, Waste, Overburden, Capability leverage. Finding: a scan
+of all 402 entries shows 6 with unfilled stub lines. Two May entries
+(`rename-hunch-compass-plain-english-retrospect`, `retrospect-run-2`) are whole
+unfilled stubs; four of the last five entries (`pilot-activation-validity-*`,
+`iteration-procedure-audit-*`) filled their macro-Hansei but kept the
+template's conditional `TODO` section. `verify.py` only rejects bare TODO on
+trigger lines, so it certifies these entries, while `audit_iterations.py`
+downgrades any entry containing TODO below `full-procedure-record`. The gate
+that certifies records disagrees with the audit that grades them. Overburden and
+Capability leverage: nothing actionable within this run's scope.
+
+### Decision
+
+[!DECISION] One incremental change: add a verifier check that rejects trail
+entries containing a line whose content is a template placeholder (`TODO` after
+list, label or marker prefixes), grandfathering the six existing entries by slug
+(append-only trail), plus one focused unit test. Ranked above Learn refresh
+(scheduled service, not a target defect) and template de-duplication in
+`record.py` (the gate catches residue regardless of template shape).
+
+### Prediction
+
+Prediction: `verify.py` keeps passing on the current trail; a synthetic entry
+with stub residue fails the new check; existing verifier tests pass. It will not
+reclassify any historical entry or change `iteration-audit.json` numbers, and
+prose that merely mentions TODO mid-line will not be flagged.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:** the suite's weakest
+evidence link is between record authoring and certification, not in the skills'
+prose.
+
+**Named blind spot:** examination did not exercise any skill behaviorally.
+
+**Imagined-reader pushback:** this is mechanical cleanup; see completion.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - record-isolation-state-boundary and iteration-procedure-audit also found a gate certifying more than the evidence contract supports.
+- *About to declare silence:* not fired - a change is planned.
+- *Contradicts prior [!REALIZATION]:* not fired - consistent with "a credible count must publish evidence tiers".
+- *Operator explicitly asked:* not fired - the prompt requested an Improve run, not an arc-level reflection.
+
+**Across-trail macro-Hansei**: deferred to the completion entry.
+
+## 2026-11-30 — stub-residue-gate-completion
+
+- completes: stub-residue-gate-checkpoint
+- target: agent-cognition-skills repository (scope: repo, legacy in-repo memory)
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: operator Confirm at Intent gate and Proceed at Improve action gate, this session
+- skill: improve
+- outcome: verify.py rejects unfilled record stub placeholders
+- delta: check_unfilled_placeholders added, six historical entries grandfathered, three tests
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+As in `stub-residue-gate-checkpoint`: one confirmed Improve iteration on the
+whole repository.
+
+### Examination
+
+See checkpoint. The six affected entries are a correction note here, not an
+edit: in `pilot-activation-validity-*` and `iteration-procedure-audit-*` the
+macro-Hansei content was written above the leftover template section, so the
+trailing `TODO` is template residue, not a missing reflection. The two May
+entries are wholly unfilled stubs and carry no evidence.
+
+### Decision
+
+[!DECISION] As checkpointed: gate stub residue in `verify.py`.
+
+### Action
+
+Added `check_unfilled_placeholders()` and `UNFILLED_PLACEHOLDER_LINE` to
+`verify.py` (docstring check 18), a `placeholder` grandfather kind for the six
+slugs, registration in `main()` and in the tests' `BLOCKING_CHECKS`, and
+`UnfilledPlaceholderTests` (stub residue in five shapes fails; prose mentioning
+TODO passes; grandfathered slug skipped). CHANGELOG Unreleased notes the gate.
+
+Verification: `python -m unittest discover -s harness/tests` ran 110 tests, OK
+(6 skipped). With grandfathering removed in-process, the check flags exactly the
+six known entries and nothing else across all trail entries. `verify.py` on the
+current trail reports no placeholder failure; it failed only on derived views
+made stale by this run's append, regenerated before commit.
+
+Prediction vs outcome: held. Current trail passes the new check, synthetic
+residue fails, prose mentions are not flagged, no historical entry is
+reclassified. `iteration-audit.json` is regenerated only for freshness; its
+frozen-snapshot figures are not changed by this run.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+ACS has three independent trail parsers (`verify._parse_entries`,
+`record.py`'s entry parser, `audit_iterations.parse_entries`), each with its own
+notion of a valid entry. The gate-versus-consumer disagreements found in the
+last three implementation arcs come from that split, and another will appear
+until entry validity is defined once and shared.
+
+**Named blind spot:**
+
+No skill was exercised behaviorally; this run examined evidence tooling only.
+Pytest is absent from `.venv`, so tests ran under unittest; any pytest-only
+fixtures were not exercised.
+
+**Imagined-reader pushback:**
+
+"This is another mechanical cleanup, the class Goal bar 1 says self-targeting
+should move beyond." Partly fair: the change itself is mechanical. The
+structural claim above (three parsers) is the non-mechanical finding, and it is
+offered as the top next move rather than acted on here.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - `record-isolation-state-boundary`, `iteration-procedure-audit` and this run each found a gate certifying entries a stricter consumer would reject.
+- *About to declare silence:* not fired - this run made a change.
+- *Contradicts prior [!REALIZATION]:* not fired - extends the record-isolation realization that centralized helpers are insufficient while consumers parse separately.
+- *Operator explicitly asked:* not fired - the prompt requested an Improve run, not an arc-level reflection.
+
+**Across-trail macro-Hansei**:
+
+[!REALIZATION] Single-loop symptom, not a Goal defect. The recurring fix is
+"add a check to one reader so it agrees with another"; the governing variable
+is implementation structure, not `goal.md`: entry validity has no single
+definition, so each new consumer re-derives it and gaps reopen. Goal bar 8
+already asks for one short testable boundary; the route is one shared entry
+model that the verifier, `record.py` and the audit all import. No Goal revision
+is proposed.
+
+### Candidate Next Moves
+
+1. Unify the three trail parsers behind one shared entry model so the gate, writer and audit cannot disagree; ranks first because it removes the recurring class instead of patching its next instance.
+2. Remove the duplicated conditional macro-Hansei placeholder from the `record.py` stub template; cheap, and it removes the source of the residue the new gate now catches.
+3. Start the fresh three-family silence relay on the changed artifact after Learn refreshes.
+
+Learning freshness: STALE — `learning.md` is derived through `learn-record-isolation-state-boundary`, 7 entries behind, including the material iteration-procedure audit; automatic Learn scheduled.
+
+Goal need: not triggered
+
+## 2026-11-30 — stub-residue-gate-correction
+
+- corrects: stub-residue-gate-completion
+- target: verify.py unfilled-placeholder gate
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: same Improve run; within the Proceed given at the action gate
+- skill: improve
+- outcome: placeholder pattern narrowed to template forms after a prose false positive
+- delta: regex requires TODO at line end or followed by "(", "—", "-" or "or"; regression test added
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Correction
+
+[!REVERSAL] `stub-residue-gate-completion` states the prediction "prose
+mentioning TODO will not be flagged" held. It did not. After that entry was
+appended, `verify.py` flagged the completion itself: a wrapped prose line began
+"TODO passes; grandfathered slug skipped". The first pattern (`TODO\b` at line
+start after prefixes) matched any line starting with the word. The pattern now
+matches only the template shapes `record.py` emits: a bare `TODO`, or `TODO`
+followed by `(`, `—`, `-` or `or`. A regression case for wrapped prose was added.
+The mutation check still flags exactly the six grandfathered entries and nothing
+else. The completion entry is left unchanged per append-only discipline; this
+entry supersedes its prediction-comparison sentence.
+
+[!REALIZATION] The gate's first real input was its author's own record, and it
+failed there. Testing a trail check against synthetic fragments and the existing
+trail was not enough; the entry that records the change is part of the test set.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* not fired - correction within the same iteration; class already evaluated in `stub-residue-gate-completion`.
+- *About to declare silence:* not fired - correction of a change.
+- *Contradicts prior [!REALIZATION]:* not fired - matches the `relay1-silence-identity` realization that a check must be executed on the action it governs.
+- *Operator explicitly asked:* not fired - no arc-level reflection requested.
+
+Learning freshness: STALE — see `stub-residue-gate-completion`; automatic Learn scheduled.
+
+Goal need: not triggered

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Unfilled record stubs no longer pass verification.** `verify.py` now
+  rejects trail entries that still contain `record.py` template `TODO` lines.
+  Four of the five most recent entries had kept the template's conditional
+  section, which the iteration audit grades below a full procedure record while
+  the verifier passed them. Six historical entries are grandfathered because
+  the trail is append-only.
+
 - **Self-improvement counts are now bounded by procedure evidence.** The
   historical 377 documented-run count is preserved, while the prior 314
   self-improvement numerator is withdrawn as an executable Improve-procedure

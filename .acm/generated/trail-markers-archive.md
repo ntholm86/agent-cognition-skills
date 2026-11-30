@@ -1464,6 +1464,18 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The authority to change an artifact and the responsibility to judge it are separate. A silence finding belongs to the evaluator and must be bounded by evidence; asking the operator to choose that finding would weaken the independent judgment the suite is seeking. This same-session finding ends the current evaluator's work within its bar without serving as an independent vote on its own changes.
 
+## 2026-09-05 — astra-post-advisory-bounded-silence
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Withdrew the combined authorization prompt as a prerequisite to completing this evaluation. The evaluator owns the finding and silence verdict; the operator's correction explicitly assigns that judgment here. This does not grant permission for unrelated changes, consequential tradeoffs, or a new commit. No product change is proposed by this run.
+
+## 2026-09-05 — improve-fourth-trigger-lost-its-object
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The suite has been reading its own execution record only for gating (verify.py) and never as evidence about whether its instructions produce the behavior they describe. Two model families executed opposite readings of one trigger for a month within the same trail, and the disagreement was visible in the trigger lines the whole time; nobody counted. A contract's meaning is not established by the contracts agreeing with each other but by the execution record agreeing with the contract - and the trail, parsed rather than read, is where that check is cheap.
+
+## 2026-09-09 — silence-records-carry-family-artifact-independence
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The convergence lease was added to the Destination on 2026-08-09 while the trail was in its least attributable stretch: 80 of the 98 host-only entries fall in August. A governing rule can be introduced on top of evidence that cannot satisfy it, and nothing in the suite noticed, because the rule consumed a field no contract had ever defined. The general shape: when a new rule starts consuming an existing evidence field, the field's definition has to be re-read against the rule's needs - the same operation as re-reading a term whose meaning changed (2026-09-05 realization), applied to evidence instead of authority.
+
 ---
 
-**365 markers — 320 realisations, 45 reversals**
+**368 markers — 322 realisations, 46 reversals**

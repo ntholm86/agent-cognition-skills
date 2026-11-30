@@ -31,6 +31,7 @@ BLOCKING_CHECKS = (
     "check_transcript_references",
     "check_session_fidelity_structure",
     "check_trigger_evaluation",
+    "check_unfilled_placeholders",
     "check_derived_artifact_freshness",
     "check_citation_version",
     "check_learning_source_freshness",
@@ -79,6 +80,36 @@ class ReversalReviewTests(unittest.TestCase):
     def test_missing_log_is_left_to_blocking_checks(self):
         with synthetic_trail("The file was reverted.", present=False):
             self.assertEqual(verify.check_reversal_honesty_gate(), [])
+
+
+class UnfilledPlaceholderTests(unittest.TestCase):
+    def test_stub_residue_fails(self):
+        for body in (
+            "**Across-trail macro-Hansei**:\n\nTODO",
+            "- outcome: TODO",
+            "[!DECISION] TODO",
+            "1. TODO",
+            "TODO — state a falsifiable prediction.",
+            "TODO (provider, tool-call ID prefix)",
+            "TODO or N/A",
+        ):
+            with self.subTest(body=body), synthetic_trail(body, "new-entry"):
+                failures = verify.check_unfilled_placeholders()
+                self.assertEqual(len(failures), 1)
+                self.assertIn("new-entry", failures[0])
+
+    def test_prose_mentioning_todo_passes(self):
+        body = (
+            "The verifier rejects bare `TODO` placeholders.\n"
+            "- outcome: removed TODO residue\n"
+            "TODO passes; a wrapped prose line may start with the word."
+        )
+        with synthetic_trail(body, "new-entry"):
+            self.assertEqual(verify.check_unfilled_placeholders(), [])
+
+    def test_grandfathered_entry_is_skipped(self):
+        with synthetic_trail("TODO", "retrospect-run-2"):
+            self.assertEqual(verify.check_unfilled_placeholders(), [])
 
 
 class CitationVersionTests(unittest.TestCase):
