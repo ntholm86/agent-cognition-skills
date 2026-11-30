@@ -24255,3 +24255,61 @@ estimate it". Unit test with a backdated commit.
 Prediction: the test passes; on acm-personal the new warnings include the 54
 EAOM records and no record stamped from the system clock; existing tests
 still pass.
+## 2026-11-30 — lf13-time-detection-completion
+
+- record: 20261130T151500Z-lf13-time-detection-completion
+- format: legacy-iteration
+- time: 2026-11-30T15.15.00Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ ee923ca
+- target: harness/tools/memory_check.py, record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bar 10 (EAOM LF-13)
+- authority: operator Proceed with routine gates delegated for this run (2026-11-30)
+- skill: improve
+- outcome: record-time detection added; Record states the clock rule
+- delta: memory_check.py record_time_warnings; one unit test; record/SKILL.md 3.9.3; CHANGELOG Unreleased
+- completes: lf13-time-detection-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Validation
+
+- test_memory_check: 18 tests OK (1 skipped), including the new backdated-commit test.
+- Full suite: 115 tests, 7 failures, all in test_hook_installers; the same 7
+  fail with this change stashed, so they predate it.
+- acm-personal with --history: failures unchanged (266); new warnings 112,
+  56 of them in the EAOM task scope; no record stamped from the system clock
+  is flagged.
+
+### Prediction comparison
+
+Held, with one refinement: at a 5-minute tolerance EAOM has 56 such records
+(Learn counted 54 at 15 minutes). 56 more in other scopes confirm the blind
+spot that only EAOM had been measured.
+
+[!REVERSAL] The EAOM probe record called times like `14.52.43Z` "wrong
+separators". ACS's own fixtures use dotted times (`01.02.03Z`); only the
+local time labelled as UTC was a defect.
+
+[!REALIZATION] acm-personal already fails memory_check with 266 failures
+(189 records without the canonical heading). The detector exists but is not
+run on that memory, so checks added here only help where it is run.
+
+### Candidate Next Moves
+
+1. Decide whether memory_check should be run on acm-personal routinely, and
+   whether its 189 heading failures are a format drift to fix or a rule to
+   relax (owner: ACS; may need the operator).
+2. LF-12 route.
+3. LF-04 on gpt-6.2-sol.

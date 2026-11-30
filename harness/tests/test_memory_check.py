@@ -210,6 +210,29 @@ class MemoryCheckTests(unittest.TestCase):
         git("add", "."); git("commit", "--quiet", "-m", "acknowledge")
         self.assertEqual(memory_check.history_failures(self.root), [])
 
+    def test_history_warns_for_a_record_named_after_its_own_first_commit(self):
+        import os
+        import subprocess
+
+        def commit(message, when):
+            env = {**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+            for arguments in (["add", "."], ["commit", "--quiet", "-m", message]):
+                subprocess.run(
+                    ["git", "-c", "user.name=T", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *arguments],
+                    cwd=self.root, env=env, capture_output=True, text=True, check=True,
+                )
+
+        subprocess.run(["git", "init", "--quiet"], cwd=self.root, check=True)
+        self.write("records/20261122T010203Z-honest.md", GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T010203Z-honest"))
+        commit("honest", "2026-11-22T01:05:00+00:00")
+        self.write("records/20261122T040000Z-future.md", GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T040000Z-future"))
+        commit("future", "2026-11-22T01:10:00+00:00")
+        warnings = memory_check.record_time_warnings(self.root)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("20261122T040000Z-future.md", warnings[0])
+        self.assertIn("170 min after", warnings[0])
+        self.assertEqual(memory_check.history_failures(self.root), [])
+
     def test_a_learning_view_must_be_labelled_and_not_older_than_its_scope_records(self):
         self.write("learning.md", "# learning.md\n\nclaims\n")
         self.write("records/20261122T010203Z-thing.md", GOOD_RECORD)

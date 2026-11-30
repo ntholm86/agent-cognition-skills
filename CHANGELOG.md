@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Record times must be possible.** `memory_check.py --history` now warns for each record named for a time more than five minutes after the commit that first added it; such a time is impossible, so the record is ordered by history instead (EAOM LF-13, quality bar 10). It warns rather than fails because accepted records are create-only. On the author's private memory it flagged 112 records, including 56 of the EAOM task scope, and no record stamped from the system clock. `record/SKILL.md` now says `time` and the name timestamp are read from the system clock when the record is written, never typed or estimated. `record/SKILL.md` 3.9.2 -> 3.9.3.
+
 - **One trail entry model.** `verify.py` and the iteration audit now read
   entries through `record.py`'s parser and placeholder definition, so the gate,
   writer and audit cannot judge an entry differently. The verifier had folded

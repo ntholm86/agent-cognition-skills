@@ -7,7 +7,9 @@ Usage
 With `--history` (a git memory repository), also fail for each accepted record that a commit modified,
 deleted or renamed (R-05: accepted records are create-only). A later record that names the commit in an
 `- overrides: <commit>[, <commit>]` line acknowledges it, which is how an administrative override is recorded.
-This detects after the fact; it does not prevent a writer who can rewrite the repository.
+This detects after the fact; it does not prevent a writer who can rewrite the repository. `--history` also
+warns for each record named for a time more than five minutes after the commit that first added it: that
+time is impossible, so the record's stated time cannot be trusted and it should be ordered by history.
 
 Failures (exit code 1):
   - the memory root has no `.acm-root` marker;
@@ -37,6 +39,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 RETIRED = ("orientation.md", "history.md", "learning-archive.md", "destination.md", "mission.md")
@@ -288,6 +291,48 @@ def history_failures(root: Path) -> list[str]:
     return failures
 
 
+RECORD_TIME_TOLERANCE_SECONDS = 300
+
+
+def record_time_warnings(root: Path) -> list[str]:
+    """Warn for each record named for a time later than the commit that first added it.
+
+    A record cannot be written after it was committed, so such a name is an invented or wrong time,
+    and ordering records by name misplaces it (EAOM LF-13). Accepted records are create-only, so this
+    warns instead of failing: the record cannot be renamed, but a reader can order it by history.
+    """
+    if not (root / ".git").exists():
+        return []
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "log", "--diff-filter=A", "--name-only", "--format=@%ct", "--", ":(glob)**/records/*.md"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    added: dict[str, int] = {}
+    stamp = 0
+    for line in out.splitlines():
+        if line.startswith("@"):
+            stamp = int(line[1:])
+        elif line.strip():
+            added[line.strip()] = stamp  # git log runs newest first, so the last write is the first add
+    warnings: list[str] = []
+    for path, committed in sorted(added.items()):
+        name = Path(path).name
+        if not RECORD_NAME.match(name):
+            continue
+        named = datetime.strptime(name[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).timestamp()
+        late = int(named - committed)
+        if late > RECORD_TIME_TOLERANCE_SECONDS:
+            when = datetime.fromtimestamp(committed, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            warnings.append(
+                f"{path}: named {late // 60} min after the commit that first added it ({when}); "
+                "its stated time cannot be trusted, so order it by history (LF-13)"
+            )
+    return warnings
+
+
 LEARNING_SOURCE = re.compile(r"\b(\d{8}T\d{6}Z-[a-z0-9][a-z0-9-]*)\b")
 
 
@@ -366,6 +411,7 @@ def main(argv: list[str]) -> int:
     failures, warnings = check(root)
     if history:
         failures += history_failures(root)
+        warnings += record_time_warnings(root)
     for message in warnings:
         print(f"WARN  {message}")
     for message in failures:
