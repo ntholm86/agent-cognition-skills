@@ -1440,6 +1440,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] "Operator-held" has been carried by the suite with three different meanings at once: never written by a skill (Improve, since v3.10.0), written by Destination after confirmation and committed by the operator (Trail and Destination), and revised only by the operator (the repo's own destination header). The contracts now share one meaning; the operator's own header still carries the oldest. A concept whose authority semantics change needs every sentence that defines it re-read, not only the surfaces on the migration's list - and the suite has no mechanism for that other than fresh cold reads, which is what the operator's family rotation is providing.
 
+## 2026-09-05 — correction-destination-authorship-is-approval-not-authorship
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The preceding entry named three meanings of "operator-held" and picked the one closest to the written procedure. The operator supplied a fourth that is the actual governing one: authorship is irrelevant, approval is the mandate. A cold read reconciles contracts to each other; only the operator can reconcile them to the intended meaning - which is what the supervised gate and the result line exist to surface.
+
 ---
 
-**359 markers — 316 realisations, 43 reversals**
+**360 markers — 317 realisations, 43 reversals**

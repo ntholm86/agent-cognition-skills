@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 359 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — correction-destination-authorship-is-approval-not-authorship
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The preceding entry named three meanings of "operator-held" and picked the one closest to the written procedure. The operator supplied a fourth that is the actual governing one: authorship is irrelevant, approval is the mandate. A cold read reconciles contracts to each other; only the operator can reconcile them to the intended meaning - which is what the supervised gate and the result line exist to surface.
+Showing the most recent 60 markers. 360 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — destination-approval-independent-of-git
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 359 older marker(s) are in `trail-markers-ar
 ## 2026-11-30 — learn-relay1-silence-identity
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The previous header (`countable-round-protocol-implementation-complete`) had been set by an Improve commit with no Learn record. Freshness labels need the verifier's new lag note, not header matching, to stay truthful.
+
+## 2026-11-30 — verify-cli-help-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A tiny CLI wrapper can improve newcomer affordances without changing the verified invariants: `main()` remains stable for hooks/tests, while `--help` becomes discoverable.
 
 ---
 

@@ -46,6 +46,7 @@ Exit code: 0 if all blocking checks pass (review warnings may remain), 1 otherwi
 """
 from __future__ import annotations
 
+import argparse
 import re
 import subprocess
 import sys
@@ -941,6 +942,21 @@ def check_session_files() -> list[str]:
     return failures
 
 
+
+def cli(argv: list[str] | None = None) -> int:
+    """CLI wrapper so `python verify.py --help` behaves normally.
+
+    `main()` remains the stable programmatic entry point (tests call it
+    directly).
+    """
+    parser = argparse.ArgumentParser(
+        prog="verify.py",
+        description="Mechanical integrity check for the ACS trail and required docs.",
+    )
+    parser.parse_args(argv)
+    return main()
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -988,4 +1004,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli())

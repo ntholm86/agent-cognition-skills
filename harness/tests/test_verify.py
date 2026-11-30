@@ -3,6 +3,7 @@ import importlib.util
 from io import StringIO
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 import unittest
@@ -233,6 +234,20 @@ class LearningSourceTests(unittest.TestCase):
         failures, lag = self.check("_Synthesis through `invented-entry`._")
         self.assertEqual(len(failures), 2)
         self.assertIsNone(lag)
+
+
+
+class VerifierCliHelpTests(unittest.TestCase):
+    def test_help_flag_prints_usage_and_exits_zero(self):
+        verifier = Path(__file__).resolve().parents[2] / "verify.py"
+        result = subprocess.run(
+            [sys.executable, str(verifier), "--help"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("usage:", result.stdout.lower())
 
 
 if __name__ == "__main__":

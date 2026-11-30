@@ -21840,3 +21840,50 @@ I will update `verify.py` to route `__main__` through a small `cli()` function u
 - *About to declare silence:* not fired.
 - *Contradicts prior `[!REALIZATION]`:* not fired.
 - *Operator explicitly asked:* not fired.
+
+## 2026-11-30 - verify-cli-help-completion
+
+- target: verifier CLI ergonomics (`verify.py`)
+- operator: Nils Holmager
+- agent: OpenAI Codex CLI (model id not exposed by host)
+- session: Codex CLI session (id unavailable)
+- authority: current-session operator prompt (see checkpoint); no publish, release, push, or Goal change
+- artifact evaluated: `c848cb89b22a8d3bdbb817624b9d799e1499fb57`
+- submission-state: local-legacy
+- acceptance-receipt: none
+- independent-evidence-state: none (no external capture beyond git history)
+- skill: improve
+- outcome: CHANGED - `verify.py --help` now prints usage
+- delta: `verify.py` adds `cli()` wrapper; harness test asserts `--help` behavior
+- completes: verify-cli-help-checkpoint
+
+### Action
+
+1. `verify.py`: add a small `cli(argv=None)` wrapper that installs an `argparse.ArgumentParser` and then delegates to `main()`. `main()` stays the stable programmatic entry point (tests call it directly), and `python verify.py` keeps its existing output.
+2. `harness/tests/test_verify.py`: add `VerifierCliHelpTests` ensuring `python verify.py --help` exits 0 and prints usage.
+
+### Verification
+
+- `python verify.py --help`: prints usage and exits 0.
+- `python verify.py`: OK (with Learning lag note).
+- `pytest -q`: 95 passed, 6 skipped, 39 subtests.
+- `python -m unittest discover -s harness/tests`: 101 tests OK, 6 skipped.
+
+### Prediction comparison
+
+Held: the default verifier output remains unchanged, tests stayed green, and `--help` now prints usage. No Goal or skill text changed.
+
+### Reflection
+
+[!REALIZATION] A tiny CLI wrapper can improve newcomer affordances without changing the verified invariants: `main()` remains stable for hooks/tests, while `--help` becomes discoverable.
+
+Blind spot: this does not add structured output for CI or richer debugging flags; it only fixes the confusing `--help` behavior.
+
+Imagined-reader pushback: "Why add argparse at all when the script is only invoked without args?" Answer: users will try `--help` (and pass typos); failing loudly and documenting behavior is part of making the verifier an adoption surface.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired.
+- *About to declare silence:* not fired - CHANGED.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
