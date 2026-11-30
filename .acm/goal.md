@@ -111,6 +111,16 @@ Integration with a particular autonomous harness remains a horizon rather than t
    approval, or are unknown, are made visible before they can govern work, in
    a repeatable test.
 
+10. **Trustworthy record time and order.** *(Delegated from EAOM pre-adoption
+    risk LF-13; operator confirmed on 2026-11-30.)*
+    Records are the evidence of what happened. A reader can trust the time
+    and order of records: a record's stated time is when it was written, and
+    the order a reader sees matches the order in which things happened. The
+    route is the owner's to choose.
+
+    Proof: a record whose stated time or position does not match when it was
+    written is detected, in a repeatable test.
+
 ### Open questions
 
 - Which limitation currently places the strongest ceiling on the engine's ability to reason about any target, without restricting discovery to examples already named?

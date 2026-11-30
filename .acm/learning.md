@@ -30,6 +30,18 @@ fresh agents, observed on disk).
   routine delegation; safe, but a possible usability cost.
 - Next: missing-metadata and forged-receipt cases with the same paired design.
 
+## Record time and order Goal addition - 2026-11-30
+
+Source: `.acm/audit-trail.md` entry `goal-record-time-order` (Goal run after
+EAOM Learn `20261130T134903Z-learn-eaom-arc`).
+
+- Quality bar 10 is new. Evidence against current practice: 54 of 70 EAOM
+  records written with these skills state times 54 to 222 minutes after
+  their first commit; Record's "file-name order" rule then misorders
+  sessions. Records stamped from the system clock were correct.
+  Falsifiable: a repeatable test already detects such a mismatch.
+- The route is ACS's to choose.
+
 ## Skill provenance Goal addition - 2026-11-30
 
 Source: `.acm/audit-trail.md` entry `20261130T123012Z-goal-skill-provenance`

@@ -24164,3 +24164,48 @@ Learning freshness: STALE after this material Goal addition; a sourced item
 was added to .acm/learning.md.
 Goal need: completed through operator confirmation. Committing goal.md is left
 to the operator.
+## 2026-11-30 — goal-record-time-order
+
+- record: 20261130T135804Z-goal-record-time-order
+- format: legacy-iteration
+- time: 2026-11-30T13.58.04Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ e4f77f0
+- target: .acm/goal.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: Goal scheduled by Improve after an EAOM Learn finding
+- authority: operator confirmed the complete durable text in this session
+- skill: goal
+- outcome: quality bar 10 "Trustworthy record time and order" added (EAOM LF-13), shared with the Work Goal
+- delta: one quality bar added; no other Goal text changed
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: current operator exchange
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Trigger
+
+EAOM Learn (20261130T134903Z-learn-eaom-arc) found 54 of 70 EAOM records
+future-dated against their first commit by 54 to 222 minutes; Record's rule
+"read records/ in file-name order" then misorders sessions.
+
+### Questions and answers
+
+1. Outcome: a reader can trust the time and order of records. **Yes.**
+2. ACS and Work both; carry the finding to SACM. **Both; yes.**
+3. Complete text: **Confirm.**
+
+[!DECISION] Quality bar 10 states the outcome and proof bar; the route is
+ACS's to choose.
+
+Learning freshness: STALE after this material Goal addition; a sourced item
+was added to .acm/learning.md.
+Goal need: completed through operator confirmation.
