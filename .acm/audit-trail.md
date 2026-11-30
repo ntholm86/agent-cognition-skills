@@ -24313,3 +24313,44 @@ run on that memory, so checks added here only help where it is run.
    relax (owner: ACS; may need the operator).
 2. LF-12 route.
 3. LF-04 on gpt-6.2-sol.
+## 2026-11-30 — record-through-helper-checkpoint
+
+- record: 20261130T152549Z-record-through-helper-checkpoint
+- format: legacy-iteration
+- time: 2026-11-30T15.25.49Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ a6aa5a0
+- target: record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bars 8 and 10
+- authority: operator chose route B1 (2026-11-30)
+- skill: improve
+- outcome: checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Examination
+
+On gpt-6.2-sol, ACS agents omitted every policy field (EAOM
+20261130T152026Z-lf04-second-family-complete). record.py new --body-file
+already stamps time from the UTC clock and adds every missing state field
+(policy fields as unresolved), but Record calls the helper optional, so
+hand-written records bypass it.
+
+### Decision and prediction
+
+[!DECISION] One Record clause: when the helper is available, write every
+record through it. No code change. Prediction: test_record passes
+unchanged; the clause removes the omission wherever the helper is present.
+Limit: an installed-only setup (no clone) has no helper, so prose remains
+the only enforcement there.
