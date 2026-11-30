@@ -4,27 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 372 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-09 — harness-tools-tier-aligned-to-current-contracts
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The prior entry predicted the next defect would be in record.py's new stub and would be a tool assuming one scope-discovery form. The location was right and the mechanism was wrong: the scope handling held, and the stub's defects were three older migrations that never reached the tooling tier. A migration's scope has been defined by the surfaces its author read, and the tooling tier is the one surface that contracts describe, docs link to, and no evaluator opens - so it accumulated three migrations' worth of drift while the contracts and README were each reconciled twice. Coverage defined by inclusion lists guarantees that the next drift is in the surface no list names.
-
-## 2026-09-09 — harness-tools-tier-aligned-to-current-contracts
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Within this iteration: wrote the Windows install path in the hook docstring with backslashes; reversed to forward slashes after py_compile -W error flagged the escape sequence. PowerShell accepts either separator, so nothing is lost.
-
-## 2026-09-09 — hook-target-agnostic-staged-coverage
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] File-read coverage and behavioral coverage are separate. The prior run correctly repaired the hook's harness/tools regex within the suite's layout, while the generic target promise remained untested. Purpose-derived external-shaped cases exposed that gap in the same file. The local assumption that suite filenames define substantive project work was wrong; the frozen Destination's genericity requirement was already sufficient to reject it.
-
-## 2026-09-09 — hook-target-agnostic-staged-coverage
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Rejected the first historical reader's broad conclusions and coverage estimates after it admitted stopping at line 2500. It was commissioned to read the full trail but had not done so. Assigned the remaining four ranges to read-only readers and retained only supported synthesis, with selected load-bearing entries reread directly. This reverses reliance on the first report's claimed breadth, not any product edit.
-
-## 2026-09-09 — hook-installers-respect-effective-git-path
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A successful copy and a correct hook body do not together prove active protection. Git's configured invocation path is part of the behavior being promised. The assumption to remove was the installer's fixed .git/hooks location, not the operator's configuration or the Destination's genericity requirement.
+Showing the most recent 60 markers. 377 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-09 — hook-installers-respect-effective-git-path
 
@@ -246,6 +226,26 @@ Showing the most recent 60 markers. 372 older marker(s) are in `trail-markers-ar
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The private-parse class appears closed inside `verify.py` and the audit. If it recurs, look first at readers outside them (`memory_check.py`, the pilot collector), not at another check in `verify.py`.
 
+## 2026-11-30 — memory-check-shared-entry-model-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The private-parser finding was not closed when `verify.py` and the audit shared a model; it migrated to the validation boundary. Shared-model repair therefore needs an inventory by role — read, grade, validate, collect — rather than by the currently visible trail consumers. Next runs should challenge remaining collection and external-memory surfaces, not add more checks around `verify.py`.
+
+## 2026-11-30 — memory-check-shared-entry-model-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The checkpoint was first inserted at an earlier repeated `Goal need: not triggered` match rather than legacy-trail EOF. The verifier's append-only check exposed it; the block was moved to the actual EOF before completion. No committed history was altered.
+
+## 2026-11-30 — learn-memory-check-shared-entry-model
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Shared-model repair should inventory consumers by role rather than by the current file list; otherwise each "closed" declaration can move the same disagreement class to the next unexamined role.
+
+## 2026-11-30 — pilot-activation-completion-gate
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Collection was correctly named as an untested role by the prior trail. The concrete gap is that start-only events currently pass the classifier's positive tests; this should be repaired before another pilot is counted as activation-qualified.
+
+## 2026-11-30 — pilot-activation-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A successful tool completion establishes that an observable operation completed; it does not establish semantic application of the material read. Future pilot reporting must keep delivery evidence distinct from reasoning or compliance evidence.
+
 ---
 
-**60 markers — 42 realisations, 18 reversals**
+**60 markers — 43 realisations, 17 reversals**

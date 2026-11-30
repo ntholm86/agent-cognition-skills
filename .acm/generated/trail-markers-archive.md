@@ -1492,6 +1492,26 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The ACM scope axis was specified as a filesystem property, but the unit of memory that actually needs separating is the mandate, not the directory. Tasks in one bounded context share files and diverge in purpose; a scope keyed to the confirmed mandate follows purpose, and the existing Intent gate is already where purpose is confirmed. This is the same move as the 2026-08-16 authority arc (authority from explicit mandate, not from context or silence) applied to memory placement.
 
+## 2026-09-09 — harness-tools-tier-aligned-to-current-contracts
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The prior entry predicted the next defect would be in record.py's new stub and would be a tool assuming one scope-discovery form. The location was right and the mechanism was wrong: the scope handling held, and the stub's defects were three older migrations that never reached the tooling tier. A migration's scope has been defined by the surfaces its author read, and the tooling tier is the one surface that contracts describe, docs link to, and no evaluator opens - so it accumulated three migrations' worth of drift while the contracts and README were each reconciled twice. Coverage defined by inclusion lists guarantees that the next drift is in the surface no list names.
+
+## 2026-09-09 — harness-tools-tier-aligned-to-current-contracts
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Within this iteration: wrote the Windows install path in the hook docstring with backslashes; reversed to forward slashes after py_compile -W error flagged the escape sequence. PowerShell accepts either separator, so nothing is lost.
+
+## 2026-09-09 — hook-target-agnostic-staged-coverage
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] File-read coverage and behavioral coverage are separate. The prior run correctly repaired the hook's harness/tools regex within the suite's layout, while the generic target promise remained untested. Purpose-derived external-shaped cases exposed that gap in the same file. The local assumption that suite filenames define substantive project work was wrong; the frozen Destination's genericity requirement was already sufficient to reject it.
+
+## 2026-09-09 — hook-target-agnostic-staged-coverage
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Rejected the first historical reader's broad conclusions and coverage estimates after it admitted stopping at line 2500. It was commissioned to read the full trail but had not done so. Assigned the remaining four ranges to read-only readers and retained only supported synthesis, with selected load-bearing entries reread directly. This reverses reliance on the first report's claimed breadth, not any product edit.
+
+## 2026-09-09 — hook-installers-respect-effective-git-path
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A successful copy and a correct hook body do not together prove active protection. Git's configured invocation path is part of the behavior being promised. The assumption to remove was the installer's fixed .git/hooks location, not the operator's configuration or the Destination's genericity requirement.
+
 ---
 
-**372 markers — 325 realisations, 47 reversals**
+**377 markers — 328 realisations, 49 reversals**
