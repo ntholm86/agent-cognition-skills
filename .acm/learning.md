@@ -1,6 +1,6 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `learn-stub-residue-gate`,
+_Derived view of the ACS trail through `learn-shared-entry-model`,
 last refreshed 2026-11-30 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 
@@ -141,13 +141,15 @@ Sources: `pilot-activation-validity-checkpoint`/`-completion`,
     runs from procedure records, with 0 independently receipted runs; the 314
     headline is withdrawn. Falsifiable: a public surface again reports a
     functional pass or documented run as a valid governed treatment.
-15. **The recurring defect is several readers judging the same entry
-    differently.** `verify.py`, `record.py` and `audit_iterations.py` each parse
-    the trail separately. The stub-residue gate closed one disagreement, but
-    the audit still downgrades any prose mention of TODO (8 entries versus the
-    gate's 6) and grades split checkpoint/completion runs as partial.
-    Falsifiable: those three readers agree on every entry's validity without a
-    shared entry model.
+15. **Trail readers share one entry model.** `verify.py` and
+    `audit_iterations.py` now consume `record.py`'s parser and stub-placeholder
+    definition. Before that, the verifier folded four non-canonical entries
+    into their predecessors, and the audit undercounted runs 88 and 103 over
+    prose TODO; the frozen 377 corpus now reads 125 full / 127 partial.
+    `check_log_format` still scans headings separately as a format check.
+    Falsifiable: two of these readers disagree on an entry's boundary or
+    stub status. *(Revised 2026-11-30 from `shared-entry-model-checkpoint`/
+    `-completion`; first stated in `learn-stub-residue-gate`.)*
 16. **A trail check is only tested once it runs on the entry that records it.**
     The new placeholder gate flagged its own completion entry through a
     wrapped prose line before the pattern was narrowed. Falsifiable: a later
@@ -226,7 +228,7 @@ From the 2026-05-30 baseline to committed HEAD before the latest repair, the liv
 
 ## What the next runs should test
 
-0. *(2026-11-30, from `stub-residue-gate-completion`, `pilot-activation-validity-completion`)* Put the verifier, `record.py` and the iteration audit on one shared entry model. Then run an activation-qualified pilot on a new protocol revision and a fresh three-family relay on the changed artifact.
+0. *(2026-11-30, from `shared-entry-model-completion`, `pilot-activation-validity-completion`)* Decide whether `check_log_format` joins the shared entry model. Then run an activation-qualified pilot on a new protocol revision and a fresh three-family relay on the changed artifact.
 1. Observe an unassisted newcomer and identify the exact words, concepts, or exchanges that block understanding of what happens, why it matters, and where control remains.
 2. Examine representative live runs to determine which skill instructions and orchestration paths change behavior and which merely repeat or contradict a current governing rule.
 3. Measure routine ACM access on a mature target to learn whether bounded Goal, Orientation, and recent Learning prevent full-history cost in practice while preserving relevant evidence.

@@ -23201,3 +23201,49 @@ is itself an audit; its diff should be measured and shown before it lands.
 Learning freshness: STALE — claim 15 in `learning.md` describes the parser split this run removed; automatic Learn scheduled.
 
 Goal need: not triggered
+
+## 2026-11-30 — learn-shared-entry-model
+
+- target: agent-cognition-skills learning.md (scope: repo, legacy in-repo memory)
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: automatic Learn scheduled by Improve `shared-entry-model-completion` (Learning freshness STALE)
+- skill: learn
+- outcome: claim 15 revised to the shared entry model; next-run item 0 updated
+- delta: one claim revised in place, one next-run item replaced; nothing retired
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: derivation
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Scope
+
+Read `shared-entry-model-checkpoint`/`-completion` against `learning.md`.
+Question: does claim 15 still describe the target? It does not: it named the
+parser split as the open defect, and the split is now removed.
+
+### Arc-claims
+
+Claim 15 now states that trail readers share one entry model, with the
+corrected 125/127 figures and `check_log_format` as the remaining separate
+scan. Next-run item 0 now starts from that scan. No silence or convergence claim
+is made.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* not fired - the recurring class was addressed structurally in the entry just read; no new recurrence.
+- *About to declare silence:* not fired - no silence claim made.
+- *Contradicts prior [!REALIZATION]:* not fired - revises claim 15 in line with `shared-entry-model-completion`.
+- *Operator explicitly asked:* not fired - scheduled automatically by Improve.
+
+Learning freshness: current
+
+Goal need: not triggered
