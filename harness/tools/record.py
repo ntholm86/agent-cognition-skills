@@ -292,6 +292,7 @@ LEGACY_HEADER = """\
 - operator: TODO
 - agent: TODO (model family and version, e.g. Claude Fable 5.1; mark operator-stated identity as such - the host product alone is not a family)
 - skill: {skill}
+- skills: {skills}
 - outcome: TODO
 - delta: TODO
 - sensitivity-or-data-class: unresolved
@@ -324,6 +325,7 @@ RECORD_HEADER = """\
 - session: TODO (the host's session or run identifier; "unknown" when not exposed)
 - mandate: {mandate}
 - skill: {skill}
+- skills: {skills}
 - outcome: TODO
 - delta: TODO
 - sensitivity-or-data-class: TODO (policy class or unresolved; never inferred)
@@ -488,7 +490,7 @@ def _mandate_hash(scope: Path, memory: Path) -> str:
         folder = folder.parent
 
 
-MACHINE_FIELDS = ("record", "format", "time", "scope", "repository", "mandate")
+MACHINE_FIELDS = ("record", "format", "time", "scope", "repository", "mandate", "skills")
 POLICY_FIELD_DEFAULTS = {
     "sensitivity-or-data-class": "unresolved",
     "retention-state": "unresolved",
@@ -503,6 +505,49 @@ POLICY_FIELD_DEFAULTS = {
     "independent-evidence-state": "none",
     "independent-evidence-receipt": "none",
 }
+
+
+SKILLS_MANIFEST = "acs-install.json"
+
+
+def _default_skills_dir() -> Path:
+    return Path(os.environ.get("ACS_SKILLS_DIR") or Path.home() / ".copilot" / "skills")
+
+
+def skills_status(directory: Path | None = None) -> tuple[str, list[str]]:
+    """Compare installed skill files with the installer's manifest (EAOM LF-12).
+
+    Returns a one-line status for a record's `skills` field and the changed files. A missing or
+    unreadable manifest is `unknown`; a file whose hash differs, or that is missing, is changed.
+    """
+    folder = directory or _default_skills_dir()
+    manifest = folder / SKILLS_MANIFEST
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+        files = dict(data["files"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return f"unknown (no readable {SKILLS_MANIFEST} in {folder})", []
+    source = str(data.get("source") or "unknown")
+    label = source[:12] + (" +uncommitted" if data.get("source_dirty") is True else "")
+    changed: list[str] = []
+    for name, expected in sorted(files.items()):
+        path = folder / name
+        try:
+            actual = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            changed.append(f"{name} (missing)")
+            continue
+        if actual != str(expected).lower():
+            changed.append(name)
+    if changed:
+        return f"{label} changed: {', '.join(changed)}", changed
+    return f"{label} unchanged", []
+
+
+def cmd_skills(args: argparse.Namespace) -> int:
+    status, changed = skills_status(Path(args.dir) if args.dir else None)
+    print(f"skills: {status}")
+    return 0 if status.endswith(" unchanged") else 1
 
 
 def _with_machine_fields(body: str, values: dict[str, str]) -> str:
@@ -591,12 +636,13 @@ def _new_record(args: argparse.Namespace) -> int:
             return _with_machine_fields(body, {
                 "record": record_id, "format": "1", "time": now.isoformat().replace("+00:00", "Z"), "scope": scope,
                 "repository": f"{res.repo_id} @ {res.root_commit}", "mandate": mandate,
+                "skills": skills_status()[0],
             })
         return RECORD_HEADER.format(
             date=now.date().isoformat(), slug=slug, record_id=record_id,
             time=now.isoformat().replace("+00:00", "Z"), scope=scope,
             repo_id=res.repo_id, root_commit=res.root_commit, target=args.target or "TODO",
-            mandate=mandate, skill=args.skill or "improve",
+            mandate=mandate, skill=args.skill or "improve", skills=skills_status()[0],
         ) + STUB_BODY
 
     try:
@@ -625,6 +671,7 @@ def cmd_new(args: argparse.Namespace) -> int:
         slug=args.slug,
         target=args.target or "TODO",
         skill=args.skill or "improve",
+        skills=skills_status()[0],
     ) + STUB_BODY
     if args.body_file:
         print("ERROR: --body-file applies to create-only records; legacy entries are appended as stubs.", file=sys.stderr)
@@ -1069,6 +1116,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_new.add_argument("--body-file", default=None, help="Complete record content to accept create-only ('-' reads stdin); bound scopes only.")
     p_new.set_defaults(func=cmd_new)
 
+    p_skills = sub.add_parser("skills", help="Report whether the installed skills match the installer's acs-install.json (exit 1 if changed or unknown).")
+    p_skills.add_argument("dir", nargs="?", default=None, help="Installed skills folder (default: $ACS_SKILLS_DIR or ~/.copilot/skills).")
+    p_skills.set_defaults(func=cmd_skills)
+
     p_sum = sub.add_parser("summary", help="Print the most recent entry as a 60-second digest.")
     p_sum.set_defaults(func=cmd_summary)
 
@@ -1092,6 +1143,8 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8")
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.cmd == "skills":
+        return cmd_skills(args)
     global LOG, TARGET
     TARGET, res = _select_target(args.scope or os.environ.get("ACM_SCOPE"), args.path)
     if args.func is None:

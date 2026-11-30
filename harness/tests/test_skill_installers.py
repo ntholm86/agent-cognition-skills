@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -53,6 +55,12 @@ class SkillInstallerCases:
             self.assertEqual((self.target / skill / "SKILL.md").read_bytes(),
                              (self.source / skill / "SKILL.md").read_bytes())
         self.assertIn("Installed Agent Cognition Skills", result.stdout)
+        manifest = json.loads((self.target / "acs-install.json").read_text(encoding="utf-8-sig"))
+        listed = set(manifest["files"])
+        self.assertEqual({f"{skill}/SKILL.md" for skill in expected},
+                         {name for name in listed if name != "PRINCIPLES.md"})
+        for name, digest in manifest["files"].items():
+            self.assertEqual(digest, "sha256:" + hashlib.sha256((self.target / name).read_bytes()).hexdigest())
 
     def test_complete_operational_bundle_without_optional_files(self):
         self.assert_success()

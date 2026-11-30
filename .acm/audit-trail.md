@@ -24434,3 +24434,58 @@ files; new record.py tests show unchanged, changed after an edit, and
 unknown without a manifest; existing tests unchanged (the seven known
 Bash-installer failures on this machine aside). Limit: a host still loads a
 changed skill; the change is made visible, not prevented.
+## 2026-11-30 — skill-provenance-completion
+
+- record: 20261130T153700Z-skill-provenance-completion
+- format: legacy-iteration
+- time: 2026-11-30T15.37.00Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 3efcc64
+- target: install.ps1, install.sh, harness/tools/record.py, record/SKILL.md, improve/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bar 9 (EAOM LF-12)
+- authority: operator chose route A1 (2026-11-30)
+- skill: improve
+- outcome: installed skill provenance is recorded at install and checkable per run
+- delta: installers write acs-install.json; record.py skills; record.py new fills skills; record/SKILL.md 3.10.0; improve/SKILL.md 3.29.0; INSTALLING.md; CHANGELOG
+- completes: skill-provenance-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Validation
+
+- test_record, test_memory_check and PowerShell installer tests: 61 OK
+  (1 skipped), including two new skills-status tests and manifest-hash
+  checks in every installer success case.
+- Full suite: 117 tests; the same 7 test_hook_installers failures as before
+  this change; Bash skill-installer tests pass.
+- Real install to a temporary folder: 'skills: 3efcc64c543c unchanged';
+  after appending a line to improve/SKILL.md: 'changed: improve/SKILL.md',
+  exit 1.
+
+### Prediction comparison
+
+Held. [!REVERSAL] The first PowerShell version used Get-FileHash and failed
+in the test environment (Windows PowerShell could not load it), and a
+missing git repository raised a terminating error under
+ErrorActionPreference Stop; replaced with .NET SHA256 and a scoped
+preference.
+
+### Reflection
+
+LF-12 proof bar: a reviewer can identify the governing skill text from a
+record's skills field (source commit plus unchanged/changed), and a changed
+or unknown skill is reported before examining. Limits: a host still loads
+the changed skill; Improve's check depends on the helper being available
+(installed-only setups have the manifest but no record.py); tools and MCP
+servers are not covered.

@@ -604,5 +604,45 @@ class RecordingTests(MemoryFixture):
         self.assertEqual(re.findall(r"Run\s+\d+\s+\S+\s+(\S+)", result.stdout), ["a", "b", "c"])
 
 
+
+class SkillsStatusTests(unittest.TestCase):
+    """EAOM LF-12: a run can show which installed skill text governed it."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        (self.dir / "improve").mkdir()
+        self.skill = self.dir / "improve" / "SKILL.md"
+        self.skill.write_text("# improve\n", encoding="utf-8")
+
+    def write_manifest(self):
+        import hashlib
+        digest = "sha256:" + hashlib.sha256(self.skill.read_bytes()).hexdigest()
+        (self.dir / "acs-install.json").write_text(json.dumps(
+            {"source": "0123456789abcdef", "source_dirty": False, "files": {"improve/SKILL.md": digest}}
+        ), encoding="utf-8")
+
+    def run_skills(self):
+        return subprocess.run([sys.executable, str(RECORD), "skills", str(self.dir)],
+                              capture_output=True, text=True)
+
+    def test_unknown_without_a_manifest(self):
+        status, _ = record.skills_status(self.dir)
+        self.assertTrue(status.startswith("unknown"))
+        self.assertEqual(self.run_skills().returncode, 1)
+
+    def test_unchanged_then_changed_after_an_edit(self):
+        self.write_manifest()
+        self.assertEqual(record.skills_status(self.dir), ("0123456789ab unchanged", []))
+        result = self.run_skills()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("skills: 0123456789ab unchanged", result.stdout)
+        self.skill.write_text("# improve\nedited locally\n", encoding="utf-8")
+        status, changed = record.skills_status(self.dir)
+        self.assertEqual(changed, ["improve/SKILL.md"])
+        self.assertIn("changed: improve/SKILL.md", status)
+        self.assertEqual(self.run_skills().returncode, 1)
+
 if __name__ == "__main__":
     unittest.main()

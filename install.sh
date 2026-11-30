@@ -75,6 +75,32 @@ if [ -f "$SRC/PRINCIPLES.md" ]; then
   echo "  installed: PRINCIPLES.md"
 fi
 
+# Record what was installed so a run can show which skill text governed it (EAOM LF-12).
+FILES=()
+for skill in "${SKILLS[@]}"; do FILES+=("$skill/SKILL.md"); done
+if [ -f "$SRC/PRINCIPLES.md" ]; then FILES+=("PRINCIPLES.md"); fi
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
+  else shasum -a 256 "$1" | cut -d' ' -f1; fi
+}
+SOURCE="unknown"
+DIRTY="null"
+if command -v git >/dev/null 2>&1 && COMMIT=$(git -C "$SRC" rev-parse HEAD 2>/dev/null); then
+  SOURCE="$COMMIT"
+  if [ -n "$(git -C "$SRC" status --porcelain -- "${SKILLS[@]}" PRINCIPLES.md 2>/dev/null)" ]; then DIRTY="true"; else DIRTY="false"; fi
+fi
+{
+  printf '{\n  "source": "%s",\n  "source_dirty": %s,\n  "installed_at": "%s",\n  "files": {\n' \
+    "$SOURCE" "$DIRTY" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  last=$(( ${#FILES[@]} - 1 ))
+  for i in "${!FILES[@]}"; do
+    sep=","; [ "$i" -eq "$last" ] && sep=""
+    printf '    "%s": "sha256:%s"%s\n' "${FILES[$i]}" "$(sha256_of "$DST/${FILES[$i]}")" "$sep"
+  done
+  printf '  }\n}\n'
+} > "$DST/acs-install.json"
+echo "  recorded: acs-install.json"
+
 echo ""
 echo "Installed Agent Cognition Skills to: $DST"
 echo "Action: Run (/improve)"

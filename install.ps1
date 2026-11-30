@@ -63,6 +63,46 @@ if (Test-Path $principles) {
     Write-Host "  installed: PRINCIPLES.md"
 }
 
+# Record what was installed so a run can show which skill text governed it (EAOM LF-12).
+$installed = [ordered]@{}
+$files = @($skills | ForEach-Object { "$_/SKILL.md" })
+if (Test-Path $principles) { $files += 'PRINCIPLES.md' }
+$sha = [System.Security.Cryptography.SHA256]::Create()
+foreach ($file in $files) {
+    $bytes = [System.IO.File]::ReadAllBytes((Join-Path $Target $file))
+    $hash = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') })
+    $installed[$file] = "sha256:$hash"
+}
+$sha.Dispose()
+$source = 'unknown'
+$dirty = $null
+$git = Get-Command git -ErrorAction SilentlyContinue
+if ($git) {
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $commit = & git -C $src rev-parse HEAD 2>$null
+        if ($LASTEXITCODE -eq 0 -and $commit) {
+            $source = "$commit".Trim()
+            $status = & git -C $src status --porcelain -- $skills 'PRINCIPLES.md' 2>$null
+            $dirty = [bool]$status
+        }
+    } catch {
+        $source = 'unknown'
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+}
+$manifest = [ordered]@{
+    source       = $source
+    source_dirty = $dirty
+    installed_at = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+    files        = $installed
+}
+$manifestPath = Join-Path $Target 'acs-install.json'
+[System.IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 3), [System.Text.UTF8Encoding]::new($false))
+Write-Host "  recorded: acs-install.json"
+
 Write-Host ""
 Write-Host "Installed Agent Cognition Skills to: $Target"
 Write-Host "Action: Run (/improve)"

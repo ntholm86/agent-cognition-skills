@@ -31,6 +31,8 @@ bash install.sh ./my-repo/.github/skills --research
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target .\my-repo\.github\skills -Research
 ```
 
+The installers also write `acs-install.json` beside the skills: the source commit and a sha256 for each installed file. From a clone of this repository, `python harness/tools/record.py skills <installed-skills-folder>` reports whether the installed skills still match it.
+
 Nothing else is installed and nothing is executed at runtime.
 
 ### Optional: enforce trail discipline with a git hook
