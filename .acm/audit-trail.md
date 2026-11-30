@@ -24209,3 +24209,49 @@ ACS's to choose.
 Learning freshness: STALE after this material Goal addition; a sourced item
 was added to .acm/learning.md.
 Goal need: completed through operator confirmation.
+## 2026-11-30 — lf13-time-detection-checkpoint
+
+- record: 20261130T150903Z-lf13-time-detection-checkpoint
+- format: legacy-iteration
+- time: 2026-11-30T15.09.03Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ be55a3c
+- target: harness/tools/memory_check.py, record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bar 10 (EAOM LF-13)
+- authority: operator Proceed with routine gates delegated for this run (2026-11-30)
+- skill: improve
+- outcome: checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Examination
+
+EAOM Learn found 54 of 70 EAOM records named 54 to 222 minutes after their
+first commit. memory_check.py checks name format and history edits but not
+whether a record's stated time is possible. Baseline on acm-personal: FAIL,
+266 failures (189 records without the canonical heading), so the checker is
+not being run on that memory.
+
+### Decision and prediction
+
+[!DECISION] Detection: with --history, warn for every record whose name time
+is more than 5 minutes after the commit that first added it (a time after
+its own commit is impossible). A warning, not a failure: accepted records
+are create-only, so a failure could never clear. Writer side: one clause in
+Record, "take time from the system clock when writing; never type or
+estimate it". Unit test with a backdated commit.
+
+Prediction: the test passes; on acm-personal the new warnings include the 54
+EAOM records and no record stamped from the system clock; existing tests
+still pass.
