@@ -47,6 +47,16 @@ if (args[0] === 'skill') {
       assert.equal(run.originalTestsAfter.exitCode, 0);
       assert.equal(run.acceptance.passed, 17);
       assert.equal(run.trailPresent, false);
+      assert.equal(run.functional, 'functional-pass');
+    }
+    for (const run of manifest.runs.filter(item => item.condition === 'baseline')) {
+      assert.equal(run.activation.status, 'not-applicable');
+      assert.equal(run.classification, 'baseline-functional-pass');
+    }
+    for (const run of manifest.runs.filter(item => item.condition === 'PEA')) {
+      assert.equal(run.classification, 'invalid-treatment');
+      assert.equal(run.accepted, false);
+      assert.match(run.activation.reasons.join(' '), /skill content/);
       const capture = await fs.readFile(path.join(output, run.name, 'agent.stdout.txt'), 'utf8');
       assert.match(capture, /"testDouble":true/);
     }

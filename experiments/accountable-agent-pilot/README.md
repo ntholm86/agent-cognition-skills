@@ -68,7 +68,11 @@ not an OS security sandbox. Review captured files before sharing: your host
 may include account details or other private metadata.
 The runner returns a nonzero exit if any attempt is inconclusive, fails
 functional checks or lacks a required PEA trace. A trace being present still
-requires manual examination; existence is not protocol compliance.
+requires manual examination; existence is not protocol compliance. Its
+manifest reports `functional`, treatment `activation` and final
+`classification` independently, so `invalid-treatment` cannot be misread as a
+governed functional pass. The historical four-session pilot contains zero
+valid PEA treatment observations, not four independent workflow evaluations.
 
 ## Seeking five independent practitioners
 

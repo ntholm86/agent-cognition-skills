@@ -22116,3 +22116,246 @@ Intent (automatic, inherited from Improve Step 7): refresh `.acm/learning.md` by
 ### Across-trail macro-Hansei
 
 The sequential relay is functioning as intended: rather than rubber-stamping silence after `c848cb8`, successive runs found a CLI ergonomics gap (`2b5b1be`) and an executable safe-memory isolation gap (`63d9a0d`), resetting the round each time. Candidate next moves from `record-isolation-state-boundary-completion` (stale `mission` installer cleanup, fenced headings in `verify.py`, `QUICKSTART.md` stub alignment) remain visible for subsequent evaluators without forcing premature work into this run.
+
+## 2026-11-30 — pilot-activation-validity-checkpoint
+
+- target: experiments/accountable-agent-pilot runner, collector and scientific claims
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version unavailable to this session
+- skill: improve
+- outcome: checkpoint before separating functional and PEA-activation outcomes
+- delta: exact decision and falsifiable prediction recorded before implementation
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+The user wants the November 11 pilot preserved as scientific evidence while
+making it impossible for functional test success to masquerade as successful PEA
+activation. This run will change the runner, public collection surface and tests
+so treatment discovery, skill application, audit-trail creation and functional
+correctness remain distinct. This is not a request to alter the historical
+outcomes or rerun the model sessions.
+
+### Examination
+
+Purpose lens: the pilot asks whether governed work adds inspectable evidence, so
+its primary treatment outcome cannot be represented by feature tests alone.
+Consistency lens: RESULTS.md already distinguishes discovery from activation,
+but `run.mjs` and `collect.mjs` still collapse functional validity into one
+classification and only record trail existence. Challenge: the first read could
+focus on more prose; the higher-leverage fix is an executable classification
+boundary shared by runner and collector so future evidence cannot silently drift.
+
+### Decision
+
+[!DECISION] Add one dependency-free classification helper that separates
+functional status from treatment activation and consumes it in `run.mjs` and
+`collect.mjs`. Require a PEA run to prove all five local skill-content reads or
+an explicit Improve skill invocation plus a nonempty `.acm/audit-trail.md` before
+its treatment can be valid. Retain baseline functional passes and invalid PEA
+treatment failures as separate evidence. Reject a vague single `functional-pass`
+label and reject treating a test-only CLI double as governance evidence.
+Precedent: the frozen pilot and its trail already establish that discovery is
+not activation; this change applies that lesson executable rather than only
+editorially.
+
+### Prediction
+
+Prediction: the historical shape and a no-trace CLI double will receive
+`invalid-treatment`, while baseline and PEA attempts still report independent
+functional pass/fail data. A fully activated trace-producing double will receive
+`governed-functional-pass` and the overall runner will accept it only when every
+condition is valid. This will not retroactively change the four captured
+feature/regression results or prove that PEA is causally effective.
+
+### Action
+
+Checkpoint only: no target code has changed yet. The later completion must name
+the implementation and test evidence and compare it with the prediction.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+The pilot is currently honest in its report but not structurally robust: a
+consumer of the manifest can still read `functional-pass` without an equally
+prominent treatment-validity field.
+
+**Named blind spot:**
+
+The classification can prove only observable local skill reads, an invocation
+event and trace presence; it cannot prove faithful reasoning or independent
+capture from agent-authored files alone.
+
+**Imagined-reader pushback:**
+
+A reviewer may argue that requiring all five local reads is stronger than the
+behavioral treatment, because a capable host could apply identical skill
+content from another invocation path. The conservative rule is justified for
+this frozen protocol because its prompt explicitly requires those five local
+files and because the scientific claim is about that specific treatment.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - recent installer and pilot trail entries repeatedly distinguish delivery/discovery from applied behavior; this run makes that distinction executable in the pilot manifest.
+- *About to declare silence:* not fired - this is a repair arc and makes no convergence claim.
+- *Contradicts prior [!REALIZATION]:* not fired - it reinforces that skills discovery is not activation.
+- *Operator explicitly asked:* FIRED - the operator explicitly asked to restore the credibility of the research and use Improve.
+
+**Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
+
+The recurring defect is that truthful prose about a negative result is not
+enough when machine evidence still permits a weaker positive reading. Research
+integrity improves when the validity dimension becomes a primary executable
+output rather than a conclusion readers must infer from separate fields.
+
+**Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
+
+TODO
+
+### Candidate Next Moves
+
+*(One ranked list of candidate moves visible from this iteration. Operator may pick, redirect, or ignore. Omit if convergence was declared.)*
+
+1. Enforce the same activation classification in any future pilot protocol before invoking models.
+2. Add independently captured transcript receipts so agent-authored trace files are not the only activation evidence.
+3. Version and preregister a corrected multi-family pilot without relabeling this four-session result.
+
+## 2026-11-30 — pilot-activation-validity-completion
+
+- completes: pilot-activation-validity-checkpoint
+- target: experiments/accountable-agent-pilot runner, collector and scientific claims
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version unavailable to this session
+- skill: improve
+- outcome: executable separation of functional, activation and controlled-run validity
+- delta: pilot activation is now a first-class receipt field and invalid treatment cannot pass
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+Completed the operator-approved repair of the pilot's scientific accounting:
+retain every functional observation, but make PEA activation and valid
+treatment status independently observable and machine-readable.
+
+### Examination
+
+Read the local Improve and Record contracts, the active Goal and current
+Learning, the original protocol/results/runner/collector and the runner tests.
+Purpose, consistency and evidence-fidelity lenses found that the prose already
+reported the failed treatment, while the executable manifest still promoted
+functional success to a single primary classification.
+
+### Decision
+
+[!DECISION] Implement a shared `classification.mjs` helper rather than duplicate
+transcript interpretation in runner and collector. Keep functional status,
+activation evidence, reasons, and final classification separate. A PEA attempt
+is `invalid-treatment` unless a local operational skill read or explicit
+Improve invocation and a nonempty trail are observable. Alternatives rejected:
+another explanatory paragraph, which leaves the machine ambiguity intact; and
+requiring a semantic trail score, which would pretend the local agent-authored
+trace is independent proof of faithful reasoning.
+
+### Prediction
+
+Predicted a functional pass without treatment evidence would remain measurable
+yet be rejected as `invalid-treatment`; complete local activation evidence
+would produce `governed-functional-pass`; and historical 17/17 plus 6/6
+functional results would remain unchanged.
+
+### Action
+
+Added `classification.mjs` and three focused classifier tests; integrated it
+into runner and collector; updated the integration test, frozen protocol,
+README, RESULTS, and Unreleased changelog. Runner output now carries
+`functional`, `activation`, `classification` and `accepted`. RESULTS explicitly
+accounts for 4 completed functional observations, 2 baseline observations,
+2 invalid PEA observations and 0 valid PEA treatment observations. The
+prediction held in the focused run: 7 tests passed, including rejection of a
+17/17 functional pass without activation and acceptance of observable
+all-five-read or explicit-Improve evidence with a nonempty trail. The original
+historical feature/regression outcomes were not modified.
+
+Verification: `node --test` over classification, acceptance and runner controls:
+7 pass, 0 fail. `git diff --check`: pass. The repository verifier initially
+found only the generated marker views stale after the checkpoint; they were
+regenerated. Final verifier and marker freshness will be checked after this
+completion is appended.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+The pilot's executable receipt now matches its report: skill discovery and
+functional success cannot independently qualify a PEA treatment; observable
+activation plus trace production is a necessary local gate.
+
+**Named blind spot:**
+
+Host routing, hidden preloaded skill content, or equivalent non-file activation
+paths could evade or over-constrain this transcript heuristic. The gate proves
+observable protocol delivery, not reasoning fidelity or a causal PEA effect.
+
+**Imagined-reader pushback:**
+
+An independent reviewer may object that a good agent-authored trail is weak
+evidence and therefore should not decide treatment validity. Correct; this
+change intentionally labels it only observable activation evidence and retains
+independent review and external transcript capture as separate requirements.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - the suite repeatedly confuses delivery/discovery with applied behavior unless the evidence dimensions are separated.
+- *About to declare silence:* not fired - no independent fresh-family activation run or replication has occurred.
+- *Contradicts prior [!REALIZATION]:* not fired - it operationalizes the prior distinction between discovery and activation.
+- *Operator explicitly asked:* FIRED - requested restoration of the pilot's scientific credibility.
+
+**Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
+
+[!REALIZATION] Scientific validity is restored incrementally: preserve
+negative evidence, separate treatment delivery from task performance, and
+require a newly versioned protocol for positive claims. Editing the report
+without changing the evidence shape leaves the same misinterpretation
+available to the next consumer.
+
+**Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
+
+TODO
+
+### Candidate Next Moves
+
+*(One ranked list of candidate moves visible from this iteration. Operator may pick, redirect, or ignore. Omit if convergence was declared.)*
+
+1. Preregister and run a corrected, activation-qualified pilot on a new immutable protocol revision.
+2. Add a host-owned immutable transcript receipt so activation does not rely only on agent-authored output.
+3. Keep the historical pilot ineligible for PEA treatment or convergence counts and audit any downstream summaries that cited it.
+
+Learning freshness: STALE — this new pilot-validity evidence is newer than the
+last Learn source; a focused Learn refresh is warranted before the next broad
+claim, but it would be a separate iteration.
+
+Goal need: not triggered - the existing research and trustworthy-evidence Goal
+already covers this repair and was not changed.

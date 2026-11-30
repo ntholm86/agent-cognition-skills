@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { evaluate } from './acceptance.mjs';
+import { classifyRun, inspectActivation } from './classification.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(root, '..', '..');
@@ -139,15 +140,20 @@ for (const name of ['baseline-1', 'pea-1', 'pea-2', 'baseline-2']) {
     skillIsolation, discoveredSkills: installed,
     invocation, originalTestsBefore: originalTests, originalTestsAfter: originalAfter,
     acceptance, finalCartHash: hash(path.join(target, 'cart.mjs')),
-    trailPresent: fs.existsSync(path.join(target, '.acm', 'audit-trail.md')),
-    classification: !skillIsolation || invocation.exitCode !== 0
-      ? 'inconclusive'
-      : originalAfter.exitCode === 0 && acceptance.passed === acceptance.total ? 'functional-pass' : 'functional-fail',
   };
+  const activation = inspectActivation(
+    result.condition,
+    fs.readFileSync(path.join(runRoot, 'agent.stdout.txt'), 'utf8'),
+    target,
+  );
+  Object.assign(result, {
+    activation,
+    trailPresent: activation.trailPresent,
+    ...classifyRun({ ...result, originalTestsAfter: originalAfter, activation }),
+  });
   summary.runs.push(result);
   writeSummary();
   console.log(JSON.stringify({ run: name, classification: result.classification,
     acceptance: `${acceptance.passed}/${acceptance.total}`, skillIsolation, invocation }));
 }
-process.exitCode = summary.runs.every(run => run.classification === 'functional-pass' &&
-  (run.condition === 'baseline' || run.trailPresent)) ? 0 : 1;
+process.exitCode = summary.runs.every(run => run.accepted) ? 0 : 1;

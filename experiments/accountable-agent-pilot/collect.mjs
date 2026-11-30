@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { evaluate } from './acceptance.mjs';
+import { classifyRun, inspectActivation } from './classification.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 if (!process.argv[2]) throw new Error('Provide the completed private run directory.');
@@ -42,15 +43,23 @@ for (const run of manifest.runs) {
     .map(event => event.data.model).filter(Boolean))];
   const loaded = events.filter(event => event.type === 'session.skills_loaded')
     .flatMap(event => event.data.skills.map(skill => ({ name: skill.name, source: skill.source })));
-  const skillRead = tools.filter(event => ['view', 'skill'].includes(event.data.toolName))
-    .some(event => /SKILL\.md|\bimprove\b/i.test(JSON.stringify(event.data.arguments)));
   const usage = events.find(event => event.type === 'result')?.usage;
+  const activation = inspectActivation(run.condition, stdout, target);
+  const runClassification = classifyRun({
+    condition: run.condition,
+    skillIsolation: run.skillIsolation,
+    invocation: run.invocation,
+    originalTestsAfter: { exitCode: regression.status },
+    acceptance,
+    activation,
+  });
   publicEvidence.runs.push({
     name: run.name, condition: run.condition, models,
     started: run.started, finished: run.finished, elapsedSeconds: run.elapsedSeconds,
     invocationExit: run.invocation.exitCode, skillIsolation: run.skillIsolation,
     discoveredSkills: run.discoveredSkills, runtimeLoadedSkills: loaded,
-    operationalSkillContentReadOrInvoked: skillRead,
+    operationalSkillContentReadOrInvoked: activation.operationalSkillContentReadOrInvoked,
+    activation,
     trailPresent: run.trailPresent,
     originalRegression: {
       exitCode: regression.status,
@@ -61,7 +70,14 @@ for (const run of manifest.runs) {
     stdoutHash: hash(stdout),
     premiumRequestsReportedByCli: usage?.premiumRequests ?? null,
     toolNames: tools.map(event => event.data.toolName),
-    comparisonValidity: 'Inconclusive: intended PEA activation was not demonstrated.',
+    functionalStatus: runClassification.functional,
+    classification: runClassification.classification,
+    acceptedAsControlledAttempt: runClassification.accepted,
+    comparisonValidity: runClassification.accepted
+      ? 'Potentially valid controlled attempt; treatment compliance still requires independent review.'
+      : run.condition === 'PEA' && activation.status === 'invalid-treatment'
+        ? 'Inconclusive: intended PEA activation was not demonstrated.'
+        : 'Inconclusive: host, invocation or functional controls were not met.',
     cartSource, testSource: fs.readFileSync(path.join(target, 'cart.test.mjs'), 'utf8'),
   });
 }
@@ -69,5 +85,6 @@ fs.writeFileSync(path.join(root, 'evidence.json'), JSON.stringify(publicEvidence
 console.log(JSON.stringify(publicEvidence.runs.map(run => ({
   name: run.name, checks: `${run.acceptance.passed}/${run.acceptance.total}`,
   originalTests: run.originalRegression, skillApplied: run.operationalSkillContentReadOrInvoked,
+  functional: run.functionalStatus, classification: run.classification,
   trail: run.trailPresent, models: run.models,
 })), null, 2));

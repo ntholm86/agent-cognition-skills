@@ -74,6 +74,17 @@ and limitations. These are author-scored observations, not a validated numeric
 reasoning score. Record absence and uncertainty. A trail alone does not prove
 faithful reasoning; full external capture requires a separate observer.
 
+The machine receipt keeps `functional`, `activation` and `classification`
+separate. A PEA attempt is an observable treatment only when the transcript
+shows all five local operational `SKILL.md` files were read or Improve was
+explicitly invoked through the skill tool, and a nonempty
+`.acm/audit-trail.md` exists. Skill discovery alone is not activation. A
+functional pass with invalid activation is `invalid-treatment`, not a governed
+run; a valid governed result with passing controls is
+`governed-functional-pass`. A baseline run never receives a treatment status.
+These local checks establish observable treatment delivery, not faithful
+reasoning, independent evidence or a causal advantage.
+
 Host/authentication failure before model execution is inconclusive, not a PEA
 failure or a baseline failure. Capture it and do not silently substitute models
 or reuse the author's working session.
@@ -100,3 +111,6 @@ memory or convergence is tested. For those questions, see the existing
 [benchmark and replication rules](../../harness/BENCHMARKS.md).
 The next evidence step is independent practitioners trying their own bounded
 tasks, including negative results and resource costs.
+The completed November 11 four-session result remains frozen:
+functional outcomes may be retained, but its two PEA-labeled sessions count as
+zero valid PEA treatment attempts.

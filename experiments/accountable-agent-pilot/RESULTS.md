@@ -6,6 +6,12 @@ Date: 2026-11-11. Author-run exploratory evidence, not independent validation.
 session produced the required audit trail. This run does not demonstrate a
 PEA advantage.**
 
+**Scientific accounting:** 4 completed functional observations; 2 baseline
+observations; 2 invalid PEA treatment observations; **0 valid PEA treatment
+observations**. The comparative pilot as a whole is inconclusive. The functional
+results are retained, but neither PEA-labeled session counts as evidence that
+PEA-governed work was exercised.
+
 ## Frozen identity
 
 - Protocol/runner revision at model invocation: the complete immutable revision
@@ -49,6 +55,12 @@ PEA-governed versus baseline work is **inconclusive**, and the end-to-end
 trace requirement was **not met** in the PEA-labeled attempts. Do not silently
 discard these attempts or describe installation as successful activation.
 
+This result affects only evidence that depends on these four pilot sessions.
+It does not erase unrelated self-targeted ACS iterations recorded before this
+experiment, and it supplies no subtraction from a count that did not include
+these attempts. Any downstream comparison must retain the invalid-treatment
+classification or omit that claim.
+
 ## Host failures retained before the four model sessions
 
 Earlier host-only checks invoked no model:
@@ -70,6 +82,9 @@ they are not published as independent reasoning evidence.
 
 The current runner adds explicit `-C` targeting, removes three unknown tool
 aliases, and reruns the original tests outside the agent-editable fixture.
+It also records functional status and treatment activation separately and
+classifies a PEA functional pass without observable activation and a nonempty
+trail as `invalid-treatment`.
 These are harness corrections, not retroactive corrections to this result.
 They have local harness tests, not a new successful live-model result.
 
