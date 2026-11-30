@@ -40,6 +40,20 @@ fresh agents, observed on disk).
   depends on the model while it rests on Record's prose; a structural
   completeness check would remove that dependence. The route is ACS's.
 
+## Bars 9 and 10 locally proved - 2026-11-30
+
+Sources: trail entries `lf13-time-detection-*`, `record-through-helper-*`,
+`skill-provenance-*`.
+
+- Bar 10: `memory_check.py --history` warns on record times later than
+  their first commit (tested); Record requires clock time and the helper.
+- Bar 8: Record requires the helper when available; the helper fills every
+  missing state field. Not yet re-probed on gpt-6.2-sol.
+- Bar 9: installers write `acs-install.json`; `record.py skills` reports
+  unchanged, changed or unknown (tested); Improve reports it before
+  examining. A changed skill is shown, not prevented; tools not covered.
+- Seven `test_hook_installers` failures predate this work on this machine.
+
 ## Record time and order Goal addition - 2026-11-30
 
 Source: `.acm/audit-trail.md` entry `goal-record-time-order` (Goal run after
