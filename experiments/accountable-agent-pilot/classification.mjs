@@ -11,11 +11,22 @@ export function inspectActivation(condition, stdout, target) {
       return [];
     }
   });
-  const starts = events.filter(event => event.type === 'tool.execution_start');
-  const toolStarts = starts.map(event => ({
-    name: String(event.data?.toolName ?? ''),
-    arguments: JSON.stringify(event.data?.arguments ?? '').replaceAll('\\', '/').toLowerCase(),
-  }));
+  const successfulToolCallIds = new Set(
+    events
+      .filter(event => event.type === 'tool.execution_complete' && event.data?.success === true)
+      .map(event => event.data?.toolCallId)
+      .filter(toolCallId => typeof toolCallId === 'string' && toolCallId.length > 0),
+  );
+  const toolStarts = events
+    .filter(event =>
+      event.type === 'tool.execution_start' &&
+      typeof event.data?.toolCallId === 'string' &&
+      successfulToolCallIds.has(event.data.toolCallId)
+    )
+    .map(event => ({
+      name: String(event.data?.toolName ?? ''),
+      arguments: JSON.stringify(event.data?.arguments ?? '').replaceAll('\\', '/').toLowerCase(),
+    }));
   const skillFilesRead = expectedOperationalSkills.filter(skill =>
     toolStarts.some(start =>
       start.arguments.includes(`.github/skills/${skill}/skill.md`) &&

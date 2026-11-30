@@ -1,6 +1,6 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `learn-log-format-shared-model`,
+_Derived view of the ACS trail through `learn-pilot-activation-completion`,
 last refreshed 2026-11-30 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 
@@ -131,26 +131,33 @@ GPT-6.2 Sol and Gemini 4 Carbon on commit
 ## Evidence-tier arc - 2026-11-30
 
 Sources: `pilot-activation-validity-checkpoint`/`-completion`,
+`pilot-activation-completion-gate`/`-checkpoint`/`-completion`,
 `iteration-procedure-audit-checkpoint`/`-completion`,
 `acs-delegation-goal-provenance-confirmed`, `stub-residue-gate-checkpoint`/
 `-completion`/`-correction`.
 
 14. **ACS claims now carry evidence tiers, not single scalars.** Pilot results
     separate functional success, observable activation and treatment validity
-    (0 valid PEA treatments). The historical corpus separates 377 documented
-    runs from procedure records, with 0 independently receipted runs; the 314
-    headline is withdrawn. Falsifiable: a public surface again reports a
-    functional pass or documented run as a valid governed treatment.
-15. **Trail readers share one entry model.** `verify.py` and
-    `audit_iterations.py` now consume `record.py`'s parser and stub-placeholder
-    definition. Before that, the verifier folded four non-canonical entries
-    into their predecessors, and the audit undercounted runs 88 and 103 over
-    prose TODO; the frozen 377 corpus now reads 125 full / 127 partial.
-    `check_log_format` keeps only its raw heading-format scan separate, by
-    design; its order and metadata checks read the shared model.
-    Falsifiable: two of these readers disagree on an entry's boundary or
-    stub status. *(Revised 2026-11-30 from `shared-entry-model-checkpoint`/
-    `-completion` and `log-format-shared-model-completion`; first stated in
+    (0 valid PEA treatments). Activation now requires a successful completion
+    matching the tool start; this establishes delivery, not comprehension or
+    adherence. The historical corpus separates 377 documented runs from
+    procedure records, with 0 independently receipted runs; the 314 headline
+    is withdrawn. Falsifiable: a collector accepts start-only evidence, or a
+    public surface infers treatment validity or adherence from functional
+    success or tool completion alone. *(Revised 2026-11-30 from
+    `pilot-activation-completion-gate`/`-checkpoint`/`-completion`.)*
+15. **Major entry consumers share one entry model.** `verify.py`,
+    `audit_iterations.py`, and the bound-record checks in `memory_check.py` now
+    consume `record.py`'s parser and stub-placeholder definition. Before that,
+    the verifier folded four non-canonical entries into their predecessors,
+    the audit undercounted runs 88 and 103 over prose TODO, and
+    `memory_check.py` could miss a body-level placeholder while the verifier
+    rejected it. `check_log_format` keeps only its raw heading-format scan
+    separate, by design; its order and metadata checks read the shared model.
+    Falsifiable: a read, grade, or validation consumer disagrees on an entry's
+    boundary or stub status. *(Revised 2026-11-30 from
+    `memory-check-shared-entry-model-checkpoint`/`-completion` and the
+    preceding shared-model records; first stated in
     `learn-stub-residue-gate`.)*
 16. **A trail check is only tested once it runs on the entry that records it.**
     The new placeholder gate flagged its own completion entry through a
@@ -230,7 +237,7 @@ From the 2026-05-30 baseline to committed HEAD before the latest repair, the liv
 
 ## What the next runs should test
 
-0. *(2026-11-30, from `log-format-shared-model-completion`, `pilot-activation-validity-completion`)* Check whether `memory_check.py` parses trail entries itself. Then run an activation-qualified pilot on a new protocol revision and a fresh three-family relay on the changed artifact.
+0. *(2026-11-30, from `memory-check-shared-entry-model-completion`, `pilot-activation-validity-completion`, `pilot-activation-completion`)* After separate operator authorization, preregister and run a fresh activation-qualified pilot. Verify captured CLI completion events match the classifier's schema and keep delivery evidence distinct from functional success, comprehension and adherence. Then begin a fresh three-family relay; separately exercise the remaining collection and external-memory surfaces.
 1. Observe an unassisted newcomer and identify the exact words, concepts, or exchanges that block understanding of what happens, why it matters, and where control remains.
 2. Examine representative live runs to determine which skill instructions and orchestration paths change behavior and which merely repeat or contradict a current governing rule.
 3. Measure routine ACM access on a mature target to learn whether bounded Goal, Orientation, and recent Learning prevent full-history cost in practice while preserving relevant evidence.
@@ -248,8 +255,10 @@ From the 2026-05-30 baseline to committed HEAD before the latest repair, the liv
 - Never let routine delegation answer Goal, approve direction change, cross an operator-declared consequential gate, or authorize cognitive-capability reduction.
 - Prefer purpose tests over trigger taxonomies and mechanism examples; apply prior genericity reversals at decision time before adding skill conditions.
 - Preserve append-only Trail history and regenerate derived ACM artifacts after every append.
+- Count pilot activation only when a tool start has a matching successful completion; report this as delivery evidence, not proof of comprehension or adherence. Sources: `pilot-activation-completion-gate`/`-completion`.
 - Delete the stub template's conditional sections instead of writing filled text above them, and run `verify.py` after appending the completion and before committing (`stub-residue-gate-completion`, `-correction`, 2026-11-30).
 - Keep downstream `record.py` commands consuming parsed, visibility-filtered entry objects rather than re-slicing raw concatenated trail text, and emit visible Intent/Step 4 narration in chat before or alongside tool calls rather than batching silent tool reads (`record-isolation-state-boundary-completion`, 2026-11-30).
+- When repairing entry-shape disagreement, inventory consumers by role — read, grade, validate, and collect — before declaring the class closed (`memory-check-shared-entry-model-completion`, 2026-11-30).
 
 ## Loop-effectiveness notes
 

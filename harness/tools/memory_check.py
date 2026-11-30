@@ -24,13 +24,14 @@ Failures (exit code 1):
     without a `format` line is format 1);
   - a symbolic link anywhere in the memory (a link can leave the memory or hide a scope: R-15).
 Warnings (do not fail): an ordinary record without the attribution fields of R-16 (record, time, scope,
-agent, authority, session, mandate), a record whose header still holds an unfilled `TODO` stub field, a
+agent, authority, session, mandate), a record that still holds an unfilled `TODO` template placeholder, a
 `learning.md` that is not labelled a derived view or whose named source record is older than a newer record of
 its scope (R-19: a stale view is not used), and a tracked file under a `generated/` folder (disposable reading
 aids are not committed).
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
@@ -45,12 +46,6 @@ KNOWN_FORMATS = {"1"}
 RECORD_NAME = re.compile(r"^\d{8}T\d{6}Z-[a-z0-9][a-z0-9-]*\.md$")
 FIELD = re.compile(r"^-\s+([a-z-]+):\s*(.*)$", re.M)
 ATTRIBUTION = ("record", "time", "scope", "agent", "authority", "session", "mandate")
-PLACEHOLDER = re.compile(
-    r"^-\s+(operator|agent|authority|session|outcome|delta|sensitivity-or-data-class|"
-    r"retention-state|retention-policy-revision|training-use-policy|submission-state|"
-    r"acceptance-receipt|independent-evidence-state|independent-evidence-receipt):\s*TODO\b",
-    re.M,
-)
 STATE_FIELDS = (
     "sensitivity-or-data-class",
     "retention-state",
@@ -67,6 +62,22 @@ STATE_FIELDS = (
 )
 OPEN = re.compile(r"^<!-- current-goal: complete -->\s*$", re.M)
 CLOSE = re.compile(r"^<!-- goal-history -->\s*$", re.M)
+
+
+def _load_record_tool():
+    if "record_tool" in sys.modules:
+        return sys.modules["record_tool"]
+    spec = importlib.util.spec_from_file_location(
+        "record_tool", Path(__file__).resolve().with_name("record.py")
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["record_tool"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+RECORD_TOOL = _load_record_tool()
 
 
 def is_scope(path: Path) -> bool:
@@ -164,20 +175,11 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             failures.append(f"{where}: the name is not <yyyyMMddTHHmmssZ>-<slug>.md")
             continue
         text = record.read_text(encoding="utf-8", errors="replace")
-        lines = text.splitlines()
-        if not re.search(r"^##\s+\d{4}-\d{2}-\d{2}\s+[—-]\s+\S", lines[0] if lines else "", re.M):
+        entries = RECORD_TOOL.parse_entries(text)
+        if not entries or not RECORD_TOOL.ENTRY_HEADING.match(entries[0]["lines"][0]):
             failures.append(f"{where}: a record must begin with one canonical dated entry heading")
             continue
-        in_fence = False
-        extra_heading = False
-        for line in lines[1:]:
-            if line.strip().startswith("```"):
-                in_fence = not in_fence
-                continue
-            if not in_fence and re.match(r"^##\s+\S", line):
-                extra_heading = True
-                break
-        if extra_heading:
+        if len(entries) != 1:
             failures.append(f"{where}: a record file must contain only one entry heading")
             continue
         fields = {}
@@ -212,9 +214,15 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             or evidence_receipt.startswith("TODO ")
         ):
             failures.append(f"{where}: independent-evidence-state is active without a receipt")
-        unfilled = sorted({m.group(1) for m in PLACEHOLDER.finditer(text.split("\n###", 1)[0])})
-        if unfilled:
-            warnings.append(f"{where}: unfilled stub field(s): {', '.join(unfilled)}")
+        placeholder = RECORD_TOOL.unfilled_placeholder(entries[0])
+        if placeholder is not None:
+            field = re.match(r"^-\s+([a-z-]+):", placeholder.strip(), re.I)
+            if field:
+                warnings.append(f"{where}: unfilled stub field: {field.group(1)}")
+            else:
+                warnings.append(
+                    f"{where}: unfilled template placeholder: {placeholder.strip()[:80]}"
+                )
     return failures, warnings
 
 

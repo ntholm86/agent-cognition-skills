@@ -100,6 +100,18 @@ class MemoryCheckTests(unittest.TestCase):
         self.assertTrue(any("is empty" in f for f in failures))
         self.assertTrue(any("unfilled stub field" in w and "agent" in w for w in warnings))
 
+    def test_an_unfilled_body_placeholder_warns(self):
+        self.write(
+            "records/20261122T010203Z-thing.md",
+            GOOD_RECORD + "\n### Action\n\nTODO - detail what was done.\n",
+        )
+        failures, warnings = self.run_check()
+        self.assertEqual(failures, [])
+        self.assertTrue(
+            any("unfilled template placeholder" in warning for warning in warnings),
+            warnings,
+        )
+
     def test_bindings_must_be_valid_and_unambiguous(self):
         self.binding("one", [COMMIT_A])
         self.binding("two", [COMMIT_A, COMMIT_B])

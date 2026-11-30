@@ -23451,3 +23451,660 @@ made.
 Learning freshness: current
 
 Goal need: not triggered
+
+## 2026-11-30 — memory-check-shared-entry-model-checkpoint
+
+- target: harness/tools/memory_check.py and its focused tests
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: explicit current-session request to use Improve on agent-cognition-skills, scoped to the repository's goal and normal human-reviewed changes; no publication
+- skill: improve
+- outcome: checkpoint for one structural consistency change
+- delta: shared entry model extended to memory_check.py, pending completion
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+Intent is interpreting this as a repository-wide improvement run on
+agent-cognition-skills: identify the highest-leverage structural issue from
+the repository's purpose and current evidence, then make and verify one
+focused change. I reject the narrower reading "only explain what Improve
+means," because the operator identified a target repository and invoked a
+high-complexity improvement task.
+
+### Examination
+
+Read the current Goal, Learning, recent marker extract and trail tail, then
+examined the shared parser in `record.py`, `memory_check.py`, `verify.py`,
+`audit_iterations.py`, and their tests.
+
+- **Purpose.** `memory_check.py` is an implementation boundary for the SACM
+  contract; it must agree with the same record shape used by trail readers.
+- **Inconsistency.** It reimplements level-2 heading scanning and stub
+  detection. Its placeholder regex only examines selected metadata fields, so a
+  body `TODO` in a bound record can pass memory validation while the same
+  entry fails `verify.py` in legacy/shared-reader paths.
+- **Overburden.** The duplication is small but structurally central: a future
+  parser change must now be remembered in a third location.
+- **Waste.** A private heading-and-placeholder implementation carries no
+  independent validation rule.
+
+Challenge: the subtler issue is not that `memory_check.py` parses a whole
+legacy trail; it does not. It validates one-entry files, but still redefines
+entry boundaries and stub shape locally. That is the actionable part. No
+redesign is warranted: the shared parser is already the established route.
+
+### Decision
+
+[!DECISION] Make `memory_check.py` use `record.py`'s shared parser to validate
+single-entry boundaries and detect template placeholders anywhere in a bound
+record, while retaining memory-specific metadata, receipt, and state checks.
+Rejected: leaving the checker unchanged because it does not read legacy
+`audit-trail.md`; that would preserve the demonstrated format drift despite
+the narrower input scope.
+
+### Prediction
+
+A focused test with a body-level `TODO` will fail against the old checker and
+pass after the change. Existing `memory_check` tests and the full repository
+verifier will still pass, and no accepted-record, receipt, attribution, or
+state validation will be loosened.
+
+**Across-trail trigger evaluation** *(every entry - one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - the previous two runs identified private record parsers as the recurring source of disagreement.
+- *About to declare silence:* not fired - a focused change is planned.
+- *Contradicts prior [!REALIZATION]:* not fired - this extends the shared-model finding to the next reader named by Learn.
+- *Operator explicitly asked:* not fired - the prompt requested Improve on the repository, not arc-level reflection.
+
+**Across-trail macro-Hansei**: deferred to the completion entry.
+
+### Candidate Next Moves
+
+1. Run an activation-qualified pilot on the changed protocol, because parser consistency now protects storage but not treatment validity.
+2. Begin the fresh three-family silence relay on the changed artifact, because no current convergence claim survives this edit.
+3. Observe an unassisted newcomer, because first-run comprehension remains the highest adoption blind spot.
+
+Learning freshness: current for this scope; the top next-run item identified `memory_check.py`, which this iteration is examining.
+
+Goal need: not triggered
+
+## 2026-11-30 — memory-check-shared-entry-model-completion
+
+- completes: memory-check-shared-entry-model-checkpoint
+- target: harness/tools/memory_check.py and its focused tests
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: as in `memory-check-shared-entry-model-checkpoint`
+- skill: improve
+- outcome: bound-record heading and placeholder checks now consume the shared entry model
+- delta: one parser boundary centralized; one regression test; metadata and receipt validation retained
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+As in `memory-check-shared-entry-model-checkpoint`.
+
+### Examination
+
+See checkpoint.
+
+### Decision
+
+[!DECISION] As checkpointed.
+
+### Action
+
+`memory_check.py` now loads `record.py` once and uses its shared entry parser
+to enforce one canonical record heading and its authoritative placeholder
+predicate. Memory-specific validation of field duplication, file identifiers,
+formats, attribution, state, receipts, and evidence remains local. Added a
+regression test proving a body-level template `TODO` is warned on.
+
+Verification: the focused regression test failed before the implementation
+and passed after it; all memory-checker tests pass (17 run, 1 skipped); full
+Python harness discovery passes (114 run, 6 skipped); `py_compile` and
+`git diff --check` pass. At this point `verify.py` reaches only its expected
+derived-marker and iteration-audit freshness failures; those are refreshed in
+this iteration before the final verification.
+
+Prediction vs outcome: held. The checker catches the previously missed body
+placeholder, existing tests remain green, and the state, receipt, attribution,
+and identifier assertions remain unchanged.
+
+[!REVERSAL] The checkpoint was first inserted at an earlier repeated
+`Goal need: not triggered` match rather than legacy-trail EOF. The verifier's
+append-only check exposed it; the block was moved to the actual EOF before
+completion. No committed history was altered.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+The remaining disagreement risk is no longer in ACS's three main entry readers:
+legacy trail inspection, verifier/audit consumption, and bound-record
+validation now share the same `record.py` boundary for entry identity and
+unfilled placeholders. Future drift is more likely to enter through a reader
+outside this set than through these consumers.
+
+**Named blind spot:**
+
+This run exercised synthetic memory scopes and the repository's harness, not a
+live multi-scope shared memory with externally accepted records.
+
+**Imagined-reader pushback:**
+
+"Using one parser can propagate one parser bug everywhere." That is possible;
+centralization removes consumer disagreement, but verification still needs
+independent malformed-input cases and external-memory execution to challenge
+the shared model itself.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - this is the third consecutive shared-parser extension after `shared-entry-model`, `log-format-shared-model`, and the next-run item naming `memory_check.py`.
+- *About to declare silence:* not fired - this run made a change.
+- *Contradicts prior [!REALIZATION]:* not fired - it confirms that the private-parse class survived outside `verify.py`.
+- *Operator explicitly asked:* not fired - the prompt requested repository improvement, not a complete arc read.
+
+**Across-trail macro-Hansei**:
+
+[!REALIZATION] The private-parser finding was not closed when `verify.py` and
+the audit shared a model; it migrated to the validation boundary.
+Shared-model repair therefore needs an inventory by role — read, grade,
+validate, collect — rather than by the currently visible trail consumers.
+Next runs should challenge remaining collection and external-memory surfaces,
+not add more checks around `verify.py`.
+
+### Candidate Next Moves
+
+1. Run the activation-qualified pilot on this protocol revision, because it tests behavior rather than another file-level parser boundary.
+2. Begin the fresh three-family silence relay, because this material change resets the convergence lease.
+3. Exercise `memory_check.py` against a realistic shared-memory repository with varied accepted and degraded records.
+
+Learning freshness: STALE - claim 15 still names only `verify.py` and the audit, and next-run item 0 still asks the question this run answered; automatic Learn scheduled.
+
+Goal need: not triggered
+
+## 2026-11-30 — learn-memory-check-shared-entry-model
+
+- target: agent-cognition-skills learning.md (scope: repo, legacy in-repo memory)
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: automatic Learn scheduled by Improve `memory-check-shared-entry-model-completion`
+- skill: learn
+- outcome: claim 15, next-run item 0, and the shared-consumer operational rule refreshed
+- delta: one claim widened by role, one next move advanced, one operational rule added
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: derivation
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Scope
+
+Read the arc through `memory-check-shared-entry-model-completion` to answer
+whether the private-parser finding is closed by `verify.py`, the iteration
+audit, and the bound-record validator now sharing `record.py`'s entry model.
+The current marker view was regenerated before this read.
+
+### Arc-claims
+
+The class is not closed by a list of known readers. It recurred across roles:
+grading, verification, then validation. The useful claim is now that major
+read, grade, and validation consumers share one model, while collection and
+external-memory execution remain untested. This is single-loop repair: Goal
+bar 8 already governs evidence-state boundaries, and no direction revision is
+needed.
+
+[!REALIZATION] Shared-model repair should inventory consumers by role rather
+than by the current file list; otherwise each "closed" declaration can move the
+same disagreement class to the next unexamined role.
+
+### Loop effectiveness
+
+The loop found a genuine structural disagreement and predicted the next
+location correctly, but its prior "closed inside `verify.py` and the audit"
+wording was too narrow. The next quality bars are behavioral collection and
+activation-validity, not another parser check inside the verifier.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - the private-parser class recurred across read, grade, and validate roles.
+- *About to declare silence:* not fired - this run refreshes learning, not a silence claim.
+- *Contradicts prior [!REALIZATION]:* not fired - it narrows the prior scoped "inside verify.py and the audit" statement to that scope.
+- *Operator explicitly asked:* not fired - Learn was scheduled automatically by Improve.
+
+**Across-trail macro-Hansei**:
+
+The recurring-class result is recorded in the Arc-claims section: inventory
+entry consumers by role before declaring the disagreement class closed.
+
+Learning freshness: current
+
+Goal need: not triggered
+
+## 2026-11-30 — pilot-activation-completion-gate
+
+- record: 20261130T053021Z-pilot-activation-completion-gate
+- time: 2026-11-30T05:30:21Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ c04c262bb2801e9c3b74c118031ec8d7431bb39d
+- target: experiments/accountable-agent-pilot/classification.mjs and classification.test.mjs
+- operator: not identified in this turn
+- agent: Copilot SDK in VS Code; exact model family and version not exposed
+- session: unknown
+- mandate: current request to run Improve; legacy Goal read as context, not verified authority
+- authority: implementation proposal presented; no Proceed/Stop/Specify answer available
+- skill: improve
+- outcome: implementation blocked at the approval gate; no source change
+- delta: classifier and tests unchanged; one evidence-boundary defect identified
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+The user repeated the request to run Improve on the skills repository after the
+prior intent-confirmation attempt could not reach them. I treated the repeated
+request as confirmation to examine the repository and select one improvement,
+not as approval for an implementation that had not yet been proposed. I reject
+the narrower reading that the user wanted only an explanation of the attached
+skill: they named the repository and asked to use Improve on it.
+
+### Examination
+
+The current Goal gives equal weight to research and adoption, requires evidence
+claims to stay within their proof, and keeps routine implementation supervised
+unless explicitly delegated. The current Learning and recent trail direct the
+next research step toward activation validity and the pilot collector.
+
+- **Purpose.** The pilot classifier contributes to whether later research can
+  honestly claim the operational skills were exercised.
+- **Inconsistency.** `classification.mjs` treats `tool.execution_start` alone
+  as proof that all five skills were read or Improve was invoked. Its positive
+  tests use start events only. Captured CLI events also carry a matching
+  `tool.execution_complete` with `success`, so an unsuccessful or incomplete
+  attempt can currently be counted as valid when a nonempty trail exists.
+- **Overburden.** The rule is concentrated in one small classifier; no redesign
+  is warranted.
+- **Waste.** Counting an attempted call as a completed read adds no reliable
+  activation evidence.
+- **Capability leverage.** The recorded event schema makes a local, regression-
+  testable correction possible without consuming another model session.
+
+Challenge: the most obvious next move was to run another pilot, but the
+classifier's positive path is not yet demonstrated against successful
+completions, and the published protocol says a new comparison needs a separately
+recorded revision and fresh authorization. Fixing the local evidence boundary
+first is safer. The full Improve workflow still needs a fresh pilot and a
+consenting newcomer observation to substantiate its larger behavioral claims.
+
+### Decision
+
+[!DECISION] Propose requiring a matching successful completion for each skill
+read or Improve invocation before the classifier marks activation valid,
+retaining the existing nonempty-trail condition. Rejected: starting the
+four-session pilot first, because its activation classification could accept a
+failed or interrupted call and the current experiment protocol requires new
+authorization. Precedent check: current Learning item 0 names activation
+validity as the next research step; claim 15 and the latest realization name
+collection as the remaining untested consumer role.
+
+### Prediction
+
+If approved and implemented, failed or missing completions will remain
+`invalid-treatment`, while successful matching completions plus a nonempty
+trail can qualify as observable activation. Functional acceptance will remain
+unchanged. This would not prove faithful reasoning, human adoption, or causal
+benefit.
+
+### Action
+
+No source change was made: the implementation gate was presented and the
+operator was unavailable to answer. The current pilot tests pass (4 tests),
+including the positive test that currently accepts start-only evidence. The
+focused memory-check tests pass (17 tests, 1 skipped). `verify.py` passes its
+blocking checks with one existing advisory reversal-cue warning. The attempted
+pytest command could not run because pytest is not installed; no dependency was
+installed. Existing unrelated working-tree modifications were preserved.
+
+### Reflection
+
+**Falsifiable claim about the target:** The pilot can currently overstate
+observable activation because its classifier proves that a tool call started,
+not that the requested read or skill invocation completed successfully.
+
+**Named blind spot:** No successful activated PEA run or private raw pilot
+transcript was examined; the finding is based on the public classifier, its
+tests, and the event schema captured in another run.
+
+**Imagined-reader pushback:** A successful tool completion still does not prove
+the model used the returned skill content faithfully. Correct; this proposal
+only tightens the observable-activation claim and does not upgrade it into
+reasoning-fidelity evidence.
+
+[!REALIZATION] Collection was correctly named as an untested role by the prior
+trail. The concrete gap is that start-only events currently pass the
+classifier's positive tests; this should be repaired before another pilot is
+counted as activation-qualified.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired — the previous three changes addressed
+  record parsing and format validation; this is the first concrete
+  start-versus-completion finding in the collection role, which Learning
+  explicitly listed as untested.
+- *About to declare silence:* not fired — an actionable issue was found.
+- *Contradicts prior `[!REALIZATION]`:* not fired — this confirms, rather than
+  contradicts, the prior claim that collection remained untested.
+- *Operator explicitly asked:* not fired — the request was to run Improve, not
+  to read the entire arc.
+
+Learning freshness: current — the latest Learning already prioritizes
+activation validity and the collector role; this run supplies a concrete
+example without changing that direction.
+
+Goal need: not triggered — the proposal follows the existing research priority
+and does not require a durable direction choice.
+
+### Candidate Next Moves
+
+1. Preregister a fresh activation-qualified pilot after the classifier change
+   is approved and verified; the earlier four-session result had zero valid
+   PEA treatments.
+2. Begin a fresh three-family silence relay only after the current artifact is
+   stable; prior silence evidence does not apply to subsequent changes.
+3. Conduct the unassisted newcomer observation when an eligible participant
+   consents; human adoption remains untested.
+
+## 2026-11-30 — pilot-activation-completion-checkpoint
+
+- record: 20261130T053334Z-pilot-activation-completion-checkpoint
+- time: 2026-11-30T05:33:34Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ c04c262bb2801e9c3b74c118031ec8d7431bb39d
+- target: experiments/accountable-agent-pilot/classification.mjs and classification.test.mjs
+- operator: not identified in this turn
+- agent: Copilot SDK in VS Code; exact model family and version not exposed
+- session: unknown
+- mandate: current request to run Improve; legacy Goal read as context, not verified authority
+- authority: user's explicit "Proceed" to the classifier-and-tests proposal in the current session
+- skill: improve
+- outcome: checkpoint for the approved local change
+- delta: require successful matching completion events before counting activation
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+The user explicitly said "Proceed - use the improve skill" after the proposed
+activation-classifier change. I interpret this as approval for the local
+classifier and regression tests only, not for new pilot sessions, publication,
+or a commit.
+
+### Examination
+
+The previous entry establishes that the classifier counts tool starts without
+requiring a matching completion. The captured CLI schema links
+`tool.execution_start` and `tool.execution_complete` by `toolCallId`, with a
+boolean `success` on completion. The approval is current-session evidence for
+this bounded change. Existing unrelated worktree edits remain untouched.
+
+### Decision
+
+[!DECISION] Filter activation evidence to starts whose matching completion has
+`success: true`, then retain the current skill-path/tool-name checks and the
+nonempty-trail condition. Rejected: count starts alone, because that can
+classify failed or interrupted attempts as applied skills. Precedent check:
+the preceding `pilot-activation-completion-gate` entry and current marker
+extract identify this exact collector gap; no conflicting operational rule was
+found.
+
+### Prediction
+
+The updated positive tests will require successful completions. A failed,
+missing, or mismatched completion will remain `invalid-treatment`; a successful
+matching completion plus a nonempty trail will qualify. Functional test
+classification will remain unchanged, and no live model invocation will run.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired — this continues the newly identified
+  collector issue; the prior three fixes concerned record parsing and format
+  checks.
+- *About to declare silence:* not fired — a change is approved.
+- *Contradicts prior `[!REALIZATION]`:* not fired — this implements the prior
+  realization about collection being untested.
+- *Operator explicitly asked:* not fired — the user authorized this change,
+  not an arc-level reflection.
+
+Learning freshness: current at decision time — the prior map already names
+activation validity and the collector as open; this checkpoint follows its
+proposed next step.
+
+Goal need: not triggered — the approved change follows current research
+priorities without requiring durable direction.
+
+## 2026-11-30 — pilot-activation-completion
+
+- record: 20261130T053441Z-pilot-activation-completion
+- format: legacy-iteration
+- time: 2026-11-30T05:34:41Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ c04c262bb2801e9c3b74c118031ec8d7431bb39d
+- target: experiments/accountable-agent-pilot/classification.mjs and classification.test.mjs
+- operator: user
+- agent: Copilot SDK in VS Code; exact model family and version not exposed
+- session: unknown
+- mandate: user request to run Improve; no pilot session or commit authorized
+- authority: user's explicit "Proceed" to the classifier-and-tests proposal in the current session
+- skill: improve
+- outcome: approved classifier change implemented and verified
+- delta: activation evidence now requires a successful matching tool completion
+- completes: pilot-activation-completion-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+The user approved the bounded classifier-and-tests change as part of the
+requested Improve run. That approval does not authorize running a new pilot,
+publishing, or committing.
+
+### Examination
+
+- **Inconsistency:** the classifier treated a `tool.execution_start` as
+  activation evidence even when its call had no successful completion.
+- **Overburden:** the existing `toolCallId` correlation is sufficient; no new
+  tracking mechanism or dependency is needed.
+- **Waste:** false-positive treatment labels undermine the pilot's ability to
+  distinguish functional success from observable treatment.
+
+Challenge to the first read: the event-completion gate improves evidence that
+the skill read or Improve invocation completed, but it does not demonstrate
+that the agent understood or followed the skill's contents. That remains an
+empirical question for a separately authorized pilot.
+
+### Decision and action
+
+[!DECISION] Complete the approved incremental fix: count a start only when
+`toolCallId` matches a completion with `success: true`, preserving the existing
+tool-name, path, and nonempty-trail checks. No reversal was needed.
+
+- Updated the classifier and regression tests for missing, failed, and
+  mismatched completions.
+- Verification: `node --test` in
+  `experiments/accountable-agent-pilot` passed all 14 tests; `git diff --check`
+  passed.
+- No live model invocation or pilot session was run.
+
+### Prediction comparison and reflection
+
+The prediction held: successful matching completions qualify, while missing,
+failed, and mismatched completions remain `invalid-treatment`; all 14 tests
+passed, including existing functional-classification checks. No real CLI
+capture was collected, so end-to-end event-shape behavior remains unverified.
+
+[!REALIZATION] A successful tool completion establishes that an observable
+operation completed; it does not establish semantic application of the
+material read. Future pilot reporting must keep delivery evidence distinct
+from reasoning or compliance evidence.
+
+Imagined-reader pushback: "This only proves the tool returned success, not
+that the model applied the instructions." Correct; the classifier now measures
+completed treatment delivery, not comprehension or adherence.
+
+Learning freshness: current — the map already identifies activation validity
+and collection as the open research area, and its next pilot step remains
+accurate.
+
+Goal need: not triggered — this change follows the established direction and
+does not require a durable choice.
+
+### Candidate next moves
+
+1. Preregister a fresh activation-qualified pilot under the existing approval
+   process; do not infer authorization to run it from this classifier change.
+2. Confirm captured CLI events use the same completion schema during that
+   separately authorized pilot.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired — recent fixes addressed record parsing
+  and evidence collection; this change adds a distinct classifier completion
+  gate.
+- *About to declare silence:* not fired — an approved implementation was made.
+- *Contradicts prior `[!REALIZATION]`:* not fired — the delivery-versus-
+  comprehension boundary narrows, but does not reverse, the existing
+  collection finding.
+- *Operator explicitly asked:* not fired — the user authorized this bounded
+  change, not a separate arc-level reflection.
+
+Learning freshness correction: STALE — regenerating the trail markers reports
+that `learning.md` is derived from `learn-memory-check-shared-entry-model`,
+three trail entries behind, and it does not yet include the distinction
+between completed delivery and semantic application. Automatic Learn scheduled
+to refresh the map from the current trail.
+
+## 2026-11-30 — learn-pilot-activation-completion
+
+- record: 20261130T053736Z-learn-pilot-activation-completion
+- format: legacy-iteration
+- time: 2026-11-30T05:37:36Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ c04c262bb2801e9c3b74c118031ec8d7431bb39d
+- target: .acm/learning.md
+- operator: user
+- agent: Copilot SDK in VS Code; exact model family and version not exposed
+- session: unknown
+- mandate: automatic Learn scheduled by Improve after the learning freshness check
+- authority: user's explicit request to run Improve; Learn is an automatic Improve service
+- skill: learn
+- outcome: activation evidence claim and next research step refreshed
+- delta: claim 14 clarified delivery versus comprehension; next-run item 0 and an operational rule updated
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: derivation
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Scope
+
+The current scope is the repository's Learning map. The arc question is
+whether the approved activation-classifier change changes the evidence claim
+or the highest-value next experiment.
+
+### Arc claims
+
+The recent sequence moves from an unverified activation-validity gap, through
+a blocked proposal, to an approved and tested completion gate. The change
+improves evidence of treatment delivery, but synthetic tests do not establish
+that a live CLI emits the same completion schema or that the agent understood
+the material. The next activation-qualified pilot remains the right
+experiment, now with explicit limits on what tool success proves.
+
+Updated claim 14 and next-run item 0 in `learning.md`, added the corresponding
+delivery-evidence rule, and pointed its derived-view revision to this entry.
+No target code changed in this Learn step. `verify.py` will be run after
+regenerating the trail's derived artifacts; no code tests were rerun.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired — this refresh clarifies the evidence
+  boundary of one classifier change, not a repeated new defect.
+- *About to declare silence:* not fired — no silence or convergence claim.
+- *Contradicts prior `[!REALIZATION]`:* not fired — the completion gate
+  confirms the collection finding and distinguishes delivery from application.
+- *Operator explicitly asked:* not fired — Improve scheduled Learn
+  automatically after its freshness check.
+
+Learning freshness: current — `learning.md` names this entry as its source and
+incorporates the completed change.
+
+Goal need: not triggered — the existing Goal already prioritizes the research
+and keeps pilot execution separately authorized.
