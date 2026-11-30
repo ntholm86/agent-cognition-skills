@@ -1444,6 +1444,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The preceding entry named three meanings of "operator-held" and picked the one closest to the written procedure. The operator supplied a fourth that is the actual governing one: authorship is irrelevant, approval is the mandate. A cold read reconciles contracts to each other; only the operator can reconcile them to the intended meaning - which is what the supervised gate and the result line exist to surface.
 
+## 2026-09-05 — destination-approval-independent-of-git
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Authority and persistence can agree in the ordinary workflow while disagreeing in edge cases. The approved-uncommitted and unapproved-committed cases expose a distinction that ordinary "show, confirm, write, commit" summaries can hide. Validation must also separate a correct authority classification from unrelated actions a reader invents; the unsupported revert recommendation in this run is evidence of that limit.
+
 ---
 
-**360 markers — 317 realisations, 43 reversals**
+**361 markers — 318 realisations, 43 reversals**

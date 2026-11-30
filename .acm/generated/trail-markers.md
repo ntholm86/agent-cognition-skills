@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 360 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — destination-approval-independent-of-git
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Authority and persistence can agree in the ordinary workflow while disagreeing in edge cases. The approved-uncommitted and unapproved-committed cases expose a distinction that ordinary "show, confirm, write, commit" summaries can hide. Validation must also separate a correct authority classification from unrelated actions a reader invents; the unsupported revert recommendation in this run is evidence of that limit.
+Showing the most recent 60 markers. 361 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — destination-approval-independent-of-git
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 360 older marker(s) are in `trail-markers-ar
 ## 2026-11-30 — verify-cli-help-completion
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A tiny CLI wrapper can improve newcomer affordances without changing the verified invariants: `main()` remains stable for hooks/tests, while `--help` becomes discoverable.
+
+## 2026-11-30 — record-isolation-state-boundary-checkpoint
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Centralizing state rules in helper functions (`_entry_degradation`, `_entry_is_excluded`) is insufficient while downstream commands (`cmd_summary`, `_render_index`, `_with_machine_fields`) still slice raw concatenated text or count unfiltered lists around those helpers. This recurrence is a single-loop implementation-structure symptom inside `record.py` and `memory_check.py`, not a double-loop defect in `goal.md` (Goal bar 8 already specifies one short, testable boundary); no Goal revision is needed.
 
 ---
 
