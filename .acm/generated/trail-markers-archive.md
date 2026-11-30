@@ -1448,6 +1448,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Authority and persistence can agree in the ordinary workflow while disagreeing in edge cases. The approved-uncommitted and unapproved-committed cases expose a distinction that ordinary "show, confirm, write, commit" summaries can hide. Validation must also separate a correct authority classification from unrelated actions a reader invents; the unsupported revert recommendation in this run is evidence of that limit.
 
+## 2026-09-05 — destination-approval-independent-of-git
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The validation plan initially relied on the separate semantic reader to establish contract consistency. After the reader added unsupported recovery advice and misstated the write/approval sequence, rejected its unqualified assurance and narrowed the accepted result to the five authority classifications, checked against the actual write gate. This is a reversal of reliance on the reader's broad assessment, not an artifact rollback. The verifier also matched the word "reverted" inside the earlier explicit statement that no revert occurred; that lexical match is not evidence of another reversal.
+
 ---
 
-**361 markers — 318 realisations, 43 reversals**
+**362 markers — 318 realisations, 44 reversals**

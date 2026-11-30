@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 361 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — destination-approval-independent-of-git
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The validation plan initially relied on the separate semantic reader to establish contract consistency. After the reader added unsupported recovery advice and misstated the write/approval sequence, rejected its unqualified assurance and narrowed the accepted result to the five authority classifications, checked against the actual write gate. This is a reversal of reliance on the reader's broad assessment, not an artifact rollback. The verifier also matched the word "reverted" inside the earlier explicit statement that no revert occurred; that lexical match is not evidence of another reversal.
+Showing the most recent 60 markers. 362 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — astra-reversal-cues-advisory
 
@@ -246,6 +242,10 @@ Showing the most recent 60 markers. 361 older marker(s) are in `trail-markers-ar
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Centralizing state rules in helper functions (`_entry_degradation`, `_entry_is_excluded`) is insufficient while downstream commands (`cmd_summary`, `_render_index`, `_with_machine_fields`) still slice raw concatenated text or count unfiltered lists around those helpers. This recurrence is a single-loop implementation-structure symptom inside `record.py` and `memory_check.py`, not a double-loop defect in `goal.md` (Goal bar 8 already specifies one short, testable boundary); no Goal revision is needed.
 
+## 2026-11-30 — record-isolation-state-boundary-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Every CLI reader, writer, and checker in ACS (`record.py summary`, `index`, `markers`, `new --body-file`, `memory_check.py`, and `verify.classify_memory_candidate`) now consumes one isolated per-entry representation where excluded records cannot leak into stdout or summary counts and blank or duplicate state headers fail closed; a fresh evaluator testing `record.py` and `memory_check.py` on malformed or hostile single-file and multi-entry inputs will find no remaining path that emits trusted or unredacted output from an excluded or receiptless record.
+
 ---
 
-**60 markers — 40 realisations, 20 reversals**
+**60 markers — 41 realisations, 19 reversals**

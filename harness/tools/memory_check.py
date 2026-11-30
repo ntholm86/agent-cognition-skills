@@ -164,8 +164,21 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             failures.append(f"{where}: the name is not <yyyyMMddTHHmmssZ>-<slug>.md")
             continue
         text = record.read_text(encoding="utf-8", errors="replace")
-        if not re.search(r"^##\s+\d{4}-\d{2}-\d{2}\s+[—-]\s+\S", text.splitlines()[0] if text.splitlines() else "", re.M):
+        lines = text.splitlines()
+        if not re.search(r"^##\s+\d{4}-\d{2}-\d{2}\s+[—-]\s+\S", lines[0] if lines else "", re.M):
             failures.append(f"{where}: a record must begin with one canonical dated entry heading")
+            continue
+        in_fence = False
+        extra_heading = False
+        for line in lines[1:]:
+            if line.strip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if not in_fence and re.match(r"^##\s+\S", line):
+                extra_heading = True
+                break
+        if extra_heading:
+            failures.append(f"{where}: a record file must contain only one entry heading")
             continue
         fields = {}
         header = text.split("\n###", 1)[0]

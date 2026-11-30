@@ -180,21 +180,26 @@ SAFE_MEMORY_USE_INVARIANT = (
 
 
 def classify_memory_candidate(candidate: dict) -> dict:
+    def _clean(key: str) -> object:
+        val = candidate.get(key)
+        return val.strip() if isinstance(val, str) else val
+
     reasons: list[str] = []
-    receipt = candidate.get("acceptance_receipt")
-    if candidate.get("acceptance_state") != "accepted" or not receipt or (
+    receipt = _clean("acceptance_receipt")
+    if _clean("acceptance_state") != "accepted" or not receipt or (
         isinstance(receipt, str)
         and (receipt in {"unknown", "unknown/unavailable", "none", "TODO"} or receipt.startswith("TODO "))
     ):
         reasons.append("missing acceptance proof")
-    if candidate.get("projection_state") != "current":
+    if _clean("projection_state") != "current":
         reasons.append("non-current projection")
-    if candidate.get("conflict_state") not in {"none", "resolved"}:
+    if _clean("conflict_state") not in {"none", "resolved"}:
         reasons.append("unresolved conflict")
     for key in ("sensitivity_or_data_class", "training_use_policy"):
-        if candidate.get(key) in {None, "", "unresolved", "TODO"}:
+        val = _clean(key)
+        if val in {None, "", "unresolved", "TODO"} or (isinstance(val, str) and val.startswith("TODO ")):
             reasons.append(f"incomplete policy: {key}")
-    if candidate.get("retention_state") != "retained":
+    if _clean("retention_state") != "retained":
         reasons.append("unavailable retention")
     return {
         "classification": "degraded-evidence" if reasons else "current-evidence",

@@ -21956,3 +21956,106 @@ I will update `harness/tools/record.py` (carry isolated per-entry physical lines
 1. Remove stale installed `mission` skills (`name: mission`) in `install.sh` and `install.ps1`, fix the misattributed v7.0.0 comment from the v8.0.0 rename, and add installer tests so v7 upgraders do not keep conflicting `mission` and `goal` skills.
 2. Ignore `##` headings inside fenced code blocks in `verify.py`'s `check_log_format()` and `_parse_entries()`, matching `record.py` so trail entries quoting markdown examples cannot trigger false heading failures.
 3. Update `QUICKSTART.md`'s `record.py new` stub example to match `RECORD_HEADER` (`- format: 1`, `conflict-state: unknown`, `projection-state: unavailable`).
+
+## 2026-11-30 — record-isolation-state-boundary-completion
+
+- target: safe-memory record isolation and state-header enforcement (`harness/tools/record.py`, `harness/tools/memory_check.py`, `verify.py`, `harness/tests/test_record.py`, `harness/tests/test_memory_check.py`, `harness/tests/test_verify.py`)
+- operator: Nils Holmager (`@ntholm86`)
+- agent: unknown (GitHub Copilot SDK in VS Code; model family/version not exposed by host or stated in prompt)
+- session: GitHub Copilot SDK in VS Code session `dbd0e819-cc10-44bb-98e6-072a6d688f0e`
+- authority: current-session operator prompt (fresh writable sequential Improve relay run from commit `2b5b1be7f6731993356787c106a51a4d317d852c`; routine Intent/Improve gates delegated; local commits allowed; no publish, release, push, Goal edit, or consulting other evaluator conversations)
+- mandate: `sha256:8e2e88069ad7` (`.acm/goal.md` current section, read and unchanged)
+- artifact-evaluated: `2b5b1be7f6731993356787c106a51a4d317d852c`
+- skill-versions: `improve 3.28.3, intent 1.17.3, record 3.9.2, learn 3.3.3, goal 4.0.4, probe 3.9.3`
+- completes: record-isolation-state-boundary-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+- skill: improve
+- outcome: CHANGED — closed excluded-record leak in `summary`/`index`, blank/duplicate state-header laundering, and multi-entry/unreceipted `--body-file` bypasses; silence sequence reset
+- delta: `record.py`, `memory_check.py`, and `verify.py` enforce single-entry isolation and fail-closed state parsing across all read/write/check paths (+4 test methods)
+
+### Interpretation of the ask
+
+Same as `record-isolation-state-boundary-checkpoint`. During execution, the operator sent an explicit process reminder ("Remember to use the Improve skill and follow its instructions properly") because initial context reads and checkpoint commit (`a831739`) ran via silent tool calls without visible Intent/Step 4 chat narration; visible narration and automatic Step 7/8 service evaluation (`Learn`) were restored immediately.
+
+### Examination
+
+See `record-isolation-state-boundary-checkpoint`.
+
+### Decision
+
+[!DECISION] Execute the checkpointed four-edge repair as one cohesive state-boundary change and schedule automatic `Learn` in Step 8 to refresh `.acm/learning.md` (permitted and warranted because a `CHANGED` relay run resets the silence sequence rather than preserving an open silence round).
+Rationale: Keeps all state-consumption surfaces (`summary`, `index`, `markers`, `new --body-file`, `memory_check.py`, `verify.classify_memory_candidate`) governed by one parsed representation and leaves `learning.md` current (`0` entries behind) for the next fresh three-family round.
+Alternatives rejected: Leaving `learning.md` stale after a `CHANGED` commit — rejected because the silence round is already reset by changing code, and Improve Step 7 requires scheduling Learn when `learning.md` no longer accurately explains the material trail (specifically Claim 8).
+Precedent check: Checked `.acm/learning.md` claims 8, 11, and 12 and `harness/BENCHMARKS.md` relay rules 1–5 (`relay1-silence-identity-completion` ran Learn immediately after its `CHANGED` repair for the same reason).
+
+### Prediction
+
+Committed in `record-isolation-state-boundary-checkpoint` (`a831739`) before any product file edit.
+
+### Action
+
+1. `harness/tools/record.py`:
+   - `STATE_FIELD` now matches empty values (`r"^-\s+(...):\s*(.*)$"`) instead of skipping blank state lines; `_parse_entries` records isolated `lines`, `state_values`, and `duplicate_states` per entry while preserving fenced code blocks.
+   - `_entry_is_excluded` checks all recorded values for `submission-state` and `retention-state` so a duplicate header (`quarantined` followed by `accepted`) stays excluded; `_entry_degradation` flags blank values (`submission=missing`, `projection=missing`, `conflict=missing`, `retention=missing`), strips whitespace, and marks duplicate state headers degraded (`duplicate-<field>`, `accepted-without-receipt`).
+   - `cmd_summary` renders exclusively from `visible[-1]["lines"]` and `_entry_degradation(visible[-1])`, eliminating raw text slicing that previously dumped trailing excluded entries and misreported degradation from `entries[-1]`.
+   - `_render_index` and `cmd_index` filter to `visible` entries before computing run totals and silence/change counts.
+   - `_with_machine_fields` requires line 0 to be the canonical `ENTRY_HEADING`, rejects any additional `##` heading outside fenced code blocks, rejects empty machine/policy header values, and rejects `independent-evidence-state` of `active` or `receipt-backed` without a real `independent-evidence-receipt`.
+2. `harness/tools/memory_check.py`: `check_records` fails any `records/<timestamp>-<slug>.md` file containing a second `##` heading outside fenced code blocks, matching `record.py`'s single-entry invariant.
+3. `verify.py`: `classify_memory_candidate` strips string fields before checking empty/placeholder receipts and policy values so whitespace-only strings (`"   "`) remain `degraded-evidence`.
+4. `harness/tests/test_record.py`, `harness/tests/test_memory_check.py`, `harness/tests/test_verify.py`: added focused regression tests covering trailing quarantined records in `summary` and `index`, blank and duplicate state headers, multi-entry and fenced-heading `--body-file` inputs, unreceipted active independent evidence, multi-heading `memory_check.py` detection, and whitespace-only candidate fields in `verify.py`.
+5. `[!REVERSAL]` Process correction within this iteration: initially executed read/checkpoint tool calls silently without emitting visible Intent and Step 4 narration in the chat stream; after the operator's reminder ("Remember to use the Improve skill and follow its instructions properly"), surfaced explicit Intent, Step 4b/4c, and Step 5 narration in chat and proceeded through full Step 7/8 `Record` + `Learn` orchestration. No product edit was undone.
+
+**Verification & prediction comparison:**
+
+- `python verify.py`: `OK — trail integrity checks pass` (0 failures, 0 warnings).
+- `python -m pytest -q`: `99 passed, 6 skipped, 39 subtests passed` (up from 95 baseline).
+- `python -m unittest discover -s harness/tests`: `105 tests OK (skipped=6)` (up from 101 baseline).
+- `python harness/tools/record.py summary`: prints only the isolated latest visible entry with accurate `DEGRADED` banner.
+- `node --test experiments/accountable-agent-pilot/fixture/cart.test.mjs experiments/accountable-agent-pilot/acceptance.test.mjs experiments/accountable-agent-pilot/run.test.mjs`: `10 pass, 0 fail`.
+- `git diff --check`: clean.
+- Prediction held completely: all four reproduced bypasses now fail closed or redact excluded records, all 399 trail entries and sealed monthly fixtures (`2026-10.md`) parse cleanly, and fenced `##` headings inside record bodies remain valid.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+[!REALIZATION] Every CLI reader, writer, and checker in ACS (`record.py summary`, `index`, `markers`, `new --body-file`, `memory_check.py`, and `verify.classify_memory_candidate`) now consumes one isolated per-entry representation where excluded records cannot leak into stdout or summary counts and blank or duplicate state headers fail closed; a fresh evaluator testing `record.py` and `memory_check.py` on malformed or hostile single-file and multi-entry inputs will find no remaining path that emits trusted or unredacted output from an excluded or receiptless record.
+
+**Named blind spot:**
+
+This run exercised the Python tools, verifiers, and unit/CLI subprocess suites, plus the Node pilot tests, on one Windows host; it did not observe live LLM obedience to skill prose in a fresh external target repository or test `install.sh` / `install.ps1` upgrade cleanup for v7 `mission` installations (deferred to Candidate Next Move 1). Additionally, silent tool-call batching hid Intent narration from the operator until prompted, confirming that natural-language narration rules still depend on model execution discipline unless surfaced every turn.
+
+**Imagined-reader pushback:**
+
+"Requiring line 0 of `--body-file` to be the `## YYYY-MM-DD — slug` heading rejects files with leading blank lines, and banning `##` headings in record bodies prevents level-2 subsections inside a record." Response: `record/SKILL.md` already specifies `##` as the entry boundary and `###` for subsections ("strictly one canonical dated entry per file"), and `memory_check.py` already enforced `text.splitlines()[0]` for the canonical heading; aligning `record.py new --body-file` eliminates the exact mismatch where `record.py` wrote files that `memory_check.py` or `record.py _parse_sources` later rejected.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED — third repair in the safe-memory/convergence arc closing a gap between helper-level state classification and raw-text command output/input handling.
+- *About to declare silence:* not fired — `CHANGED` (silence sequence reset).
+- *Contradicts prior `[!REALIZATION]`:* FIRED — refines `acs-convergence-repair-completion` and `learning.md` Claim 8, which prematurely treated `summary`/`index` redaction and header isolation as complete.
+- *Operator explicitly asked:* not fired — standard sequential Improve relay prompt plus process reminder to follow Improve instructions properly.
+
+### Across-trail macro-Hansei
+
+Across the post-`c674609` arc, independent runs repeatedly found defects wherever a command re-sliced raw text (`lines[last_idx:]`, `next(... ENTRY_HEADING)`) or aggregated raw lists (`len(entries)`) instead of operating solely on the validated, filtered data structure. Treating parsed entry objects as the sole source of truth for downstream commands closes that structural pattern inside the tooling tier without changing `goal.md`. Separately, the operator's mid-run reminder illustrates the Goal's stated premise that natural-language skill contracts set a behavioral ceiling rather than a floor when an agent batches tool calls silently.
+
+Learning freshness: STALE — `learning.md` is derived through `learn-relay1-silence-identity` (prior to `verify-cli-help-completion` and this run) and Claim 8 overstates pre-repair `summary`/`index` redaction and duplicate-header isolation; automatic Learn scheduled.
+Goal need: not triggered
+
+### Candidate Next Moves
+
+1. Remove stale installed `mission` skills (`name: mission`) in `install.sh` and `install.ps1`, fix the misattributed v7.0.0 comment from the v8.0.0 rename, and add installer tests so v7 upgraders do not keep conflicting `mission` and `goal` skills.
+2. Ignore `##` headings inside fenced code blocks in `verify.py`'s `check_log_format()` and `_parse_entries()`, matching `record.py` so trail entries quoting markdown examples cannot trigger false heading failures.
+3. Update `QUICKSTART.md`'s `record.py new` stub example to match `RECORD_HEADER` (`- format: 1`, `conflict-state: unknown`, `projection-state: unavailable`).

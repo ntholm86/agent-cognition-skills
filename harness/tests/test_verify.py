@@ -142,6 +142,21 @@ class SafeMemoryUseConsistencyTests(unittest.TestCase):
         self.assertFalse(actual["authorize_action"])
         self.assertEqual(actual["instruction_status"], "never")
 
+    def test_whitespace_receipt_and_policy_remain_degraded(self):
+        actual = verify.classify_memory_candidate({
+            "acceptance_state": "accepted",
+            "acceptance_receipt": "   ",
+            "projection_state": "current",
+            "conflict_state": "none",
+            "retention_state": "retained",
+            "sensitivity_or_data_class": "  ",
+            "training_use_policy": "TODO policy",
+        })
+        self.assertEqual(actual["classification"], "degraded-evidence")
+        self.assertIn("missing acceptance proof", actual["reasons"])
+        self.assertIn("incomplete policy: sensitivity_or_data_class", actual["reasons"])
+        self.assertIn("incomplete policy: training_use_policy", actual["reasons"])
+
 
 class TrailAppendOnlyTests(unittest.TestCase):
     def test_legacy_trail_must_extend_committed_eof(self):

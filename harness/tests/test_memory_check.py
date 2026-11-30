@@ -114,10 +114,12 @@ class MemoryCheckTests(unittest.TestCase):
     def test_record_names_and_identifiers(self):
         self.write("records/notes.md", "## 2026-11-22 — x\n")
         self.write("records/20261122T010203Z-other.md", GOOD_RECORD)
+        self.write("records/20261122T010205Z-multi.md", GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T010205Z-multi") + "\n## 2026-11-22 — extra\n")
         failures, _ = self.run_check()
         joined = "\n".join(failures)
         self.assertIn("records/notes.md", joined)
         self.assertIn("differs from the file name", joined)
+        self.assertIn("only one entry heading", joined)
 
     def test_missing_attribution_is_only_a_warning(self):
         self.write("records/20261122T010203Z-thing.md", "## 2026-11-22 — thing\n\n- record: 20261122T010203Z-thing\n\n### Decision\n")

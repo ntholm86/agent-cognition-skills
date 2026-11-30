@@ -281,6 +281,106 @@ class RecordingTests(MemoryFixture):
         self.assertNotIn("hidden rejected", rendered)
         self.assertNotIn("hidden quarantined", rendered)
 
+    def test_summary_and_index_do_not_leak_trailing_excluded_records(self):
+        work, root = self.work_repo("work")
+        memory = self.memory_repo("memory", {"work": root})
+        self.register(memory)
+        records = memory / "repositories" / "work" / "records"
+        records.mkdir(parents=True)
+        (records / "20261129T000000Z-clean.md").write_text(
+            "## 2026-11-29 — clean\n\n"
+            "- target: t\n- outcome: changed\n- delta: x\n"
+            "- submission-state: accepted\n- acceptance-receipt: rec-1\n"
+            "- projection-state: current\n- conflict-state: none\n"
+            "- retention-state: retained\n- sensitivity-or-data-class: public\n"
+            "- training-use-policy: none\n\n"
+            "### Action\n\nclean body\n",
+            encoding="utf-8",
+        )
+        (records / "20261130T000000Z-quarantined.md").write_text(
+            "## 2026-11-30 — quarantined\n\n"
+            "- target: t\n- outcome: bounded silence\n- delta: none\n"
+            "- submission-state: quarantined\n- acceptance-receipt: none\n\n"
+            "### Action\n\nPOISONED QUARANTINED PAYLOAD\n",
+            encoding="utf-8",
+        )
+        summary = self.run_record(work, "summary")
+        self.assertEqual(summary.returncode, 0, summary.stderr)
+        self.assertIn("clean body", summary.stdout)
+        self.assertNotIn("POISONED QUARANTINED PAYLOAD", summary.stdout)
+        self.assertNotIn("DEGRADED:", summary.stdout)
+
+        index = self.run_record(work, "index")
+        self.assertEqual(index.returncode, 0, index.stderr)
+        self.assertIn("1 runs total — 1 with changes, 0 silence", index.stdout)
+        self.assertNotIn("quarantined", index.stdout)
+
+    def test_blank_and_duplicate_state_headers_fail_closed(self):
+        blank = (
+            "## 2026-11-30 — blank\n\n"
+            "- submission-state: \n"
+            "- projection-state:   \n"
+            "- conflict-state: \n"
+            "- retention-state: retained\n"
+            "- sensitivity-or-data-class: public\n"
+            "- training-use-policy: none\n\n"
+            "[!REALIZATION] blank state marker\n"
+        )
+        blank_entry = record._parse_entries(blank)[0]
+        reasons = record._entry_degradation(blank_entry)
+        self.assertIn("submission=missing", reasons)
+        self.assertIn("projection=missing", reasons)
+        self.assertIn("conflict=missing", reasons)
+
+        dup = (
+            "## 2026-11-30 — dup\n\n"
+            "- submission-state: quarantined\n"
+            "- submission-state: accepted\n"
+            "- acceptance-receipt: rec-1\n"
+            "- projection-state: current\n"
+            "- conflict-state: none\n"
+            "- retention-state: retained\n"
+            "- sensitivity-or-data-class: public\n"
+            "- training-use-policy: none\n\n"
+            "[!REALIZATION] hidden duplicate\n"
+        )
+        dup_entry = record._parse_entries(dup)[0]
+        self.assertTrue(record._entry_is_excluded(dup_entry))
+        self.assertIn("duplicate-submission-state", record._entry_degradation(dup_entry))
+        self.assertNotIn("hidden duplicate", record._render_markers([dup_entry], markdown=True))
+
+    def test_finished_body_rejects_extra_headings_and_unreceipted_evidence(self):
+        work, root = self.work_repo("work")
+        memory = self.memory_repo("memory", {"work": root})
+        self.register(memory)
+
+        multi = self.base / "multi.md"
+        multi.write_text(
+            "## 2026-11-30 — first\n\n- target: t\n\n### Action\n\nok\n\n"
+            "## 2026-11-30 — smuggled\n\n- submission-state: accepted\n",
+            encoding="utf-8",
+        )
+        res_multi = self.run_record(work, "new", "--slug", "first", "--body-file", str(multi))
+        self.assertEqual(res_multi.returncode, 1)
+        self.assertIn("must contain exactly one entry", res_multi.stderr)
+
+        unreceipted = self.base / "unreceipted-evidence.md"
+        unreceipted.write_text(
+            "## 2026-11-30 — ev\n\n- target: t\n- independent-evidence-state: active\n",
+            encoding="utf-8",
+        )
+        res_ev = self.run_record(work, "new", "--slug", "ev", "--body-file", str(unreceipted))
+        self.assertEqual(res_ev.returncode, 1)
+        self.assertIn("independent-evidence-receipt", res_ev.stderr)
+
+        fenced = self.base / "fenced.md"
+        fenced.write_text(
+            "## 2026-11-30 — fenced\n\n- target: t\n\n### Action\n\n```markdown\n## quoted heading\n```\n",
+            encoding="utf-8",
+        )
+        res_fenced = self.run_record(work, "new", "--slug", "fenced", "--body-file", str(fenced))
+        self.assertEqual(res_fenced.returncode, 0, res_fenced.stderr)
+
     def test_record_files_are_parsed_as_isolated_entries(self):
         legacy = None
         first = self.base / "20261129T000000Z-first.md"
