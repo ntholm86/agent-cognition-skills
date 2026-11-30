@@ -24738,3 +24738,42 @@ manifest's 'source' string and broke 15 tests; renamed to 'clone'.
 [!REALIZATION] Q2 was mostly in place: readers already flagged absent
 policy fields, but as 'unresolved', indistinguishable from an honest
 declaration. The change makes omission ('missing') distinct.
+## 2026-11-30 — goal-tool-provenance
+
+- record: 20261130T174903Z-goal-tool-provenance
+- format: legacy-iteration
+- time: 2026-11-30T17.49.03Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ d5a27ea
+- target: .acm/goal.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- skills: d5a27ea925e1 unchanged
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: Goal scheduled by Improve after the EAOM Risk and Improvement Loop scoped LF-12's remainder
+- authority: operator confirmed the complete text on 2026-11-30
+- skill: goal
+- outcome: quality bar 11 "Governing tool provenance" added (EAOM LF-14), shared with the AI Steward Goal
+- delta: one quality bar added; no other Goal text changed
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: current operator exchange
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Questions and answers
+
+Owners: "not only ai steward", then A (AI Steward and ACS). Complete text:
+Confirm. Operator clarification (verbatim in the AI Steward record
+20261130T174840Z-goal-tool-provenance): the skills are for directly human
+guided operation; AI Steward is the more autonomous actor; both read and
+write ACM, possibly with different contribution or credibility; a human can
+set hard boundaries, while AI Steward relies on the accuracy of the goal.
+
+[!DECISION] Quality bar 11 states the outcome and proof only. For ACS, the
+host-only part of a tool configuration is an external dependency.
