@@ -23405,3 +23405,49 @@ the pilot collector), not at another check in `verify.py`.
 Learning freshness: STALE — next-run item 0 in `learning.md` asks the question this run answered; automatic Learn scheduled.
 
 Goal need: not triggered
+
+## 2026-11-30 — learn-log-format-shared-model
+
+- target: agent-cognition-skills learning.md (scope: repo, legacy in-repo memory)
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: automatic Learn scheduled by Improve `log-format-shared-model-completion` (Learning freshness STALE)
+- skill: learn
+- outcome: claim 15 and next-run item 0 updated for the log-format change
+- delta: one claim revised in place, one next-run item replaced; nothing retired
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: derivation
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Scope
+
+Read `log-format-shared-model-checkpoint`/`-completion` against `learning.md`.
+Question: do claim 15 and next-run item 0 still describe the target? Item 0
+asked the question the run answered, and claim 15 named `check_log_format` as
+a separate scan.
+
+### Arc-claims
+
+Claim 15 now says only the raw heading-format scan stays separate, by design.
+Item 0 now points at `memory_check.py`. No silence or convergence claim is
+made.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* not fired - no new class beyond the one the completion already evaluated.
+- *About to declare silence:* not fired - no silence claim made.
+- *Contradicts prior [!REALIZATION]:* not fired - consistent with `log-format-shared-model-completion`.
+- *Operator explicitly asked:* not fired - scheduled automatically by Improve.
+
+Learning freshness: current
+
+Goal need: not triggered
