@@ -24489,3 +24489,51 @@ or unknown skill is reported before examining. Limits: a host still loads
 the changed skill; Improve's check depends on the helper being available
 (installed-only setups have the manifest but no record.py); tools and MCP
 servers are not covered.
+## 2026-11-30 — headingless-record-files-checkpoint
+
+- record: 20261130T160426Z-headingless-record-files-checkpoint
+- format: legacy-iteration
+- time: 2026-11-30T16.04.26Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 613db72
+- target: harness/tools/record.py, harness/tools/memory_check.py, record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- skills: 613db7228283 unchanged
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md
+- authority: operator chose "relax for one-record files" and asked for memory-wide task scopes in record.py (2026-11-30)
+- skill: improve
+- outcome: checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Examination
+
+memory_check.py fails 192 bound record files that begin at '- record:'
+without a '## YYYY-MM-DD — slug' heading (77 in the EAOM task scope).
+record.py _parse_sources raises on the same files, so index, summary and
+markers cannot read such a scope. record.py also reports memory-wide work
+as unbound, so a memory-wide task scope cannot write through the helper.
+
+### Decision and prediction
+
+[!DECISION] Iteration A: a one-record file (name <yyyyMMddTHHmmssZ>-<slug>.md)
+may omit the heading; the shared parser derives it from the name, so
+memory_check, index, summary and markers treat it alike. Record says so.
+Iteration B: record.py resolves a memory-wide task scope (--scope <task>)
+when the working directory is not a bound repository and one memory is
+registered.
+
+Prediction A: the 192 heading failures disappear; other failure classes are
+unchanged; tests pass. Prediction B: from a non-repository directory,
+'record.py --scope earned-autonomy-operating-model new --body-file' creates
+a complete record in that task scope.
