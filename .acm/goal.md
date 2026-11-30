@@ -112,7 +112,8 @@ Integration with a particular autonomous harness remains a horizon rather than t
    a repeatable test.
 
 10. **Trustworthy record time and order.** *(Delegated from EAOM pre-adoption
-    risk LF-13; operator confirmed on 2026-11-30.)*
+    risk LF-13; operator confirmed on 2026-11-30. Since 2026-11-30 ACM owns
+    prevention at acceptance; this bar is the detection interface.)*
     Records are the evidence of what happened. A reader can trust the time
     and order of records: a record's stated time is when it was written, and
     the order a reader sees matches the order in which things happened. The

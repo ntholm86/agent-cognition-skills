@@ -24168,7 +24168,7 @@ to the operator.
 
 - record: 20261130T135804Z-goal-record-time-order
 - format: legacy-iteration
-- time: 2026-11-30T13.58.04Z
+- time: 2026-11-30T13:58:04Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ e4f77f0
 - target: .acm/goal.md
@@ -24213,7 +24213,7 @@ Goal need: completed through operator confirmation.
 
 - record: 20261130T150903Z-lf13-time-detection-checkpoint
 - format: legacy-iteration
-- time: 2026-11-30T15.09.03Z
+- time: 2026-11-30T15:09:03Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ be55a3c
 - target: harness/tools/memory_check.py, record/SKILL.md
@@ -24259,7 +24259,7 @@ still pass.
 
 - record: 20261130T151500Z-lf13-time-detection-completion
 - format: legacy-iteration
-- time: 2026-11-30T15.15.00Z
+- time: 2026-11-30T15:15:00Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ ee923ca
 - target: harness/tools/memory_check.py, record/SKILL.md
@@ -24317,7 +24317,7 @@ run on that memory, so checks added here only help where it is run.
 
 - record: 20261130T152549Z-record-through-helper-checkpoint
 - format: legacy-iteration
-- time: 2026-11-30T15.25.49Z
+- time: 2026-11-30T15:25:49Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ a6aa5a0
 - target: record/SKILL.md
@@ -24358,7 +24358,7 @@ the only enforcement there.
 
 - record: 20261130T152720Z-record-through-helper-completion
 - format: legacy-iteration
-- time: 2026-11-30T15.27.20Z
+- time: 2026-11-30T15:27:20Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 4d4f014
 - target: record/SKILL.md
@@ -24399,7 +24399,7 @@ hardest on bound memory, where --body-file completes a finished record.
 
 - record: 20261130T152803Z-skill-provenance-checkpoint
 - format: legacy-iteration
-- time: 2026-11-30T15.28.03Z
+- time: 2026-11-30T15:28:03Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 6a65da9
 - target: install.ps1, install.sh, harness/tools/record.py, record/SKILL.md, improve/SKILL.md
@@ -24438,7 +24438,7 @@ changed skill; the change is made visible, not prevented.
 
 - record: 20261130T153700Z-skill-provenance-completion
 - format: legacy-iteration
-- time: 2026-11-30T15.37.00Z
+- time: 2026-11-30T15:37:00Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 3efcc64
 - target: install.ps1, install.sh, harness/tools/record.py, record/SKILL.md, improve/SKILL.md
@@ -24493,7 +24493,7 @@ servers are not covered.
 
 - record: 20261130T160426Z-headingless-record-files-checkpoint
 - format: legacy-iteration
-- time: 2026-11-30T16.04.26Z
+- time: 2026-11-30T16:04:26Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 613db72
 - target: harness/tools/record.py, harness/tools/memory_check.py, record/SKILL.md
@@ -24541,7 +24541,7 @@ a complete record in that task scope.
 
 - record: 20261130T161317Z-headingless-record-files-completion
 - format: legacy-iteration
-- time: 2026-11-30T16.13.18Z
+- time: 2026-11-30T16:13:18Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 1cce15c
 - target: harness/tools/record.py, harness/tools/memory_check.py, record/SKILL.md
@@ -24595,7 +24595,7 @@ enforces the memory-wide goal's separation of personal and work memory.
 
 - record: 20261130T161858Z-memory-check-at-start-checkpoint
 - format: legacy-iteration
-- time: 2026-11-30T16.18.58Z
+- time: 2026-11-30T16:18:58Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 6537b1c
 - target: record/SKILL.md
@@ -24629,7 +24629,7 @@ unchanged (prose only).
 
 - record: 20261130T161948Z-memory-check-at-start-completion
 - format: legacy-iteration
-- time: 2026-11-30T16.19.48Z
+- time: 2026-11-30T16:19:48Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ 6537b1c
 - target: record/SKILL.md
@@ -24661,7 +24661,7 @@ test_record passes (prose change only). Held.
 
 - record: 20261130T164339Z-quick-wins-checkpoint
 - format: legacy-iteration
-- time: 2026-11-30T16.43.39Z
+- time: 2026-11-30T16:43:39Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ ecb7aa0
 - target: harness/tools/record.py
@@ -24698,7 +24698,7 @@ reports unchanged after reinstall and outdated after a source edit.
 
 - record: 20261130T165021Z-quick-wins-completion
 - format: legacy-iteration
-- time: 2026-11-30T16.50.21Z
+- time: 2026-11-30T16:50:21Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ f146177
 - target: harness/tools/record.py, record/SKILL.md, improve/SKILL.md
@@ -24742,7 +24742,7 @@ declaration. The change makes omission ('missing') distinct.
 
 - record: 20261130T174903Z-goal-tool-provenance
 - format: legacy-iteration
-- time: 2026-11-30T17.49.03Z
+- time: 2026-11-30T17:49:03Z
 - scope: repo (legacy in-repository memory)
 - repository: agent-cognition-skills @ d5a27ea
 - target: .acm/goal.md
@@ -24777,3 +24777,21 @@ set hard boundaries, while AI Steward relies on the accuracy of the goal.
 
 [!DECISION] Quality bar 11 states the outcome and proof only. For ACS, the
 host-only part of a tool configuration is an external dependency.
+
+## 2026-11-30 — goal-lf13-interface
+
+- record: 20261130T182714Z-goal-lf13-interface
+- format: legacy-iteration
+- time: 2026-11-30T18:27:14Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ a2a4ebd
+- target: .acm/goal.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- authority: operator Proceed (2026-11-30)
+
+[!DECISION] EAOM LF-13 prevention moved to the ACM acceptance boundary (ACM
+goal 7). Bar 10 stays as the detection interface; its outcome and proof are
+unchanged. Source: EAOM record 20261130T182309Z-re-review-3-fixes-complete.
+Also corrected the time separators in goal-tool-provenance (17.49.03 to
+17:49:03; same value).
