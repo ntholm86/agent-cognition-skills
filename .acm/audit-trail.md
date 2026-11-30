@@ -21799,3 +21799,44 @@ the verifier's new lag note, not header matching, to stay truthful.
 
 Same as the completion: validate contracts against the action they govern.
 No governing-variable (Goal) revision is warranted.
+
+## 2026-11-30 - verify-cli-help-checkpoint
+
+- target: verifier CLI ergonomics (`verify.py`)
+- operator: Nils Holmager
+- agent: OpenAI Codex CLI (model id not exposed by host)
+- session: Codex CLI session (id unavailable)
+- authority: current-session operator prompt (fresh sequential Improve run from commit `c848cb8`; may edit and commit one coherent highest-leverage improvement; no publish, release, push, or Goal change); routine Intent/Improve gates delegated
+- mandate: `.acm/goal.md` current section (read, unchanged)
+- artifact evaluated: `c848cb89b22a8d3bdbb817624b9d799e1499fb57`; skills read: improve 3.28.3, intent 1.17.3, record 3.9.2, learn 3.3.3, goal 4.0.4
+- submission-state: local-legacy
+- acceptance-receipt: none
+- independent-evidence-state: none (no external capture beyond git history)
+- skill: improve
+- outcome: checkpoint
+- delta: `python verify.py --help` does not show help -> add a minimal CLI wrapper with real `--help`
+
+### Interpretation of the ask
+
+Intent narration: I read the ask as: run the repository's local Improve workflow on ACS itself at exact starting commit `c848cb8`, applying the full checkpoint/act/verify/completion protocol; make and commit at most one coherent highest-leverage improvement (or declare bounded silence); preserve the append-only public trail as empirical evidence; and do not publish, release, push, consult other evaluator conversations, or change the Goal.
+
+### Examination
+
+Read the bounded Goal (`.acm/goal.md`), current Learning (`.acm/learning.md`), and the local Improve/Intent/Record/Learn skills. Baseline: `python verify.py` OK; `pytest -q` 94 passed, 6 skipped, 39 subtests passed. Observed defect: `python verify.py --help` prints the normal success line instead of usage/help and silently ignores unknown args.
+
+### Decision
+
+[!DECISION] Add a minimal `argparse` CLI wrapper so `python verify.py --help` behaves like a normal tool and unknown args fail loudly, while keeping `verify.main()` (used by tests and the pre-commit hook) semantically unchanged.
+
+Alternatives rejected: (1) do nothing and accept the confusing UX for newcomers; (2) refactor `main()` to take argv/state, which is higher blast radius and risks changing pre-commit behavior; (3) add many flags/output formats without evidence they are needed.
+
+### Prediction
+
+I will update `verify.py` to route `__main__` through a small `cli()` function using `argparse`, and add a harness test that `--help` returns 0 and prints usage. I expect `python verify.py` output to remain unchanged and the full test suite to stay green, while `python verify.py --help` prints usage and exits 0. Falsifier: the pre-commit hook output/exit changes, or tests fail due to behavior drift.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired.
+- *About to declare silence:* not fired.
+- *Contradicts prior `[!REALIZATION]`:* not fired.
+- *Operator explicitly asked:* not fired.
