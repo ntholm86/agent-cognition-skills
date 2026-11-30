@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 368 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-09 — readme-convergence-is-operator-arranged
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The README's "Automatic" column could not carry convergence because the column encodes Improve's authority to invoke, and convergence is the one step in the suite where authority sits outside the agent by design. The trail had already established this (2026-09-05) as an operational fact; the public surface still described the pre-lease picture in which the loop simply stops. Labels that encode authority need the same re-read as sentences that define it when the authority model changes - the 2026-09-05 realization about terms, applied to a table column.
+Showing the most recent 60 markers. 369 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-09 — correction-readme-convergence-defers-to-principle-3
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 368 older marker(s) are in `trail-markers-ar
 ## 2026-11-30 — stub-residue-gate-correction
 
 **[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] `stub-residue-gate-completion` states the prediction "prose mentioning TODO will not be flagged" held. It did not. After that entry was appended, `verify.py` flagged the completion itself: a wrapped prose line began "TODO passes; grandfathered slug skipped". The first pattern (`TODO\b` at line start after prefixes) matched any line starting with the word. The pattern now matches only the template shapes `record.py` emits: a bare `TODO`, or `TODO` followed by `(`, `—`, `-` or `or`. A regression case for wrapped prose was added. The mutation check still flags exactly the six grandfathered entries and nothing else. The completion entry is left unchanged per append-only discipline; this entry supersedes its prediction-comparison sentence.
+
+## 2026-11-30 — learn-stub-residue-gate
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Single-loop, not double-loop: the recurring gate/consumer disagreement traces to implementation structure (three parsers), which Goal bar 8 already covers; no Goal revision is proposed.
 
 ---
 

@@ -1476,6 +1476,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The convergence lease was added to the Destination on 2026-08-09 while the trail was in its least attributable stretch: 80 of the 98 host-only entries fall in August. A governing rule can be introduced on top of evidence that cannot satisfy it, and nothing in the suite noticed, because the rule consumed a field no contract had ever defined. The general shape: when a new rule starts consuming an existing evidence field, the field's definition has to be re-read against the rule's needs - the same operation as re-reading a term whose meaning changed (2026-09-05 realization), applied to evidence instead of authority.
 
+## 2026-09-09 — readme-convergence-is-operator-arranged
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The README's "Automatic" column could not carry convergence because the column encodes Improve's authority to invoke, and convergence is the one step in the suite where authority sits outside the agent by design. The trail had already established this (2026-09-05) as an operational fact; the public surface still described the pre-lease picture in which the loop simply stops. Labels that encode authority need the same re-read as sentences that define it when the authority model changes - the 2026-09-05 realization about terms, applied to a table column.
+
 ---
 
-**368 markers — 322 realisations, 46 reversals**
+**369 markers — 323 realisations, 46 reversals**

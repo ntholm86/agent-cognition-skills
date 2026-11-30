@@ -22957,3 +22957,61 @@ trail was not enough; the entry that records the change is part of the test set.
 Learning freshness: STALE — see `stub-residue-gate-completion`; automatic Learn scheduled.
 
 Goal need: not triggered
+
+## 2026-11-30 — learn-stub-residue-gate
+
+- target: agent-cognition-skills learning.md (scope: repo, legacy in-repo memory)
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: automatic Learn scheduled by Improve `stub-residue-gate-completion` (Learning freshness STALE)
+- skill: learn
+- outcome: learning.md refreshed through this entry with claims 14-17, one next-run item and one rule
+- delta: small sourced additions; no claim retired, no Goal change
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: derivation
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Scope
+
+Read the eight entries after `learn-record-isolation-state-boundary` against the
+2026-11-29 Goal. Question: do they change what Learning claims about evidence
+tiers and agreement between the gate and graders? Freshness: marker extract
+regenerated this session from 409 entries before reading.
+
+### Arc-claims
+
+Added to `learning.md` as claims 14-17: evidence tiers replace single scalars;
+the recurring defect is several readers judging the same entry differently
+(verifier, writer, audit); a trail check is tested only once it runs on its own
+recording entry; the Goal file carries current direction and the trail carries
+its evolution. Each claim names its source entries and a falsifier.
+
+Reversal density: the arc has one `[!REVERSAL]` (stub-residue-gate-correction)
+across eight entries, and prior realizations are extended rather than
+contradicted. No silence or convergence claim is made.
+
+[!REALIZATION] Single-loop, not double-loop: the recurring gate/consumer
+disagreement traces to implementation structure (three parsers), which Goal bar
+8 already covers; no Goal revision is proposed.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - gate/consumer disagreement in record-isolation, iteration-procedure-audit and stub-residue-gate.
+- *About to declare silence:* not fired - no silence claim made.
+- *Contradicts prior [!REALIZATION]:* not fired - claims 14-17 extend claims 8 and 12.
+- *Operator explicitly asked:* not fired - scheduled automatically by Improve.
+
+**Across-trail macro-Hansei**: see the `[!REALIZATION]` above; the arc reads as one evidence-integrity effort whose next leverage is structural (one shared entry model), not another per-reader check.
+
+Learning freshness: current
+
+Goal need: not triggered

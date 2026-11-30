@@ -1,6 +1,6 @@
 # learning.md - autonomous-agent-skills
 
-_Derived view of the ACS trail through `learn-record-isolation-state-boundary`,
+_Derived view of the ACS trail through `learn-stub-residue-gate`,
 last refreshed 2026-11-30 by Learn. Agent-authored and replaceable; Goal
 remains authoritative._
 
@@ -128,6 +128,35 @@ GPT-6.2 Sol and Gemini 4 Carbon on commit
     convergence on the post-`record-isolation-state-boundary` artifact.
     *(2026-11-30, `learn-record-isolation-state-boundary`.)*
 
+## Evidence-tier arc - 2026-11-30
+
+Sources: `pilot-activation-validity-checkpoint`/`-completion`,
+`iteration-procedure-audit-checkpoint`/`-completion`,
+`acs-delegation-goal-provenance-confirmed`, `stub-residue-gate-checkpoint`/
+`-completion`/`-correction`.
+
+14. **ACS claims now carry evidence tiers, not single scalars.** Pilot results
+    separate functional success, observable activation and treatment validity
+    (0 valid PEA treatments). The historical corpus separates 377 documented
+    runs from procedure records, with 0 independently receipted runs; the 314
+    headline is withdrawn. Falsifiable: a public surface again reports a
+    functional pass or documented run as a valid governed treatment.
+15. **The recurring defect is several readers judging the same entry
+    differently.** `verify.py`, `record.py` and `audit_iterations.py` each parse
+    the trail separately. The stub-residue gate closed one disagreement, but
+    the audit still downgrades any prose mention of TODO (8 entries versus the
+    gate's 6) and grades split checkpoint/completion runs as partial.
+    Falsifiable: those three readers agree on every entry's validity without a
+    shared entry model.
+16. **A trail check is only tested once it runs on the entry that records it.**
+    The new placeholder gate flagged its own completion entry through a
+    wrapped prose line before the pattern was narrowed. Falsifiable: a later
+    trail check passes synthetic tests and the existing trail, then rejects its
+    own recording entry.
+17. **The Goal file carries current direction only.** Its evolution lives in
+    the trail. Falsifiable: a reader cannot reconstruct a Goal change from the
+    trail alone.
+
 ## Mini-orient addendum - 2026-08-19 (one normal entry, one automatic chain)
 
 The operator resolved the Goal's open question about the Active/Passive/Triggered taxonomy: it hides a false distinction for normal use. **Improve is the sole normal entry point.** Intent, Trail, Goal, and Orient are one automatic chain under Improve's orchestration; Goal may schedule Orient after a material direction change. Probe remains a separately invoked entry point only for controlled ARF research.
@@ -197,6 +226,7 @@ From the 2026-05-30 baseline to committed HEAD before the latest repair, the liv
 
 ## What the next runs should test
 
+0. *(2026-11-30, from `stub-residue-gate-completion`, `pilot-activation-validity-completion`)* Put the verifier, `record.py` and the iteration audit on one shared entry model. Then run an activation-qualified pilot on a new protocol revision and a fresh three-family relay on the changed artifact.
 1. Observe an unassisted newcomer and identify the exact words, concepts, or exchanges that block understanding of what happens, why it matters, and where control remains.
 2. Examine representative live runs to determine which skill instructions and orchestration paths change behavior and which merely repeat or contradict a current governing rule.
 3. Measure routine ACM access on a mature target to learn whether bounded Goal, Orientation, and recent Learning prevent full-history cost in practice while preserving relevant evidence.
@@ -214,6 +244,7 @@ From the 2026-05-30 baseline to committed HEAD before the latest repair, the liv
 - Never let routine delegation answer Goal, approve direction change, cross an operator-declared consequential gate, or authorize cognitive-capability reduction.
 - Prefer purpose tests over trigger taxonomies and mechanism examples; apply prior genericity reversals at decision time before adding skill conditions.
 - Preserve append-only Trail history and regenerate derived ACM artifacts after every append.
+- Delete the stub template's conditional sections instead of writing filled text above them, and run `verify.py` after appending the completion and before committing (`stub-residue-gate-completion`, `-correction`, 2026-11-30).
 - Keep downstream `record.py` commands consuming parsed, visibility-filtered entry objects rather than re-slicing raw concatenated trail text, and emit visible Intent/Step 4 narration in chat before or alongside tool calls rather than batching silent tool reads (`record-isolation-state-boundary-completion`, 2026-11-30).
 
 ## Loop-effectiveness notes
