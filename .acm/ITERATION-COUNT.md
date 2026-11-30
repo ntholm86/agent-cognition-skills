@@ -1,10 +1,55 @@
-# Iteration count — verified evidence
+# Historical iteration accounting — evidence status
 
-_Last updated: 2026-08-20_
+_Historical count last updated: 2026-08-20. Scientific evidence audit added:
+2026-11-30._
 
 This document answers: **how many self-targeted iterations did this skills suite go through, and what proves it?**
 
 ---
+
+## Scientific status — 2026-11-30
+
+The frozen August figures answer two weaker questions than the public wording
+sometimes implied:
+
+- **377** was the documented count of self-targeted work events from a
+  291-entry v3 snapshot plus 89 pre-v3 events, after three external-target
+  exclusions.
+- **314** was a later slug-based capability classification over a 294-entry v3
+  snapshot plus the same 89 pre-v3 events. Its full denominator was **380**,
+  not 377. The arithmetic inside the later classification is reproducible,
+  but “314 of 377” is not a denominator-aligned claim.
+
+Neither figure proves that every credited event followed the procedure active
+at that time. Applying an evidence-based, era-aware audit to the 291-entry
+snapshot behind 377 gives:
+
+| Evidence tier | Count |
+|---|---:|
+| Full six-section procedure record | 123 |
+| Partial procedure record | 129 |
+| Insufficient procedure record | 36 |
+| Self-targeted v3 events represented | 288 |
+| Pre-v3 events, separately reconstructed/committed but not procedure-audited | 89 |
+| Independent activation/evidence receipts in the frozen v3 snapshot | 0 |
+
+These are not counts of incorrect code changes. They are limits on the
+stronger claims that can be made about governed self-improvement. No exact
+current number is promoted as “valid Improve iterations” because the retained
+agent-authored trail is testimony, not independent proof of tool activation or
+checkpoint-before-action. Missing external captures remain `unavailable`, not
+`failed` or `not needed`.
+
+The repeatable machine audit is
+`harness/tools/audit_iterations.py`; its current JSON output is
+`.acm/generated/iteration-audit.json`. `verify.py` requires that report to be
+fresh and blocks restoration of the old “314 self-improvement iterations”
+headline while the evidence denominator is not aligned.
+
+**Claim rule from this date:** publish 377 as a historical documented-run
+denominator only. Do not publish 314 as a validated Improve numerator. Any
+future positive procedure or convergence count must be based on explicit,
+fresh, independently captured activation and artifact-bound receipts.
 
 ## Summary
 
@@ -256,4 +301,10 @@ TOTAL self-improvement iterations: 314 (of 377 self-targeted runs)
 
 **Uncertainty:** roughly 16 remaining included slugs are debatable (for example the protocol-limitation naming run and the lineage-citation restoration). A hostile auditor moving all of them to excluded gets about 298; moving none changes nothing. The published number is the conservative middle: classification erred toward exclusion at every judgment call.
 
-**Consequence:** README and pea-website now headline 314 self-improvement iterations, with 377 retained as the trail-run denominator. Future counts of this kind should reuse this section's rule and lists rather than re-deriving them.
+**Historical consequence:** README and pea-website previously headlined 314
+self-improvement iterations, with 377 described as the trail-run denominator.
+The 2026-11-30 audit supersedes that publication claim because the 314
+classification and 377 denominator used different v3 snapshots. The pea
+website remains a downstream claim surface to correct separately. Future
+counts must use the machine audit and aligned evidence denominators rather
+than reusing these lists as proof.

@@ -22359,3 +22359,357 @@ claim, but it would be a separate iteration.
 
 Goal need: not triggered - the existing research and trustworthy-evidence Goal
 already covers this repair and was not changed.
+
+## 2026-11-30 — iteration-procedure-audit-checkpoint
+
+- target: historical self-targeted iteration evidence and public count claims
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version unavailable to this session
+- skill: improve
+- outcome: checkpoint before evidence-grade iteration audit
+- delta: frozen 377/314 claim selected for preservation-aware reclassification
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+The user asks to restore scientific validity after discovering self-targeting
+could be credited without proof that Improve executed its own procedure. Audit
+the 377-event historical corpus and the 314 capability subset without deleting
+history, mark the evidence limits, recompute only supportable claims, and add a
+repeatable verifier so a future count cannot outrun its evidence.
+
+### Examination
+
+Purpose lens: the public claim is about applied self-improvement, not merely
+committed change. Evidence lens: ITERATION-COUNT.md is a slug-based capability
+classification and explicitly defers full procedural audit; it cannot prove
+that each credited run read skills, predicted, checkpointed, verified and
+completed. Scope lens: 377 and 314 are frozen at 2026-08-20 while the current
+trail has 403 entries, so the historical snapshot and current state must stay
+separate. Rejected first read: counting trail headings, which would answer
+record volume rather than procedure evidence.
+
+### Decision
+
+[!DECISION] Build an auditable, era-aware evidence grader for the frozen 377
+denominator. Treat pre-v3 reconstructed history as a separately bounded class,
+grade v3 records by captured procedure elements rather than semantic slugs,
+retain each original event, and withhold an exact “valid Improve iterations”
+claim where independent execution evidence is unavailable. Publish machine
+counts plus per-record reasons, and change README wording from a stronger
+underevidenced headline to the supportable denominator/audit status. This fixes
+claim shape by construction instead of arguing that old prose was convincing.
+
+### Prediction
+
+Prediction: the audit will show that the 377/314 figures are record-volume and
+capability classifications, not all supported by captured full-procedure
+evidence; the current public headline will become conservatively bounded; and
+the repeatable tool will reproduce its own report. This will not relabel old
+code changes as incorrect, cannot recover absent transcripts, and will not make
+reconstructed pre-v3 counts independently verifiable.
+
+### Action
+
+Checkpoint only: no audit implementation has yet changed target files.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+The 314 headline is an interpretation of slugs, not a verified count of runs
+that followed the Improve procedure; a second auditor can reproduce the
+classification but cannot infer absent activation and checkpoint evidence.
+
+**Named blind spot:**
+
+Trail structure can prove only recorded claims and captured markers. Raw
+session evidence outside the repository may strengthen some records, but is not
+available to this audit and therefore remains unavailable, not presumed absent.
+
+**Imagined-reader pushback:**
+
+A skeptic may argue that later Improve contracts cannot judge earlier Kata,
+Kaizen or Hansei eras. The audit therefore uses era-aware categories and
+withholds historical claims where procedure equivalence was not captured,
+rather than applying the 2026-11 template retroactively.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - prior count refreshes explicitly recorded drift, embedded multi-run commits, invalid run 39, and uncertain classifications, but the public single-number shape remained stronger than its evidence.
+- *About to declare silence:* not fired - this is an evidence remediation iteration with no convergence claim.
+- *Contradicts prior [!REALIZATION]:* not fired - it extends the prior principle that record existence and procedure activation are different evidence.
+- *Operator explicitly asked:* FIRED - the operator explicitly requested the broader audit and proper Improve execution.
+
+**Across-trail macro-Hansei**:
+
+The recurring scientific risk is metric compression: a heterogeneous chain
+of reconstructed work, trail entries, repairs, presentation edits, and
+governed runs is collapsed into a scalar whose label suggests stronger
+procedural evidence than the underlying artifacts provide. The repair must
+preserve the chain while replacing the scalar with tiered evidence.
+
+**Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
+
+TODO
+
+### Candidate Next Moves
+
+*(One ranked list of candidate moves visible from this iteration. Operator may pick, redirect, or ignore. Omit if convergence was declared.)*
+
+1. Integrate per-iteration evidence grading into future count refreshes before README publication.
+2. Capture independent session receipts for newly counted Improve runs.
+3. Audit raw historical captures only where the operator explicitly supplies or exposes them.
+
+## 2026-11-30 — iteration-procedure-audit-completion
+
+- completes: iteration-procedure-audit-checkpoint
+- target: historical self-targeted iteration evidence and public count claims
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version unavailable to this session
+- skill: improve
+- outcome: 377 preserved as documented work, stronger 314 procedure claim withdrawn
+- delta: repeatable evidence-tier audit and publication gate added
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+Completed the requested scientific audit of the 377 historical self-targeted
+events and the prior 314 capability-classification numerator, preserving the
+records and separating documented work from independently receipted Improve
+procedure evidence.
+
+### Examination
+
+Read the frozen iteration-count document, active Goal/Learning, trail parser,
+README claim, full v3 trail, and verifier surfaces. The document itself exposed
+three material defects: 377 and 314 used different v3 snapshots (291 versus
+294), the 314 classification was slug-based rather than procedural, and no
+frozen v3 record carried an independent activation/evidence receipt. A
+single-number approach would hide these evidence tiers; a generated machine
+audit can preserve and test them.
+
+### Decision
+
+[!DECISION] Preserve 377 as the historical documented-run denominator, withdraw
+the “314 self-improvement iterations” headline, and add
+`harness/tools/audit_iterations.py` as the authoritative repeatable audit.
+Require full six-section procedure records, checkpoint linkage and an
+independent receipt before counting a run as independently receipted;
+agent-authored full records remain a lower evidence tier. Add verifier and
+unit-test gates so the README cannot silently restore the stronger claim.
+Rejected alternatives: deleting/relabeling old records, assuming old GENBA
+equivalents satisfy the 2026-11 Improve contract, or reducing 314 mechanically
+without first exposing its denominator mismatch.
+
+### Prediction
+
+Predicted the audit would show the historical 314/377 claim was not a
+denominator-aligned procedure count, would separate complete/partial/
+insufficient records, and would not fabricate a valid Improve numerator where
+independent receipts are missing.
+
+### Action
+
+Added the audit tool and JSON evidence output plus focused tests. The exact
+frozen 291-entry v3 snapshot behind 377 contains 288 self-targeted candidates:
+123 full-procedure records, 129 partial records, 36 insufficient records, one
+checkpoint-link hint, and zero independent activation/evidence receipts. The
+89 pre-v3 events remain a separate bulk/reconstructed or commit-backed class
+that cannot be honestly graded by the later contract from this repository
+alone. The 314 capability classification used 294 v3 entries, giving a
+380-event denominator after the same 3 exclusions plus 89 pre-v3 events; it is
+internally arithmetic but is not “314 of 377.”
+
+README, ITERATION-COUNT.md and CHANGELOG now bound the claim; `verify.py`
+requires a fresh generated audit and rejects the old headline. Tests: 2 audit
+tests and 19 verifier tests pass; Python compilation and `git diff --check`
+pass. Final repository verification follows after regenerating derived views.
+The prediction held: the audit exposed evidence tiers and denominator
+misalignment, and no absent independent receipt was invented.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+The repository still contains 377 historical documented work events, but it
+does not contain enough retained independent evidence to publish an exact
+“procedurally valid Improve iterations” numerator for that corpus.
+
+**Named blind spot:**
+
+Raw external session transcripts may exist outside the repository and could
+raise the independently receipted count for some events. None were available
+to this audit, so that potential remains unavailable evidence rather than a
+presumed failure.
+
+**Imagined-reader pushback:**
+
+A reviewer may argue that an agent-authored trail plus committed diff and
+verifier is sufficient for historical procedure evidence. The repository can
+retain that weaker positive tier; the stronger scientific claim is withheld
+because the own procedure now distinguishes testimony from independent
+capture, especially after the discovery-versus-activation pilot failure.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - earlier count refreshes already named drift, invalid runs and uncertain exclusions; scalar publication compressed those limitations.
+- *About to declare silence:* not fired - historical external capture and the current three-family relay remain uncompleted.
+- *Contradicts prior [!REALIZATION]:* not fired - the result reinforces that record existence, capability change and execution fidelity are separate evidence.
+- *Operator explicitly asked:* FIRED - the operator explicitly asked for the full audit and proper Improve procedure.
+
+**Across-trail macro-Hansei**:
+
+[!REALIZATION] Self-targeting research can preserve useful implementation
+history while admitting that procedural validity is a separate variable. A
+credible count must therefore publish evidence tiers and denominator identity,
+not only the most flattering scalar.
+
+**Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
+
+TODO
+
+### Candidate Next Moves
+
+*(One ranked list of candidate moves visible from this iteration. Operator may pick, redirect, or ignore. Omit if convergence was declared.)*
+
+1. Audit any operator-supplied raw session captures against the 165 partial/insufficient v3 records and raise only receipts actually found.
+2. For all future counted iterations, require the verifier's independent-receipt and checkpoint fields before inclusion.
+3. Correct the separate pea-website/publication surface using the repository's bounded 377 documented-run wording.
+
+Learning freshness: STALE — this audit materially changes the evidence
+interpretation and warrants a Learn refresh before further public counting,
+but no Learning rewrite was used to authorize this iteration.
+
+Goal need: not triggered - the Goal's existing research-integrity and
+observable-autonomy bars require this repair; the Goal itself was not changed.
+
+## 2026-11-30 — acs-delegation-goal-provenance-confirmed
+
+- target: ACS operator-held Goal delegation provenance
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version unavailable to this session
+- skill: goal
+- outcome: current ACS Goal confirmed and cleaned of obsolete framework history
+- delta: current 2026-11-29 mandate retained; retired-name and migration bloat removed
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+The user clarified the exact concern after the session audit: the ACS Goal
+was already settled on 2026-11-29, but its stale reconciliation date made it
+look old. The current file should now read as a clean framework in current ACS
+terminology, while the audit trail retains all historical evolution and
+backward-compatibility evidence.
+
+### Examination
+
+Read the prior saved session, EAOM risk delegation, corrected completion,
+commit `a9d2db7`, confirmation commit `a76b12e`, and the ACS Goal/trail.
+Evidence: `a9d2db7` persisted bar 8 before Improve evaluation began; `a76b12e`
+recorded the operator's `confirm` and refreshed Learning. The Goal was current,
+but its heading remained 2026-08-16 and the file retained a long migration
+history using retired names.
+
+### Decision
+
+[!DECISION] Preserve the complete confirmed 2026-11-29 technical mandate and
+bar 8, update the reconciliation label to 2026-11-29, and remove retired skill
+names, migration explanations, and the duplicated Goal-history body from
+`goal.md`. Keep one pointer to the append-only trail as the provenance store.
+Reject rewriting the Goal's active authority, Human gate, priorities, or
+quality bars, because this request changes presentation and terminology, not
+direction.
+
+### Prediction
+
+Prediction: a cold reader will see the settled 2026-11-29 Goal and only current
+framework names, while no principle, owner boundary, authority gate, quality
+bar, or convergence rule changes. Historical Goal evolution will remain
+reconstructable from the unchanged audit trail.
+
+### Action
+
+The operator confirmed the complete cleanup meaning through the Goal process.
+Updated `.acm/goal.md` to reconcile on 2026-11-29, retain the active mandate
+and bar 8, and replace the historical layer with a trail-provenance pointer.
+Removed all retired-name and migration references from the Goal. The current
+Human gate remains unchanged. The prediction held on textual comparison;
+repository verification follows.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+The current Goal had the right 2026-11-29 semantics; its old reconciliation
+label and embedded migration archive caused the false appearance of staleness.
+
+**Named blind spot:**
+
+This run verified the saved session, commits, active Goal and trail. It did not
+reclassify technical implementation as risk closure or infer a new convergence
+lease.
+
+**Imagined-reader pushback:**
+
+A reviewer may prefer keeping history in the Goal for one-file reading. Here
+the operator explicitly chose a clean current mandate; the append-only trail
+remains the authoritative place to reconstruct its evolution.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - earlier private and component records repeatedly distinguished delegation, confirmation, implementation and closure, but the active Goal source was not visible enough.
+- *About to declare silence:* not fired - this is a corrected Goal provenance record, not a convergence claim.
+- *Contradicts prior [!REALIZATION]:* not fired - it reinforces the distinction between delegation and solved risk.
+- *Operator explicitly asked:* FIRED - the operator asked why the delegated Goal appeared old.
+
+**Across-trail macro-Hansei**:
+
+[!REALIZATION] A current Goal can be semantically correct yet appear stale when
+its reconciliation label and embedded compatibility history lag the active
+mandate. Current files should carry the live direction and names; the trail
+should carry evolution.
+
+### Candidate Next Moves
+
+1. Re-run the full verifier after regenerating derived marker views.
+2. Verify the ACS public README and Learning continue to describe bar 8 as delegated, not solved.
+3. Leave any further ownership changes to a new operator-confirmed Goal run.
+
+Learning freshness: not yet needed - this cleanup preserves the confirmed
+2026-11-29 direction and changes no Goal meaning.
+
+Goal need: completed through explicit operator confirmation in this session.

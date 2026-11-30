@@ -1,0 +1,59 @@
+{
+  "source": ".acm/audit-trail.md",
+  "parsed_entries": 406,
+  "claims": {
+    "documented_self_targeted_runs_2026_08_20": 377,
+    "previously_slug_classified_self_improvement": 314,
+    "pre_v3_self_targeted_events": 89,
+    "v3_entries_used_for_377_arithmetic": 291,
+    "v3_entries_used_for_previous_314_arithmetic": 294,
+    "capability_classification_denominator": 380,
+    "arithmetic_consistency": true,
+    "claim_denominators_aligned": false
+  },
+  "v3_snapshot_for_377": {
+    "entries": 291,
+    "external_primary": 3,
+    "self_targeted_candidates": 288,
+    "record_quality": {
+      "partial-procedure-record": 129,
+      "insufficient-procedure-record": 36,
+      "full-procedure-record": 123
+    },
+    "full_procedure_records_with_todo": 3,
+    "checkpoint_link_evidence": 1,
+    "independent_receipt_evidence": 0,
+    "independently_receipted_full_procedure_runs": 0,
+    "procedure_gap_count": 288
+  },
+  "v3_snapshot_for_314": {
+    "entries": 294,
+    "external_primary": 3,
+    "self_targeted_candidates": 291,
+    "record_quality": {
+      "partial-procedure-record": 129,
+      "insufficient-procedure-record": 36,
+      "full-procedure-record": 126
+    },
+    "full_procedure_records_with_todo": 3,
+    "checkpoint_link_evidence": 1,
+    "independent_receipt_evidence": 0,
+    "independently_receipted_full_procedure_runs": 0,
+    "procedure_gap_count": 291
+  },
+  "current_trail": {
+    "entries": 406,
+    "external_primary": 3,
+    "self_targeted_candidates": 403,
+    "record_quality": {
+      "partial-procedure-record": 169,
+      "insufficient-procedure-record": 72,
+      "full-procedure-record": 162
+    },
+    "full_procedure_records_with_todo": 8,
+    "checkpoint_link_evidence": 25,
+    "independent_receipt_evidence": 0,
+    "independently_receipted_full_procedure_runs": 0,
+    "procedure_gap_count": 403
+  }
+}

@@ -4,19 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 362 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-05 — astra-reversal-cues-advisory
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A passing integrity check and a truthful account are different claims. Keeping semantic candidates visible while reserving automatic rejection for structural failures makes this distinction explicit, but moves responsibility for unresolved cue matches to review. The testable engineering result is preserved warning visibility and structural blocking; reliable follow-through on warnings remains unproven.
-
-## 2026-09-05 — astra-reversal-cues-advisory
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] With specific operator approval, replaced the existing policy that an unmarked lexical cue automatically blocks a commit. The requirement to mark genuine changes of decision is unchanged. This reverses an enforcement policy, not any historical record or requirement for honest evidence.
-
-## 2026-09-05 — astra-post-advisory-bounded-silence
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The authority to change an artifact and the responsibility to judge it are separate. A silence finding belongs to the evaluator and must be bounded by evidence; asking the operator to choose that finding would weaken the independent judgment the suite is seeking. This same-session finding ends the current evaluator's work within its bar without serving as an independent vote on its own changes.
+Showing the most recent 60 markers. 365 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-05 — astra-post-advisory-bounded-silence
 
@@ -246,6 +234,18 @@ Showing the most recent 60 markers. 362 older marker(s) are in `trail-markers-ar
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Every CLI reader, writer, and checker in ACS (`record.py summary`, `index`, `markers`, `new --body-file`, `memory_check.py`, and `verify.classify_memory_candidate`) now consumes one isolated per-entry representation where excluded records cannot leak into stdout or summary counts and blank or duplicate state headers fail closed; a fresh evaluator testing `record.py` and `memory_check.py` on malformed or hostile single-file and multi-entry inputs will find no remaining path that emits trusted or unredacted output from an excluded or receiptless record.
 
+## 2026-11-30 — pilot-activation-validity-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Scientific validity is restored incrementally: preserve negative evidence, separate treatment delivery from task performance, and require a newly versioned protocol for positive claims. Editing the report without changing the evidence shape leaves the same misinterpretation available to the next consumer.
+
+## 2026-11-30 — iteration-procedure-audit-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Self-targeting research can preserve useful implementation history while admitting that procedural validity is a separate variable. A credible count must therefore publish evidence tiers and denominator identity, not only the most flattering scalar.
+
+## 2026-11-30 — acs-delegation-goal-provenance-confirmed
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A current Goal can be semantically correct yet appear stale when its reconciliation label and embedded compatibility history lag the active mandate. Current files should carry the live direction and names; the trail should carry evolution.
+
 ---
 
-**60 markers — 41 realisations, 19 reversals**
+**60 markers — 42 realisations, 18 reversals**

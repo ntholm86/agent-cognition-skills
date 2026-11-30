@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **Self-improvement counts are now bounded by procedure evidence.** The
+  historical 377 documented-run count is preserved, while the prior 314
+  self-improvement numerator is withdrawn as an executable Improve-procedure
+  claim because it used a 294-entry snapshot while 377 used 291 entries. A new
+  zero-dependency audit classifies full, partial and insufficient procedure
+  records, preserves 89 reconstructed/unassessed pre-v3 events, and reports
+  independently receipted full-procedure runs separately. `verify.py` now
+  requires a fresh machine report and blocks restoration of the old README
+  headline without aligned evidence.
+- **Pilot evidence cannot mistake a functional pass for PEA activation.** The
+  accountable-agent runner, collector, protocol and result now keep functional
+  status, observable treatment activation and final validity separate.
+  Discovery-only or test-only PEA attempts become `invalid-treatment`, while
+  the historical four-session comparison remains zero valid PEA treatments and
+  an inconclusive comparison. The implementation adds focused controls for
+  missing activation, five local skill reads, explicit Improve invocation and
+  nonempty trail production.
 - **Shared-memory cognition is explicit across ACS.** `record.py` now
   distinguishes local create, local replay and legacy evidence from a shared
   acceptance receipt, and new records carry explicit ACM 0.10 policy,

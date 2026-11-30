@@ -41,12 +41,16 @@ Checks:
     `goal/SKILL.md` each carry the ACM §4 Memory Repository and Scopes paragraph with
     the identical reference to Record's single definition of memory resolution
     and the governing chain — catches a copy drifting into its own rule.
+17. Public iteration claims are bounded by a fresh machine audit and cannot
+    restore the invalidated “314 self-improvement iterations” headline without
+    a denominator-aligned evidence result.
 
 Exit code: 0 if all blocking checks pass (review warnings may remain), 1 otherwise.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -887,6 +891,46 @@ def check_learning_source_freshness() -> list[str]:
     return failures
 
 
+def check_iteration_claim_integrity() -> list[str]:
+    """Keep public iteration claims within the evidence audit's actual scope."""
+    failures: list[str] = []
+    if SCOPE is None:
+        return failures
+    audit_path = SCOPE / "generated" / "iteration-audit.json"
+    if not audit_path.is_file():
+        return [
+            "missing generated iteration evidence audit — run: "
+            "python harness/tools/audit_iterations.py --write .acm/generated/iteration-audit.json"
+        ]
+    try:
+        stored = json.loads(audit_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"unreadable iteration evidence audit: {exc}"]
+
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "iteration_audit", ROOT / "harness" / "tools" / "audit_iterations.py"
+    )
+    if spec is None or spec.loader is None:
+        return ["cannot load harness/tools/audit_iterations.py"]
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    entries = module.parse_entries((SCOPE / "audit-trail.md").read_text(encoding="utf-8-sig"))
+    expected = module.summarize(entries)
+    if stored != expected:
+        failures.append(
+            "iteration evidence audit is stale — run: "
+            "python harness/tools/audit_iterations.py --write .acm/generated/iteration-audit.json"
+        )
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "314 self-improvement iterations" in readme or "**314 runs improved" in readme:
+        failures.append(
+            "README restores the historical 314 self-improvement claim; "
+            "the evidence audit requires an evidence-bounded label"
+        )
+    return failures
+
+
 def learning_source_lag() -> str | None:
     position = _learning_source_position()
     if position is None or position[0] is None or position[1] == position[2]:
@@ -985,6 +1029,7 @@ def main() -> int:
     reversal_warnings = check_reversal_honesty_gate()
     all_failures.extend(check_derived_artifact_freshness())
     all_failures.extend(check_learning_source_freshness())
+    all_failures.extend(check_iteration_claim_integrity())
     all_failures.extend(check_citation_version())
 
     lag = learning_source_lag()

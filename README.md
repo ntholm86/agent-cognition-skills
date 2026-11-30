@@ -80,9 +80,19 @@ After many locally sensible runs, the overall arc can still drift. When triggere
 
 Intent and Record operate automatically around the work. Goal and Learn activate automatically when their evidence-based triggers fire. Probe sits outside normal operation as optional ARF research instrumentation.
 
-## The Suite Improved Itself — [314 self-improvement iterations](./.acm/ITERATION-COUNT.md)
+## The Suite Has 377 Documented Self-Targeted Runs
 
-**314 runs improved the suite itself** — its skills, reasoning, memory, or architecture — out of **377 self-targeted runs** in the public trail; the rest were consistency, evidence, and onboarding work, recorded the same way. The earliest 30 rely on bulk or reconstructed provenance; runs 31 onward have per-run GENBA or audit-trail records preserved in git, though one commit can contain multiple runs. The full provenance breakdown — including git SHAs, verification commands, the classification rule behind the 314, and an honest account of what is independently verifiable — is in [ITERATION-COUNT.md](./.acm/ITERATION-COUNT.md).
+The public record contains a historical claim of **377 documented
+self-targeted runs**. The earlier “314 self-improvement” subset is now
+**historical classification evidence only, not a validated Improve-procedure
+count**: it used a later 294-entry v3 snapshot while 377 used 291 entries, and
+the retained records do not independently prove activation, checkpoint,
+verification and completion for every run. The machine audit reports 123
+full-procedure v3 records, 129 partial records, 36 insufficient records and
+89 unassessed pre-v3 events for the frozen 377 corpus. These are evidence
+tiers, not a replacement for failed or missing independent capture. See
+[ITERATION-COUNT.md](./.acm/ITERATION-COUNT.md) and the generated audit for the
+reproducible breakdown.
 
 Three independent evaluator families historically reached silence on the much
 smaller `v3.1.0` baseline on 2026-04-24. That pre-contract, pre-current-Goal
@@ -94,7 +104,10 @@ family-diverse evaluators are silent on the unchanged current artifact.
 >
 > — Jie Huang et al., [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798) (ICLR 2024)
 
-If the loop can't improve itself, the claim that it improves anything else is empty. It can.
+If the loop cannot audit its own procedure, a count of useful changes is not
+proof of governed self-improvement. The retained trail demonstrates substantial
+iterative work; procedure-valid and convergence claims remain bounded by the
+evidence audit.
 
 ## Confidential Professional Field Evidence
 

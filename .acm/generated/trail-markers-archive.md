@@ -1452,6 +1452,18 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The validation plan initially relied on the separate semantic reader to establish contract consistency. After the reader added unsupported recovery advice and misstated the write/approval sequence, rejected its unqualified assurance and narrowed the accepted result to the five authority classifications, checked against the actual write gate. This is a reversal of reliance on the reader's broad assessment, not an artifact rollback. The verifier also matched the word "reverted" inside the earlier explicit statement that no revert occurred; that lexical match is not evidence of another reversal.
 
+## 2026-09-05 — astra-reversal-cues-advisory
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A passing integrity check and a truthful account are different claims. Keeping semantic candidates visible while reserving automatic rejection for structural failures makes this distinction explicit, but moves responsibility for unresolved cue matches to review. The testable engineering result is preserved warning visibility and structural blocking; reliable follow-through on warnings remains unproven.
+
+## 2026-09-05 — astra-reversal-cues-advisory
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] With specific operator approval, replaced the existing policy that an unmarked lexical cue automatically blocks a commit. The requirement to mark genuine changes of decision is unchanged. This reverses an enforcement policy, not any historical record or requirement for honest evidence.
+
+## 2026-09-05 — astra-post-advisory-bounded-silence
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The authority to change an artifact and the responsibility to judge it are separate. A silence finding belongs to the evaluator and must be bounded by evidence; asking the operator to choose that finding would weaken the independent judgment the suite is seeking. This same-session finding ends the current evaluator's work within its bar without serving as an independent vote on its own changes.
+
 ---
 
-**362 markers — 318 realisations, 44 reversals**
+**365 markers — 320 realisations, 45 reversals**
