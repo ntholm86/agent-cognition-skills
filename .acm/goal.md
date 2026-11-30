@@ -97,6 +97,20 @@ Integration with a particular autonomous harness remains a horizon rather than t
    Delegation does not prove platform conformance: company policy, acceptance,
    and execution services remain external dependencies.
 
+9. **Governing skill provenance.** *(Delegated from EAOM pre-adoption risk
+   LF-12; operator confirmed on 2026-11-30.)*
+   Skills are the one input the agent deliberately follows as instruction, so
+   which instructions govern a run is part of its authority. Anyone reviewing
+   a run can tell which skill instructions governed it, and skill instructions
+   the operator has not approved never silently govern work. A slight learning
+   curve for the user is acceptable where it serves this. The route is the
+   owner's to choose.
+
+   Proof: a reviewer can identify, from a past run's evidence, the skill
+   instructions that governed it; and skill instructions that changed since
+   approval, or are unknown, are made visible before they can govern work, in
+   a repeatable test.
+
 ### Open questions
 
 - Which limitation currently places the strongest ceiling on the engine's ability to reason about any target, without restricting discovery to examples already named?

@@ -24108,3 +24108,59 @@ incorporates the completed change.
 
 Goal need: not triggered — the existing Goal already prioritizes the research
 and keeps pilot execution separately authorized.
+
+## 2026-11-30 — goal-skill-provenance
+
+- record: 20261130T123012Z-goal-skill-provenance
+- format: legacy-iteration
+- time: 2026-11-30T12:30:12Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 6f3f506
+- target: .acm/goal.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: Goal scheduled by Improve in the EAOM Risk and Improvement Loop
+- authority: operator confirmed the complete durable text in this session
+- skill: goal
+- outcome: quality bar 9 "Governing skill provenance" added (EAOM LF-12), shared with the Work Goal
+- delta: one quality bar added; no other Goal text changed
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: current operator exchange
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Trigger
+
+The EAOM Risk and Improvement Loop found that installers copy skills from a
+local checkout and nothing records which text governed a run; no owner held
+the risk. The operator rejected a route-shaped proposal ("you need to trigger
+the goal skill so we dont describe the route").
+
+### Questions and answers
+
+1. Outcome: "Anyone reviewing a run can tell which skill instructions governed
+   it, and skill instructions the operator has not approved never silently
+   govern work?" **Yes.**
+2. Must the safeguard add no friction for first-time users? **No**: "its fine
+   if there is a slight learning curve".
+3. ACS, Work or both? **Both.**
+
+### Durable meaning
+
+[!DECISION] Quality bar 9 states the outcome and proof bar; the route is
+ACS's to choose. Rejected: install-time hashing or pinning written into the
+Goal; the inference that the safeguard must be frictionless.
+
+Still open: how ACS meets it; whether tools and MCP servers need the same.
+
+Learning freshness: STALE after this material Goal addition; a sourced item
+was added to .acm/learning.md.
+Goal need: completed through operator confirmation. Committing goal.md is left
+to the operator.

@@ -15,6 +15,20 @@ and the operator confirmation of the complete durable synthesis.
 - Next: verify the behavior with a poisoned-memory scenario before expanding
   implementation scope.
 
+## Skill provenance Goal addition - 2026-11-30
+
+Source: `.acm/audit-trail.md` entry `20261130T123012Z-goal-skill-provenance`
+(Goal run scheduled by the EAOM Risk and Improvement Loop, LF-12).
+
+- Quality bar 9 is new and has no evidence yet. Current installers copy from
+  a local checkout and record nothing about the installed text, so today no
+  run can show which skill instructions governed it. Falsifiable: an existing
+  run's evidence already identifies its governing skill text.
+- The operator accepted a slight learning curve for this outcome; integrity
+  outranks zero-friction install here. The route is ACS's to choose.
+- Next: decide the smallest route that makes governing instructions visible
+  and changed instructions detectable, then prove it in a repeatable test.
+
 _Last updated: 2026-08-19 (mini-orient: one-normal-entry operating-model clarification)_
 
 ## Shared-memory cognition Goal correction - 2026-11-29
