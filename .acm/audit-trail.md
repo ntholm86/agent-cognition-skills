@@ -24537,3 +24537,57 @@ Prediction A: the 192 heading failures disappear; other failure classes are
 unchanged; tests pass. Prediction B: from a non-repository directory,
 'record.py --scope earned-autonomy-operating-model new --body-file' creates
 a complete record in that task scope.
+## 2026-11-30 — headingless-record-files-completion
+
+- record: 20261130T161317Z-headingless-record-files-completion
+- format: legacy-iteration
+- time: 2026-11-30T16.13.18Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 1cce15c
+- target: harness/tools/record.py, harness/tools/memory_check.py, record/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- skills: 613db7228283 unchanged
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md
+- authority: operator chose "relax for one-record files" and asked for memory-wide task scopes (2026-11-30)
+- skill: improve
+- outcome: headingless record files read as one entry; record.py resolves memory-wide work
+- delta: record_file_text; memory_check uses it; resolve_memory_wide and --memory; 4 tests (1 rewritten); record/SKILL.md 3.11.0 then 3.12.0; CHANGELOG
+- completes: headingless-record-files-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Validation
+
+- test_record and test_memory_check: 55 OK (1 skipped).
+- acm-personal with --history: failures 266 to 74; the EAOM task scope has
+  none (192 heading failures gone, 3 R-05 failures acknowledged by an
+  operator override record). Warnings rose to 567 because the 192 records
+  are now parsed and show their attribution and state gaps.
+- From C:\git with two registered memories: 'resolve' is ambiguous (exit 3);
+  with --memory acm-personal and --scope earned-autonomy-operating-model it
+  resolves the EAOM task folder.
+
+### Prediction comparison
+
+Held, with two surprises. [!REVERSAL] EAOM records use '## Section' for
+their sections, so supplying the heading alone made them read as several
+entries; a file without its own heading now also has its level-2 headings
+read as sections. An existing test asserted the old strict rule (a
+headingless file raises); it now asserts the isolation it protected.
+[!REVERSAL] The new resolution tests first ran inside this repository's
+tree, which made the 'plain' folder part of a git repository; they now use
+a folder under the system temp path.
+
+[!REALIZATION] With two registered memories (personal and work),
+memory-wide work must name its memory; the tool's refusal to guess
+enforces the memory-wide goal's separation of personal and work memory.

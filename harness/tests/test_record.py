@@ -62,6 +62,11 @@ class MemoryFixture(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8",
         )
 
+    def outside_repository(self):
+        outside = tempfile.TemporaryDirectory(prefix="record-wide-")
+        self.addCleanup(outside.cleanup)
+        return Path(outside.name)
+
     def assert_resolves(self, cwd, scope):
         result = self.run_record(cwd, "resolve")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -69,6 +74,39 @@ class MemoryFixture(unittest.TestCase):
 
 
 class ResolutionTests(MemoryFixture):
+    def test_work_outside_a_repository_uses_the_memory_wide_scope(self):
+        memory = self.memory_repo("memory", {})
+        self.register(memory)
+        plain = self.outside_repository()
+        self.assert_resolves(plain, memory)
+        task = memory / "tasks" / "eaom"
+        task.mkdir(parents=True)
+        result = self.run_record(plain, "--scope", "eaom", "resolve")
+        self.assertEqual(Path(result.stdout.strip()).resolve(), task.resolve(), result.stderr)
+        body = self.base / "body.md"
+        body.write_text("- target: t\n\n### Decision\n\n[!DECISION] x\n", encoding="utf-8")
+        made = self.run_record(plain, "--scope", "eaom", "new", "--slug", "wide", "--body-file", str(body))
+        self.assertEqual(made.returncode, 1, made.stdout)  # a finished body still needs its heading
+        body.write_text("## 2026-11-30 \u2014 wide\n\n- target: t\n\n### Decision\n\n[!DECISION] x\n", encoding="utf-8")
+        made = self.run_record(plain, "--scope", "eaom", "new", "--slug", "wide", "--body-file", str(body))
+        self.assertEqual(made.returncode, 0, made.stderr)
+        [written] = list((task / "records").glob("*-wide.md"))
+        text = written.read_text(encoding="utf-8")
+        self.assertIn("- repository: none (memory-wide)\n", text)
+        self.assertIn("- scope: tasks/eaom\n", text)
+        self.assertIn("- sensitivity-or-data-class: unresolved\n", text)
+
+    def test_memory_wide_work_needs_one_named_memory_and_never_takes_an_unbound_repository(self):
+        first = self.memory_repo("first", {})
+        second = self.memory_repo("second", {})
+        self.register(first, second)
+        plain = self.outside_repository()
+        self.assertEqual(self.run_record(plain, "resolve").returncode, 3)
+        named = self.run_record(plain, "--memory", str(second), "resolve")
+        self.assertEqual(Path(named.stdout.strip()).resolve(), second.resolve(), named.stderr)
+        work, _ = self.work_repo("unbound-work")
+        self.register(first)
+        self.assertEqual(self.run_record(work, "resolve").returncode, 2)
     def test_a_clone_that_shares_the_root_commit_but_not_the_locator_is_ambiguous(self):
         work, root = self.work_repo("work")
         memory = self.memory_repo("memory", {"work": root})

@@ -6,7 +6,8 @@ Replaces the kiroku-*.ps1 family from v2. Pure-Python, zero dependencies.
 The scope is resolved as record/SKILL.md "Where memory lives" defines: the work
 repository (cwd or $RECORD_ROOT) is bound by its git root commits to exactly one
 `repositories/<id>/repository.json` in the memory repositories listed in
-~/.acm/memories ($ACM_MEMORIES_FILE overrides the registry path). A bound scope
+~/.acm/memories ($ACM_MEMORIES_FILE overrides the registry path). Work outside any git repository uses
+the memory-wide scope of the one registered memory, or of the one named with --memory. A bound scope
 uses create-only records in `records/`. An unbound repository that already has an
 in-repo `.acm/` is legacy memory and keeps its single `audit-trail.md`.
 
@@ -192,6 +193,47 @@ def resolve_binding(root: Path) -> Resolution:
     return matches[0]
 
 
+def _registered_memories() -> list[Path] | Resolution:
+    registry = _registry_path()
+    if not registry.exists():
+        return Resolution("unbound", f"no memory registry at {registry}")
+    try:
+        entries = registry.read_text(encoding="utf-8-sig").splitlines()
+    except (OSError, UnicodeDecodeError) as exc:
+        return Resolution("unavailable", f"memory registry {registry} is unreadable: {exc}")
+    found: list[Path] = []
+    for raw in entries:
+        entry = raw.strip()
+        if not entry or entry.startswith("#"):
+            continue
+        memory = Path(entry).expanduser()
+        if not memory.is_absolute() or not (memory / ".acm-root").is_file():
+            return Resolution("unavailable", f"registered memory repository {entry} is not an absolute path with .acm-root")
+        if memory.resolve() not in {m.resolve() for m in found}:
+            found.append(memory)
+    return found
+
+
+def resolve_memory_wide(named: str | None) -> Resolution:
+    """Work not tied to a repository uses the memory-wide scope of the one registered memory, or of the one named."""
+    memories = _registered_memories()
+    if isinstance(memories, Resolution):
+        return memories
+    if named:
+        wanted = Path(named).expanduser().resolve()
+        chosen = [m for m in memories if m.resolve() == wanted]
+        if not chosen:
+            return Resolution("unavailable", f"--memory {named} is not a memory listed in {_registry_path()}")
+    elif len(memories) == 1:
+        chosen = memories
+    elif not memories:
+        return Resolution("unbound", f"no memory repository is listed in {_registry_path()}")
+    else:
+        return Resolution("ambiguous", f"{len(memories)} memories are registered; name one with --memory for memory-wide work")
+    memory = chosen[0]
+    return Resolution("bound", f"memory-wide scope of {memory}", memory, memory, "none (memory-wide)", "")
+
+
 class Target(NamedTuple):
     acm: Path  # the active scope directory
     records: bool  # True: create-only records/ records; False: legacy single file
@@ -207,7 +249,7 @@ def _escape_component(name: str) -> str:
     return "_" + name if name.lower() in _RESERVED or name.lower().endswith(".md") or name.startswith("_") else name
 
 
-def _select_target(task: str | None, code_path: str | None = None) -> tuple[Target | None, Resolution]:
+def _select_target(task: str | None, code_path: str | None = None, memory: str | None = None) -> tuple[Target | None, Resolution]:
     if task and (task in {".", ".."} or re.search(r"[\\/:]", task)):
         return None, Resolution("unavailable", f"invalid task scope name: {task!r}")
     parts = [p for p in re.split(r"[\\/]", code_path or "") if p]
@@ -226,6 +268,17 @@ def _select_target(task: str | None, code_path: str | None = None) -> tuple[Targ
     if res.status == "unbound" and (ROOT / ".acm").is_dir():
         acm = ROOT / ".acm" / task if task else ROOT / ".acm"
         return Target(acm, False, res, task), res
+    if res.status == "unbound" and not _root_commits(ROOT):
+        if parts:
+            return None, Resolution("unavailable", "path scopes belong to a repository; memory-wide work has none")
+        wide = resolve_memory_wide(memory)
+        if wide.status != "bound":
+            return None, wide
+        assert wide.scope is not None and wide.memory is not None
+        acm = wide.scope / "tasks" / task if task else wide.scope
+        if not acm.resolve().is_relative_to(wide.memory.resolve()):
+            return None, Resolution("unavailable", f"scope {acm} resolves outside its memory repository {wide.memory}")
+        return Target(acm, True, wide, task), wide
     return None, res
 
 
@@ -317,7 +370,7 @@ RECORD_HEADER = """\
 - format: 1
 - time: {time}
 - scope: {scope}
-- repository: {repo_id} @ {root_commit}
+- repository: {repository}
 - target: {target}
 - operator: TODO
 - agent: TODO (model family and version as the host exposes or the operator states; "unknown" if neither, never invented)
@@ -648,17 +701,19 @@ def _new_record(args: argparse.Namespace) -> int:
         print(f"ERROR: {TARGET.acm / 'records'} resolves outside its memory repository {res.memory}; nothing was written", file=sys.stderr)
         return 1
 
+    repository = f"{res.repo_id} @ {res.root_commit}" if res.root_commit else res.repo_id
+
     def render(record_id: str) -> str:
         if body is not None:
             return _with_machine_fields(body, {
                 "record": record_id, "format": "1", "time": now.isoformat().replace("+00:00", "Z"), "scope": scope,
-                "repository": f"{res.repo_id} @ {res.root_commit}", "mandate": mandate,
+                "repository": repository, "mandate": mandate,
                 "skills": skills_status()[0],
             })
         return RECORD_HEADER.format(
             date=now.date().isoformat(), slug=slug, record_id=record_id,
             time=now.isoformat().replace("+00:00", "Z"), scope=scope,
-            repo_id=res.repo_id, root_commit=res.root_commit, target=args.target or "TODO",
+            repository=repository, target=args.target or "TODO",
             mandate=mandate, skill=args.skill or "improve", skills=skills_status()[0],
         ) + STUB_BODY
 
@@ -1120,6 +1175,7 @@ def cmd_summary(_args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="record.py", description="Write and read Record records for the resolved memory scope.")
     p.add_argument("--scope", default=None, help="Named task scope (bound: tasks/<scope>/; legacy: .acm/<scope>/). Overrides $ACM_SCOPE.")
+    p.add_argument("--memory", default=None, help="For work not tied to a repository: the registered memory to use when several are listed.")
     p.add_argument("--path", default=None, help="Path scope for a sub-project, relative to the repository (bound only: paths/<path>/). Combines with --scope.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -1163,7 +1219,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "skills":
         return cmd_skills(args)
     global LOG, TARGET
-    TARGET, res = _select_target(args.scope or os.environ.get("ACM_SCOPE"), args.path)
+    TARGET, res = _select_target(args.scope or os.environ.get("ACM_SCOPE"), args.path, args.memory)
     if args.func is None:
         if res.status != "bound" or TARGET is None:
             if TARGET is not None:
