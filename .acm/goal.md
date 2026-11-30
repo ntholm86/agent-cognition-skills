@@ -121,7 +121,7 @@ Integration with a particular autonomous harness remains a horizon rather than t
     Proof: a record whose stated time or position does not match when it was
     written is detected, in a repeatable test.
 
-11. **Governing tool provenance.** *(Delegated from EAOM pre-adoption risk LF-14; operator confirmed on 2026-11-30.)*
+11. **Governing tool provenance.** *(Delegated from EAOM pre-adoption risk LF-15, the host-run counterpart of LF-14; operator confirmed on 2026-11-30.)*
     Tool descriptions are instructions the agent follows, so which tools govern a run is part of its authority. A reviewer can tell which tools, and which tool descriptions, were available to a run, and tool definitions the operator has not approved, or that changed since approval, never silently govern work. Where only the host controls a tool configuration, that part is an external dependency, stated plainly as not met. The route is the owner's to choose.
 
     Proof: the tool definitions available to a run are identifiable from its evidence, and a changed or unapproved definition is refused or made visible before use, in a repeatable test.
