@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A forgotten reinstall is visible.** `record.py skills` now also compares the installed skills with the skills clone it runs from (`--source` to choose another, `none` to skip) and reports `outdated` with the files when the clone holds newer text, so Improve's start-of-run check and each record's `skills` field show that the installed skills lag their source. Readers (`summary`, `index`) now report a policy or retention field a record omits as `missing`, distinct from one it declares `unresolved`, so a writer's omission is visible without trusting the writer (EAOM LF-04, LF-12). `record/SKILL.md` 3.13.0 -> 3.13.1; `improve/SKILL.md` 3.29.0 -> 3.29.1.
+
 - **Check the memory at the start of a run.** `record/SKILL.md` now says to run `memory_check.py --history` on a bound memory once at the start of a run, before relying on its records, and to report the result, as the Work skill already does. The author's private memory had accumulated 266 failures unnoticed. `record/SKILL.md` 3.12.0 -> 3.13.0.
 
 - **`record.py` resolves memory-wide work.** When the working directory is not a git repository and has no legacy `.acm/`, `record.py` uses the memory-wide scope of the one registered memory, or of the memory named with the new `--memory` option; several registered memories without `--memory` are ambiguous (exit 3), and an unbound git repository stays unbound. A task scope inside it works with `--scope`, so memory-wide tasks such as the EAOM task can now write through the helper. `repository` reads `none (memory-wide)`. `record/SKILL.md` 3.11.0 -> 3.12.0.

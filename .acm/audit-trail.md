@@ -24694,3 +24694,47 @@ entries without policy fields read as degraded in summary and index.
 
 Prediction: new tests pass; existing tests pass; on this machine the check
 reports unchanged after reinstall and outdated after a source edit.
+## 2026-11-30 — quick-wins-completion
+
+- record: 20261130T165021Z-quick-wins-completion
+- format: legacy-iteration
+- time: 2026-11-30T16.50.21Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ f146177
+- target: harness/tools/record.py, record/SKILL.md, improve/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bars 8 and 9
+- authority: operator Proceed with routine gates delegated (2026-11-30)
+- skill: improve
+- outcome: stale installs and omitted policy fields are visible without trusting the writer
+- delta: record.py skills compares with the source clone (outdated); degradation reads absent fields as missing; 2 tests; record/SKILL.md 3.13.1; improve/SKILL.md 3.29.1; CHANGELOG
+- completes: quick-wins-checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Validation
+
+- test_record and test_memory_check: 57 OK (1 skipped). Full suite: 122
+  tests; only the 7 known test_hook_installers failures.
+- Real check: after the skill edits and before reinstalling, 'record.py
+  skills' reported outdated for improve and record; after reinstalling it
+  reports unchanged.
+
+### Prediction comparison
+
+Held. [!REVERSAL] The first version shadowed the new parameter with the
+manifest's 'source' string and broke 15 tests; renamed to 'clone'.
+
+[!REALIZATION] Q2 was mostly in place: readers already flagged absent
+policy fields, but as 'unresolved', indistinguishable from an honest
+declaration. The change makes omission ('missing') distinct.

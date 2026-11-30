@@ -584,11 +584,25 @@ def _default_skills_dir() -> Path:
     return Path(os.environ.get("ACS_SKILLS_DIR") or Path.home() / ".copilot" / "skills")
 
 
-def skills_status(directory: Path | None = None) -> tuple[str, list[str]]:
-    """Compare installed skill files with the installer's manifest (EAOM LF-12).
+def _skills_clone() -> Path | None:
+    """The skills clone this helper runs from, when it holds the skills."""
+    clone = Path(__file__).resolve().parents[2]
+    return clone if (clone / "improve" / "SKILL.md").is_file() else None
+
+
+def _sha256(path: Path) -> str | None:
+    try:
+        return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def skills_status(directory: Path | None = None, clone: Path | None = None) -> tuple[str, list[str]]:
+    """Compare installed skill files with the installer's manifest and, when given, with a source clone.
 
     Returns a one-line status for a record's `skills` field and the changed files. A missing or
-    unreadable manifest is `unknown`; a file whose hash differs, or that is missing, is changed.
+    unreadable manifest is `unknown`; a file whose hash differs, or that is missing, is changed. A
+    source file that differs from its installed copy makes the install `outdated`: reinstall (EAOM LF-12).
     """
     folder = directory or _default_skills_dir()
     manifest = folder / SKILLS_MANIFEST
@@ -600,22 +614,25 @@ def skills_status(directory: Path | None = None) -> tuple[str, list[str]]:
     source = str(data.get("source") or "unknown")
     label = source[:12] + (" +uncommitted" if data.get("source_dirty") is True else "")
     changed: list[str] = []
+    outdated: list[str] = []
     for name, expected in sorted(files.items()):
-        path = folder / name
-        try:
-            actual = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
-        except OSError:
+        actual = _sha256(folder / name)
+        if actual is None:
             changed.append(f"{name} (missing)")
             continue
         if actual != str(expected).lower():
             changed.append(name)
-    if changed:
-        return f"{label} changed: {', '.join(changed)}", changed
-    return f"{label} unchanged", []
+        if clone is not None and (clone / name).is_file() and _sha256(clone / name) != actual:
+            outdated.append(name)
+    status = f"{label} changed: {', '.join(changed)}" if changed else f"{label} unchanged"
+    if outdated:
+        status += f"; outdated against {clone}: {', '.join(outdated)} (reinstall)"
+    return status, changed + outdated
 
 
 def cmd_skills(args: argparse.Namespace) -> int:
-    status, changed = skills_status(Path(args.dir) if args.dir else None)
+    source = None if args.source == "none" else Path(args.source) if args.source else _skills_clone()
+    status, _ = skills_status(Path(args.dir) if args.dir else None, source)
     print(f"skills: {status}")
     return 0 if status.endswith(" unchanged") else 1
 
@@ -708,13 +725,13 @@ def _new_record(args: argparse.Namespace) -> int:
             return _with_machine_fields(body, {
                 "record": record_id, "format": "1", "time": now.isoformat().replace("+00:00", "Z"), "scope": scope,
                 "repository": repository, "mandate": mandate,
-                "skills": skills_status()[0],
+                "skills": skills_status(None, _skills_clone())[0],
             })
         return RECORD_HEADER.format(
             date=now.date().isoformat(), slug=slug, record_id=record_id,
             time=now.isoformat().replace("+00:00", "Z"), scope=scope,
             repository=repository, target=args.target or "TODO",
-            mandate=mandate, skill=args.skill or "improve", skills=skills_status()[0],
+            mandate=mandate, skill=args.skill or "improve", skills=skills_status(None, _skills_clone())[0],
         ) + STUB_BODY
 
     try:
@@ -743,7 +760,7 @@ def cmd_new(args: argparse.Namespace) -> int:
         slug=args.slug,
         target=args.target or "TODO",
         skill=args.skill or "improve",
-        skills=skills_status()[0],
+        skills=skills_status(None, _skills_clone())[0],
     ) + STUB_BODY
     if args.body_file:
         print("ERROR: --body-file applies to create-only records; legacy entries are appended as stubs.", file=sys.stderr)
@@ -932,7 +949,7 @@ def _entry_degradation(entry: dict) -> list[str]:
     receipt = states.get("acceptance-receipt", "unknown/unavailable").strip()
     projection = states.get("projection-state", "unknown").strip()
     conflict = states.get("conflict-state", "unknown").strip()
-    retention = states.get("retention-state", "unresolved").strip()
+    retention = states.get("retention-state", "").strip()
     if not submission:
         reasons.append("submission=missing")
     elif submission not in {"accepted", "rejected", "quarantined"}:
@@ -963,7 +980,7 @@ def _entry_degradation(entry: dict) -> list[str]:
         "sensitivity-or-data-class",
         "training-use-policy",
     ):
-        value = states.get(key, "unresolved").strip()
+        value = states.get(key, "").strip()
         if not value or value in {"TODO", "unresolved"} or value.startswith("TODO "):
             reasons.append(f"{key}={value or 'missing'}")
     return list(dict.fromkeys(reasons))
@@ -1191,6 +1208,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_skills = sub.add_parser("skills", help="Report whether the installed skills match the installer's acs-install.json (exit 1 if changed or unknown).")
     p_skills.add_argument("dir", nargs="?", default=None, help="Installed skills folder (default: $ACS_SKILLS_DIR or ~/.copilot/skills).")
+    p_skills.add_argument("--source", default=None, help="Skills clone to compare against (default: the clone this helper runs from; 'none' to skip).")
     p_skills.set_defaults(func=cmd_skills)
 
     p_sum = sub.add_parser("summary", help="Print the most recent entry as a 60-second digest.")

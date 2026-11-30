@@ -353,6 +353,21 @@ class RecordingTests(MemoryFixture):
         self.assertIn("1 runs total — 1 with changes, 0 silence", index.stdout)
         self.assertNotIn("quarantined", index.stdout)
 
+    def test_an_omitted_policy_field_reads_missing_not_unresolved(self):
+        omitted = record._parse_entries(
+            "## 2026-11-30 \u2014 omitted\n\n- submission-state: local-legacy\n- provenance: agent-self-report\n"
+        )[0]
+        reasons = record._entry_degradation(omitted)
+        for key in ("retention", "sensitivity-or-data-class", "training-use-policy"):
+            self.assertIn(f"{key}=missing", reasons)
+        declared = record._parse_entries(
+            "## 2026-11-30 \u2014 declared\n\n- submission-state: local-legacy\n- retention-state: unresolved\n"
+            "- sensitivity-or-data-class: unresolved\n- training-use-policy: unresolved\n"
+        )[0]
+        reasons = record._entry_degradation(declared)
+        self.assertIn("sensitivity-or-data-class=unresolved", reasons)
+        self.assertNotIn("sensitivity-or-data-class=missing", reasons)
+
     def test_blank_and_duplicate_state_headers_fail_closed(self):
         blank = (
             "## 2026-11-30 — blank\n\n"
@@ -667,7 +682,7 @@ class SkillsStatusTests(unittest.TestCase):
         ), encoding="utf-8")
 
     def run_skills(self):
-        return subprocess.run([sys.executable, str(RECORD), "skills", str(self.dir)],
+        return subprocess.run([sys.executable, str(RECORD), "skills", str(self.dir), "--source", "none"],
                               capture_output=True, text=True)
 
     def test_unknown_without_a_manifest(self):
@@ -686,6 +701,21 @@ class SkillsStatusTests(unittest.TestCase):
         self.assertEqual(changed, ["improve/SKILL.md"])
         self.assertIn("changed: improve/SKILL.md", status)
         self.assertEqual(self.run_skills().returncode, 1)
+
+    def test_an_install_older_than_its_source_is_outdated(self):
+        self.write_manifest()
+        source = self.dir / "source"
+        (source / "improve").mkdir(parents=True)
+        (source / "improve" / "SKILL.md").write_text("# improve\n", encoding="utf-8")
+        self.assertEqual(record.skills_status(self.dir, source), ("0123456789ab unchanged", []))
+        (source / "improve" / "SKILL.md").write_text("# improve\nnewer text\n", encoding="utf-8")
+        status, changed = record.skills_status(self.dir, source)
+        self.assertIn("unchanged; outdated against", status)
+        self.assertIn("improve/SKILL.md (reinstall)", status)
+        self.assertEqual(changed, ["improve/SKILL.md"])
+        result = subprocess.run([sys.executable, str(RECORD), "skills", str(self.dir), "--source", str(source)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stdout)
 
 if __name__ == "__main__":
     unittest.main()
