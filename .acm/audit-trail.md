@@ -24395,3 +24395,42 @@ the helper available would test whether the clause is followed.
 hand rather than through the helper, because this trail is legacy and the
 helper's legacy path only appends a TODO stub. The clause therefore bites
 hardest on bound memory, where --body-file completes a finished record.
+## 2026-11-30 — skill-provenance-checkpoint
+
+- record: 20261130T152803Z-skill-provenance-checkpoint
+- format: legacy-iteration
+- time: 2026-11-30T15.28.03Z
+- scope: repo (legacy in-repository memory)
+- repository: agent-cognition-skills @ 6a65da9
+- target: install.ps1, install.sh, harness/tools/record.py, record/SKILL.md, improve/SKILL.md
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- mandate: .acm/goal.md quality bar 9 (EAOM LF-12)
+- authority: operator chose route A1 (2026-11-30)
+- skill: improve
+- outcome: checkpoint
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: none known
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+
+### Decision and prediction
+
+[!DECISION] Installers write acs-install.json (source commit, dirty flag,
+sha256 per installed file); record.py gains a 'skills [dir]' command that
+reports unchanged, changed (with files) or unknown, without memory
+resolution; 'record.py new' fills a 'skills' field from it; Record names the
+field; Improve reports changed or unknown skills before examining.
+
+Prediction: installer tests confirm the manifest matches the installed
+files; new record.py tests show unchanged, changed after an edit, and
+unknown without a manifest; existing tests unchanged (the seven known
+Bash-installer failures on this machine aside). Limit: a host still loads a
+changed skill; the change is made visible, not prevented.
