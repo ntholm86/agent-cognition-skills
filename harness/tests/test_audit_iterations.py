@@ -8,6 +8,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "harness" / "tools" / "audit_iterations.py"
+FULL_RECORD = """## 2026-08-01 - {slug}
+
+- target: skills repo
+- skill: improve
+
+### Interpretation
+text
+### Examination
+text
+### Decision
+text
+### Prediction
+text
+### Action
+text
+### Reflection
+"""
 
 
 class AuditIterationsTests(unittest.TestCase):
@@ -39,6 +56,17 @@ class AuditIterationsTests(unittest.TestCase):
         snapshot = report["current_trail"]
         self.assertEqual(snapshot["full_procedure_records_with_todo"], 0)
         self.assertEqual(snapshot["independently_receipted_full_procedure_runs"], 0)
+
+    def test_prose_mention_of_todo_keeps_full_grade_and_stub_text_does_not(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        import audit_iterations
+        body = (FULL_RECORD + "{extra}\n")
+        prose, stub = audit_iterations.parse_entries(
+            body.format(slug="prose", extra="The verifier rejects bare TODO lines.")
+            + body.format(slug="stub", extra="TODO")
+        )
+        self.assertEqual(prose["record_quality"], "full-procedure-record")
+        self.assertEqual(stub["record_quality"], "partial-procedure-record")
 
     def audit_fixture(self):
         import tempfile

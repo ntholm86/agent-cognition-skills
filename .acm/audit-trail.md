@@ -23015,3 +23015,189 @@ disagreement traces to implementation structure (three parsers), which Goal bar
 Learning freshness: current
 
 Goal need: not triggered
+
+## 2026-11-30 — shared-entry-model-checkpoint
+
+- target: trail readers (verify.py, harness/tools/record.py, harness/tools/audit_iterations.py) and the record stub template
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: operator prompt "please do 1 and 2 ... understand my intent" (explicit approval of the two named next moves from `stub-residue-gate-completion`); operator chose "correct" for the published audit figures in this session
+- skill: improve
+- outcome: checkpoint before unifying entry parsing and placeholder detection
+- delta: one parser and one placeholder definition in record.py, consumed by verify and the audit
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+Do candidate moves 1 and 2 from `stub-residue-gate-completion` under Improve:
+(1) make the verifier, `record.py` and the iteration audit share one entry model
+so they cannot judge the same entry differently; (2) fix the stub template so
+its conditional macro-Hansei placeholder stops surviving into committed
+entries. Scope: repo, legacy `.acm/`. The prompt is explicit approval of these
+two named changes; any change to a published research figure was held for the
+operator, who then chose to correct it.
+
+### Examination
+
+Measured the three parsers on the 410-entry trail. `audit_iterations` and
+`record.py` agree on every boundary. `verify.py` sees 406: it folds four
+non-canonical headings (`acm-scope-stop-conditions-propagated` with a `--`
+separator; three 2026-08-02 `Entry:` headings) into the preceding entry, so its
+checks never examined those four alone. On the shared parser they fail trigger
+checks. Grading: the audit downgrades any entry containing the word TODO; with
+the shared template-placeholder definition, runs 88
+(`update-record-py-and-design-decision`) and 103
+(`improve-verify-trigger-contract`), which have all six sections and mention
+TODO only in prose, become full. The frozen 377 snapshot moves from 123 full /
+129 partial to 125 / 127; the 314 snapshot from 126 to 128 full; 377, 89, 36
+and zero independent receipts are unchanged. The stub template has a single
+conditional macro-Hansei placeholder, not a duplicate.
+
+[!REVERSAL] `stub-residue-gate-completion` candidate move 2 said the template
+carries a "duplicated conditional macro-Hansei placeholder". It does not; the
+duplication came from writers adding their own section above the template's
+and leaving the template's bare `TODO`. Move 2 is re-scoped to make that
+placeholder say to replace or delete it.
+
+### Decision
+
+[!DECISION] Put `parse_entries`, `entry_body` and `has_unfilled_placeholder`
+in `record.py` (already loaded by `verify.py`); make `verify._parse_entries`
+and `audit_iterations.parse_entries` consume them; grandfather the four newly
+visible entries by slug for the trigger check; update README and
+`ITERATION-COUNT.md` to 125/127 with the reason; make the template's
+conditional placeholder instructive. Rejected: a new shared module (record.py is
+already the canonical parser and the verifier's loader), and keeping the
+audit's any-TODO rule (operator chose correction).
+
+### Prediction
+
+Verifier and 110+ tests pass; the audit's frozen boundaries (291/294 slices)
+are unchanged; only the figures measured above move; no other verifier check
+newly fails beyond the four named entries.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - fourth consecutive gate/consumer disagreement; this run addresses the structure named in `stub-residue-gate-completion`.
+- *About to declare silence:* not fired - changes planned.
+- *Contradicts prior [!REALIZATION]:* not fired - acts on the `learn-stub-residue-gate` realization.
+- *Operator explicitly asked:* not fired - the operator selected moves, not an arc-level reflection.
+
+**Across-trail macro-Hansei**: deferred to the completion entry.
+
+## 2026-11-30 — shared-entry-model-completion
+
+- completes: shared-entry-model-checkpoint
+- target: trail readers (verify.py, harness/tools/record.py, harness/tools/audit_iterations.py) and the record stub template
+- operator: Nils Wendelboe Holmager
+- agent: Copilot SDK in VS Code; exact model family and version not exposed by host
+- authority: as in `shared-entry-model-checkpoint`
+- skill: improve
+- outcome: verifier and audit consume record.py's entry model and placeholder definition; frozen audit figures corrected
+- delta: shared parse_entries/entry_body/unfilled_placeholder; 4 entries newly checked and grandfathered; 123/129 -> 125/127
+- sensitivity-or-data-class: unresolved
+- retention-state: unresolved
+- retention-policy-revision: unresolved
+- training-use-policy: unresolved
+- provenance: agent-self-report
+- source-or-derivation: source
+- conflict-state: unknown
+- projection-state: unavailable
+- submission-state: local-legacy
+- acceptance-receipt: unknown/unavailable
+- independent-evidence-state: none
+- independent-evidence-receipt: none
+
+### Interpretation of the ask
+
+As in `shared-entry-model-checkpoint`.
+
+### Examination
+
+See checkpoint.
+
+### Decision
+
+[!DECISION] As checkpointed; the operator chose to correct the published
+figures rather than keep the stricter any-TODO grading.
+
+### Action
+
+`record.py` now exposes `parse_entries`, `entry_body`,
+`UNFILLED_PLACEHOLDER_LINE` and `unfilled_placeholder`. `verify._parse_entries`
+returns (date, slug, body) from that model, and `check_unfilled_placeholders`
+uses its placeholder function. `audit_iterations.parse_entries` grades entries
+of the same model with the same placeholder function, so `todo_markers` now
+means stub text. Four entries the verifier newly sees are grandfathered for the
+trigger check with a comment naming this entry. The stub template's conditional
+macro-Hansei line now reads "TODO — replace this line with the macro-Hansei,
+or delete this subsection when no trigger fired; do not write a second one
+above it." README, `ITERATION-COUNT.md` (with a dated correction note) and
+CHANGELOG Unreleased carry 125/127.
+
+Verification: unittest discovery ran 112 tests, OK (6 skipped). With the three
+tool files reverted to HEAD, the two new tests (prose TODO keeps the full grade;
+a non-canonical heading is its own verifier entry) both fail. The regenerated
+audit differs from HEAD only in the predicted figures (frozen 377: 123->125
+full, 129->127 partial, with-TODO 3->1; 314 snapshot: 126->128 full) and in
+current-trail counts that include the new entries. `verify.py` passes.
+
+Prediction vs outcome: held. Frozen 291/294 boundaries unchanged; no verifier
+check failed beyond the four named entries.
+
+### Reflection
+
+**Falsifiable claim about the target's current state:**
+
+Entry validity now has one definition. The next gate/consumer disagreement, if
+any, will come from what a reader decides about an entry (section rules,
+trigger rules), not from where an entry starts or what counts as a stub.
+
+**Named blind spot:**
+
+`check_log_format` still scans headings with its own `ENTRY_HEADING` loop to
+enforce the canonical heading format, which is a deliberate format check rather
+than an entry parser; I did not test whether its date-order logic agrees with
+the shared model's derived dates for the four non-canonical entries.
+
+**Imagined-reader pushback:**
+
+"Raising 123 to 125 after the operator just published 123 looks like moving a
+number in the flattering direction." The direction is upward, but the rule is
+narrower and now identical to the gate's; the change is recorded with the two
+run numbers so anyone can check them.
+
+**Across-trail trigger evaluation** *(every entry — one line per trigger, with brief evidence from the trail; bare "N/A" is not allowed)*:
+
+- *Recurring finding-class:* FIRED - gate/consumer disagreement recurred across record-isolation, iteration-procedure-audit and stub-residue-gate.
+- *About to declare silence:* not fired - this run made changes.
+- *Contradicts prior [!REALIZATION]:* not fired - realizes the `learn-stub-residue-gate` structural route.
+- *Operator explicitly asked:* not fired - the operator selected moves, not an arc-level reflection.
+
+**Across-trail macro-Hansei**:
+
+[!REALIZATION] The fix for a recurring disagreement class was structural and
+also surfaced evidence the old structure hid: four entries had never been
+checked alone, and two complete runs had been undercounted. Unifying a reader
+is itself an audit; its diff should be measured and shown before it lands.
+
+### Candidate Next Moves
+
+1. Fold `check_log_format`'s heading and date-order loop onto the shared model, or state why the format check must stay separate; ranks first as the one remaining independent trail scan.
+2. Start the fresh three-family silence relay on the changed artifact.
+3. Preregister the activation-qualified pilot named in `pilot-activation-validity-completion`.
+
+Learning freshness: STALE — claim 15 in `learning.md` describes the parser split this run removed; automatic Learn scheduled.
+
+Goal need: not triggered

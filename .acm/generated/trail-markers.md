@@ -4,15 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 369 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-09 — correction-readme-convergence-defers-to-principle-3
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] When a surface needs to say who holds an authority, and the honest answer is "the Principles define it and no one declares it", the agent's instinct to pick an owner (the loop, then the operator) is itself the defect. Deferring by link is the lean fix; both restatements were longer and both were wrong.
-
-## 2026-09-09 — correction-readme-convergence-defers-to-principle-3
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Reverses the wording decision of the preceding entry (readme-convergence-is-operator-arranged): the label "You arrange it", the operator-addressed closing sentence, and Workflow step 3 are withdrawn. The finding that "Automatic" was wrong stands.
+Showing the most recent 60 markers. 371 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-09-09 — named-task-scopes-inside-repo-acm
 
@@ -245,6 +237,14 @@ Showing the most recent 60 markers. 369 older marker(s) are in `trail-markers-ar
 ## 2026-11-30 — learn-stub-residue-gate
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Single-loop, not double-loop: the recurring gate/consumer disagreement traces to implementation structure (three parsers), which Goal bar 8 already covers; no Goal revision is proposed.
+
+## 2026-11-30 — shared-entry-model-checkpoint
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] `stub-residue-gate-completion` candidate move 2 said the template carries a "duplicated conditional macro-Hansei placeholder". It does not; the duplication came from writers adding their own section above the template's and leaving the template's bare `TODO`. Move 2 is re-scoped to make that placeholder say to replace or delete it.
+
+## 2026-11-30 — shared-entry-model-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The fix for a recurring disagreement class was structural and also surfaced evidence the old structure hid: four entries had never been checked alone, and two complete runs had been undercounted. Unifying a reader is itself an audit; its diff should be measured and shown before it lands.
 
 ---
 

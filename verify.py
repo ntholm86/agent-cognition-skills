@@ -86,6 +86,7 @@ def _locate_scope() -> tuple[Path | None, str]:
 
 
 SCOPE, SCOPE_NOTE = _locate_scope()
+RECORD_TOOL = sys.modules["record_tool"]
 LEGACY_SCOPE = ROOT / ".acm"
 
 
@@ -704,6 +705,13 @@ GRANDFATHERED_ENTRIES: dict[str, set[str]] = {
     "pilot-activation-validity-completion": {"placeholder"},
     "iteration-procedure-audit-checkpoint": {"placeholder"},
     "iteration-procedure-audit-completion": {"placeholder"},
+    # Non-canonical headings that verify.py folded into the preceding entry
+    # until it adopted record.py's shared entry model; checked alone for the
+    # first time in "shared-entry-model-completion".
+    "acm-scope-stop-conditions-propagated": {"trigger"},
+    "cross-model-replication-layered-improve": {"trigger"},
+    "orient-after-cross-model-replication": {"trigger"},
+    "conditional-routing-experiment-case-3": {"trigger"},
     "Improve: name the protocol-vs-structural limitation in README": {"metadata", "trigger"},
     "protocol-vs-structural-limitation-readme [correction]": {"trigger"},
     # Pre-existing entries committed before the v3.8.0 reflection contract's
@@ -744,22 +752,11 @@ FIRED_NOT_NEGATED = re.compile(r"(?<!not\s)\bfired\b", re.IGNORECASE)
 
 
 def _parse_entries(text: str) -> list[tuple[str, str, str]]:
-    entries: list[tuple[str, str, str]] = []
-    current_date: str | None = None
-    current_slug: str | None = None
-    current_body: list[str] = []
-    for line in text.splitlines():
-        m = ENTRY_HEADING.match(line)
-        if m:
-            if current_date is not None:
-                entries.append((current_date, current_slug or "", "\n".join(current_body)))
-            current_date, current_slug = m.group(1), m.group(2)
-            current_body = []
-        elif current_date is not None:
-            current_body.append(line)
-    if current_date is not None:
-        entries.append((current_date, current_slug or "", "\n".join(current_body)))
-    return entries
+    """(date, slug, body) per entry, from record.py's shared entry model."""
+    return [
+        (entry["date"], entry["slug"], RECORD_TOOL.entry_body(entry))
+        for entry in RECORD_TOOL.parse_entries(text)
+    ]
 
 
 def check_trigger_evaluation() -> list[str]:
@@ -814,31 +811,23 @@ def check_trigger_evaluation() -> list[str]:
     return failures
 
 
-UNFILLED_PLACEHOLDER_LINE = re.compile(
-    r"^\s*(?:(?:[-*]|\d+\.)\s+)?(?:\*[^*]+\*\s*|[A-Za-z][\w-]*:\s+)?(?:\[!DECISION\]\s*)?"
-    r"TODO(?:\s*$|\s+(?:\(|—|-|or\b))"
-)
-
-
 def check_unfilled_placeholders() -> list[str]:
     """Reject trail entries that still carry record.py stub placeholders.
 
-    audit_iterations.py grades any entry containing TODO below a full procedure
-    record, so certifying such an entry here would let the gate and the audit
-    disagree about the same evidence.
+    Uses record.py's placeholder definition, which audit_iterations.py also uses
+    to grade procedure records, so the gate and the audit cannot disagree.
     """
     failures: list[str] = []
     if not _trail_files():
         return failures
-    for date, slug, body in _parse_entries(_trail_text()):
-        if "placeholder" in GRANDFATHERED_ENTRIES.get(slug, set()):
+    for entry in RECORD_TOOL.parse_entries(_trail_text()):
+        if "placeholder" in GRANDFATHERED_ENTRIES.get(entry["slug"], set()):
             continue
-        for line in body.splitlines():
-            if UNFILLED_PLACEHOLDER_LINE.match(line):
-                failures.append(
-                    f"entry '{date} {slug}' has an unfilled template placeholder: {line.strip()[:80]}"
-                )
-                break
+        line = RECORD_TOOL.unfilled_placeholder(entry)
+        if line is not None:
+            failures.append(
+                f"entry '{entry['date']} {entry['slug']}' has an unfilled template placeholder: {line.strip()[:80]}"
+            )
     return failures
 
 

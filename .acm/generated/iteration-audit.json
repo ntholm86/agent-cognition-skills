@@ -1,6 +1,6 @@
 {
   "source": ".acm/audit-trail.md",
-  "parsed_entries": 410,
+  "parsed_entries": 412,
   "claims": {
     "documented_self_targeted_runs_2026_08_20": 377,
     "previously_slug_classified_self_improvement": 314,
@@ -16,11 +16,11 @@
     "external_primary": 3,
     "self_targeted_candidates": 288,
     "record_quality": {
-      "partial-procedure-record": 129,
+      "partial-procedure-record": 127,
       "insufficient-procedure-record": 36,
-      "full-procedure-record": 123
+      "full-procedure-record": 125
     },
-    "full_procedure_records_with_todo": 3,
+    "full_procedure_records_with_todo": 1,
     "checkpoint_link_evidence": 1,
     "independent_receipt_evidence": 0,
     "independently_receipted_full_procedure_runs": 0,
@@ -31,29 +31,29 @@
     "external_primary": 3,
     "self_targeted_candidates": 291,
     "record_quality": {
-      "partial-procedure-record": 129,
+      "partial-procedure-record": 127,
       "insufficient-procedure-record": 36,
-      "full-procedure-record": 126
+      "full-procedure-record": 128
     },
-    "full_procedure_records_with_todo": 3,
+    "full_procedure_records_with_todo": 1,
     "checkpoint_link_evidence": 1,
     "independent_receipt_evidence": 0,
     "independently_receipted_full_procedure_runs": 0,
     "procedure_gap_count": 291
   },
   "current_trail": {
-    "entries": 410,
+    "entries": 412,
     "external_primary": 3,
-    "self_targeted_candidates": 407,
+    "self_targeted_candidates": 409,
     "record_quality": {
-      "partial-procedure-record": 171,
+      "partial-procedure-record": 170,
       "insufficient-procedure-record": 74,
-      "full-procedure-record": 162
+      "full-procedure-record": 165
     },
-    "full_procedure_records_with_todo": 8,
-    "checkpoint_link_evidence": 27,
+    "full_procedure_records_with_todo": 5,
+    "checkpoint_link_evidence": 29,
     "independent_receipt_evidence": 0,
     "independently_receipted_full_procedure_runs": 0,
-    "procedure_gap_count": 407
+    "procedure_gap_count": 409
   }
 }

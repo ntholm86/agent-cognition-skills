@@ -1480,6 +1480,14 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The README's "Automatic" column could not carry convergence because the column encodes Improve's authority to invoke, and convergence is the one step in the suite where authority sits outside the agent by design. The trail had already established this (2026-09-05) as an operational fact; the public surface still described the pre-lease picture in which the loop simply stops. Labels that encode authority need the same re-read as sentences that define it when the authority model changes - the 2026-09-05 realization about terms, applied to a table column.
 
+## 2026-09-09 — correction-readme-convergence-defers-to-principle-3
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] When a surface needs to say who holds an authority, and the honest answer is "the Principles define it and no one declares it", the agent's instinct to pick an owner (the loop, then the operator) is itself the defect. Deferring by link is the lean fix; both restatements were longer and both were wrong.
+
+## 2026-09-09 — correction-readme-convergence-defers-to-principle-3
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Reverses the wording decision of the preceding entry (readme-convergence-is-operator-arranged): the label "You arrange it", the operator-addressed closing sentence, and Workflow step 3 are withdrawn. The finding that "Automatic" was wrong stands.
+
 ---
 
-**369 markers — 323 realisations, 46 reversals**
+**371 markers — 324 realisations, 47 reversals**

@@ -3,12 +3,27 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
 
 
-ENTRY = re.compile(r"(?m)^##\s+(.+?)\s*$")
+def _load_record_tool():
+    if "record_tool" in sys.modules:
+        return sys.modules["record_tool"]
+    spec = importlib.util.spec_from_file_location(
+        "record_tool", Path(__file__).resolve().with_name("record.py")
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["record_tool"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+RECORD_TOOL = _load_record_tool()
 REQUIRED_SECTIONS = {
     "interpretation": re.compile(r"(?mi)^###\s+.*interpret"),
     "examination": re.compile(r"(?mi)^###\s+.*examin"),
@@ -22,7 +37,6 @@ EXTERNAL_HEADINGS = {
     "external-proof-vectorium-retrospect",
     "implement-scale-gap-in-acm-spec-repo",
 }
-TODO = re.compile(r"\bTODO\b")
 INDEPENDENT_RECEIPT = re.compile(
     r"(?mi)^-\s+independent-evidence-state:\s*(active|receipt-backed)\b"
 )
@@ -32,12 +46,15 @@ CHECKPOINT_LINK = re.compile(
 
 
 def parse_entries(text: str) -> list[dict]:
-    matches = list(ENTRY.finditer(text))
+    """Grade each entry of record.py's shared entry model.
+
+    `todo_markers` means an unfilled stub placeholder as record.py defines it;
+    prose that mentions TODO does not count.
+    """
     entries = []
-    for index, match in enumerate(matches):
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
-        body = text[match.start():end]
-        heading = match.group(1)
+    for index, entry in enumerate(RECORD_TOOL.parse_entries(text)):
+        body = "\n".join(entry["lines"])
+        heading = entry["lines"][0][2:].strip() if entry["lines"] else ""
         headings = set(re.findall(r"(?mi)^###\s+(.+?)\s*$", body))
         sections = [
             name for name, pattern in REQUIRED_SECTIONS.items()
@@ -48,8 +65,8 @@ def parse_entries(text: str) -> list[dict]:
         target = target_match.group(1).strip() if target_match else ""
         skill = skill_match.group(1).strip() if skill_match else ""
         external = any(marker in heading.lower() for marker in EXTERNAL_HEADINGS)
-        no_todos = not TODO.search(body)
-        if len(sections) == len(REQUIRED_SECTIONS) and no_todos:
+        todo = RECORD_TOOL.unfilled_placeholder(entry) is not None
+        if len(sections) == len(REQUIRED_SECTIONS) and not todo:
             record_quality = "full-procedure-record"
         elif sections:
             record_quality = "partial-procedure-record"
@@ -63,7 +80,7 @@ def parse_entries(text: str) -> list[dict]:
             "external_primary": external,
             "sections_present": sections,
             "section_count": len(sections),
-            "todo_markers": bool(TODO.search(body)),
+            "todo_markers": todo,
             "checkpoint_link_evidence": bool(CHECKPOINT_LINK.search(body)),
             "independent_receipt_evidence": bool(INDEPENDENT_RECEIPT.search(body)),
             "record_quality": record_quality,

@@ -26,12 +26,18 @@ snapshot behind 377 gives:
 
 | Evidence tier | Count |
 |---|---:|
-| Full six-section procedure record | 123 |
-| Partial procedure record | 129 |
+| Full six-section procedure record | 125 |
+| Partial procedure record | 127 |
 | Insufficient procedure record | 36 |
 | Self-targeted v3 events represented | 288 |
 | Pre-v3 events, separately reconstructed/committed but not procedure-audited | 89 |
 | Independent activation/evidence receipts in the frozen v3 snapshot | 0 |
+
+*Correction, 2026-11-30 (`shared-entry-model-completion`):* the first audit
+reported 123 full and 129 partial. It downgraded any entry containing the word
+TODO, including runs 88 and 103, which have all six sections and mention TODO
+only in prose. The audit now uses `record.py`'s placeholder definition (stub
+template text only), shared with `verify.py`.
 
 These are not counts of incorrect code changes. They are limits on the
 stronger claims that can be made about governed self-improvement. No exact

@@ -385,7 +385,7 @@ TODO — the strongest objection from someone who knows the target better.
 
 **Across-trail macro-Hansei** *(only if a trigger above fired; otherwise omit this subsection)*:
 
-TODO
+TODO — replace this line with the macro-Hansei, or delete this subsection when no trigger fired; do not write a second one above it.
 
 ### Candidate Next Moves
 
@@ -764,6 +764,33 @@ def _parse_entries(text: str) -> list[dict]:
     if current is not None:
         entries.append(current)
     return entries
+
+
+def parse_entries(text: str) -> list[dict]:
+    """The one trail entry model shared by verify.py and audit_iterations.py."""
+    return _parse_entries(text)
+
+
+def entry_body(entry: dict) -> str:
+    """The entry's text below its heading line."""
+    return "\n".join(entry["lines"][1:] if entry["lines"] else [])
+
+
+# A line still holding stub template text: a bare `TODO`, or `TODO` followed by
+# the template's "(", "—", "-" or "or", after any list, label or marker prefix.
+# Prose that merely mentions TODO is not a placeholder.
+UNFILLED_PLACEHOLDER_LINE = re.compile(
+    r"^\s*(?:(?:[-*]|\d+\.)\s+)?(?:\*[^*]+\*\s*|[A-Za-z][\w-]*:\s+)?(?:\[!DECISION\]\s*)?"
+    r"TODO(?:\s*$|\s+(?:\(|\u2014|-|or\b))"
+)
+
+
+def unfilled_placeholder(entry: dict) -> str | None:
+    """The first stub placeholder line left in the entry, if any."""
+    for line in entry["lines"][1:]:
+        if UNFILLED_PLACEHOLDER_LINE.match(line):
+            return line
+    return None
 
 
 _EXCLUDED_SUBMISSIONS = {"rejected", "quarantined"}

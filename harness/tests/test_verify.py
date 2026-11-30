@@ -111,6 +111,12 @@ class UnfilledPlaceholderTests(unittest.TestCase):
         with synthetic_trail("TODO", "retrospect-run-2"):
             self.assertEqual(verify.check_unfilled_placeholders(), [])
 
+    def test_non_canonical_heading_is_its_own_entry(self):
+        text = "## 2026-09-05 - first\n\nbody one\n\n## Entry: second\n\nbody two\n"
+        entries = verify._parse_entries(text)
+        self.assertEqual([slug for _, slug, _ in entries], ["first", "second"])
+        self.assertNotIn("body two", entries[0][2])
+
 
 class CitationVersionTests(unittest.TestCase):
     def check(self, changelog: str, citation: str) -> list[str]:

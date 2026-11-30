@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **One trail entry model.** `verify.py` and the iteration audit now read
+  entries through `record.py`'s parser and placeholder definition, so the gate,
+  writer and audit cannot judge an entry differently. The verifier had folded
+  four entries with non-canonical headings into their predecessors; they are
+  now checked alone and grandfathered by name. The audit no longer downgrades
+  prose that mentions TODO, which corrects the frozen 377 corpus from 123 to
+  125 full-procedure records (129 to 127 partial). The stub template's
+  conditional macro-Hansei placeholder now says to replace or delete it.
+
 - **Unfilled record stubs no longer pass verification.** `verify.py` now
   rejects trail entries that still contain `record.py` template `TODO` lines.
   Four of the five most recent entries had kept the template's conditional

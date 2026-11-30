@@ -87,8 +87,8 @@ self-targeted runs**. The earlier “314 self-improvement” subset is now
 **historical classification evidence only, not a validated Improve-procedure
 count**: it used a later 294-entry v3 snapshot while 377 used 291 entries, and
 the retained records do not independently prove activation, checkpoint,
-verification and completion for every run. The machine audit reports 123
-full-procedure v3 records, 129 partial records, 36 insufficient records and
+verification and completion for every run. The machine audit reports 125
+full-procedure v3 records, 127 partial records, 36 insufficient records and
 89 unassessed pre-v3 events for the frozen 377 corpus. These are evidence
 tiers, not a replacement for failed or missing independent capture. See
 [ITERATION-COUNT.md](./.acm/ITERATION-COUNT.md) and the generated audit for the
