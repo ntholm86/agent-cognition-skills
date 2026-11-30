@@ -391,16 +391,21 @@ class RecordingTests(MemoryFixture):
         )
         second.write_text(
             "# not a canonical entry\n\n- target: two\n"
-            "[!REALIZATION] two\n",
+            "## Decision\n\n[!REALIZATION] two\n",
             encoding="utf-8",
         )
         original_records = record._record_files
         record._record_files = lambda: [first, second]
         try:
-            with self.assertRaises(RuntimeError):
-                record._parse_sources()
+            entries = record._parse_sources()
         finally:
             record._record_files = original_records
+        # A record file without its own heading is still one isolated entry, named by its file.
+        entries = entries[-2:]
+        self.assertEqual([e["slug"] for e in entries], ["first", "second"])
+        self.assertIn("[!REALIZATION] one", "\n".join(entries[0]["lines"]))
+        self.assertNotIn("[!REALIZATION] two", "\n".join(entries[0]["lines"]))
+        self.assertIn("[!REALIZATION] two", "\n".join(entries[1]["lines"]))
 
     def test_a_finished_body_that_names_another_identifier_is_refused(self):
         work, root = self.work_repo("work")

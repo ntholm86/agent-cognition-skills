@@ -23,7 +23,8 @@ Failures (exit code 1):
     binding (an ambiguous binding);
   - a file in `records/` whose name is not `<yyyyMMddTHHmmssZ>-<slug>.md`, or whose `- record:` line
     differs from its file name, or whose `- format:` line names a format this tool does not know (a record
-    without a `format` line is format 1);
+    without a `format` line is format 1; a record file may omit its `## <date> — <slug>` heading, which its
+    name supplies);
   - a symbolic link anywhere in the memory (a link can leave the memory or hide a scope: R-15).
 Warnings (do not fail): an ordinary record without the attribution fields of R-16 (record, time, scope,
 agent, authority, session, mandate), a record that still holds an unfilled `TODO` template placeholder, a
@@ -177,7 +178,7 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
         if not RECORD_NAME.match(record.name):
             failures.append(f"{where}: the name is not <yyyyMMddTHHmmssZ>-<slug>.md")
             continue
-        text = record.read_text(encoding="utf-8", errors="replace")
+        text = RECORD_TOOL.record_file_text(record.name, record.read_text(encoding="utf-8", errors="replace"))
         entries = RECORD_TOOL.parse_entries(text)
         if not entries or not RECORD_TOOL.ENTRY_HEADING.match(entries[0]["lines"][0]):
             failures.append(f"{where}: a record must begin with one canonical dated entry heading")

@@ -1,6 +1,6 @@
 ---
 name: record
-version: 3.10.0
+version: 3.11.0
 description: 'Automatic egress service for substantive work. Writes a structured record in the bound ACM scope (a new file in records/; legacy in-repo .acm/audit-trail.md is appended) — the interpretation, examination, decisions, actions, and reflection. Goal, Improve, Learn, and Probe apply Record automatically; the operator should never need to invoke it separately. Direct use remains available for consequential work outside those workflows and independent-writer mode.'
 argument-hint: 'The target being worked on (repo, file, system) — used to populate the record header'
 ---
@@ -96,7 +96,7 @@ Record does not routinely create agent-authored session summaries.
 
 The `agent:` field names the model family and version as precisely as the host exposes or the operator states (mark operator-stated identity as such, e.g. `Claude Fable 5.1; model identified by the operator`). The host product alone — `GitHub Copilot`, `Cursor` — is not a model family. Principle 3 counts same-family evaluators as one and needs fresh sessions on an unchanged artifact, so a silence entry whose `agent:` names only the host cannot be counted toward convergence.
 
-Each entry — a bound record or a legacy `##` section — follows this shape (a bound record adds the attribution fields above after the heading; `record.py new` writes `record`, `format`, `time`, `scope`, `repository` and `mandate`, and leaves `agent`, `session` and `authority` as placeholders for the agent to fill; with `--body-file` it adds the lines of that set the body lacks):
+Each entry — a bound record or a legacy `##` section — follows this shape (a bound record file may omit its heading, which its name supplies, and is then read as that one entry; a bound record adds the attribution fields above after the heading; `record.py new` writes `record`, `format`, `time`, `scope`, `repository` and `mandate`, and leaves `agent`, `session` and `authority` as placeholders for the agent to fill; with `--body-file` it adds the lines of that set the body lacks):
 
 ```markdown
 ## YYYY-MM-DD — <slug>

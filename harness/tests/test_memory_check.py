@@ -68,6 +68,14 @@ class MemoryCheckTests(unittest.TestCase):
         self.write("repositories/r/tasks/t/goal.md", GOOD_GOAL)
         self.assertEqual(self.run_check(), ([], []))
 
+    def test_a_record_file_may_omit_its_heading_but_not_add_a_second_entry(self):
+        headless = GOOD_RECORD.split("\n\n", 1)[1]
+        self.write("records/20261122T010203Z-thing.md", headless)
+        self.assertEqual(self.run_check(), ([], []))
+        self.write("records/20261122T010203Z-thing.md", GOOD_RECORD + "\n## 2026-11-22 — second\n\nx\n")
+        failures, _ = self.run_check()
+        self.assertTrue(any("only one entry heading" in f for f in failures), failures)
+
     def test_missing_marker_hidden_folder_and_retired_name_fail(self):
         (self.root / ".acm-root").unlink()
         self.write("repositories/r/.acm/x.md", "x")

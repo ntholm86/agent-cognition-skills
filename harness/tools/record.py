@@ -410,6 +410,23 @@ def _safe_read_log() -> str:
     return _read_text(LOG)
 
 
+def record_file_text(name: str, text: str) -> str:
+    """A one-record file may omit its heading: its name already holds the date and slug.
+
+    Supply the canonical heading from the name so every reader parses such a file as one entry.
+    """
+    if not RECORD_NAME.match(name):
+        return text
+    first = next((line for line in text.splitlines() if line.strip()), "")
+    if first.startswith("## "):
+        return text
+    stem = name[:-3]
+    date = f"{stem[0:4]}-{stem[4:6]}-{stem[6:8]}"
+    # Without its own heading the whole file is one entry, so its level-2 headings are sections.
+    body = re.sub(r"(?m)^## ", "### ", text)
+    return f"## {date} \u2014 {stem[17:]}\n\n" + body
+
+
 def _record_files() -> list[Path]:
     records_dir = LOG.parent / "records"
     return sorted(records_dir.glob("*.md")) if TARGET is not None and TARGET.records and records_dir.is_dir() else []
@@ -422,7 +439,7 @@ def _sources_exist() -> bool:
 def _read_sources() -> str:
     """Legacy audit-trail.md first, then the records/ files in filename (UTC) order."""
     parts = [_safe_read_log()] if LOG.exists() else []
-    parts.extend(_read_text(p) for p in _record_files())
+    parts.extend(record_file_text(p.name, _read_text(p)) for p in _record_files())
     return "\n".join(part if part.endswith("\n") else part + "\n" for part in parts)
 
 
@@ -432,7 +449,7 @@ def _parse_sources() -> list[dict]:
     if LOG.exists():
         entries.extend(_parse_entries(_safe_read_log()))
     for path in _record_files():
-        parsed = _parse_entries(_read_text(path))
+        parsed = _parse_entries(record_file_text(path.name, _read_text(path)))
         if RECORD_NAME.match(path.name) and len(parsed) != 1:
             raise RuntimeError(f"{path} must contain exactly one canonical record entry")
         entries.extend(parsed)
