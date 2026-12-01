@@ -4,179 +4,135 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 377 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-09-09 — hook-installers-respect-effective-git-path
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Replaced the test harness's Windows PATH fallback with discovery relative to Git's exec path, and no Windows fallback to the WSL launcher. The next run passed all five PowerShell cases and explicitly skipped the five Bash cases rather than treating an unavailable shell as installer evidence. MinGit's sh.exe was subsequently identified as GNU Bash 5.3.15 and used for syntax validation; it ships without the chmod executable needed for full installer execution here. No claim of Bash runtime success is made.
-
-## 2026-09-09 — skill-installers-preflight-selected-files
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Bundle selection determines which input files are required. Optional research content stays optional until selected; once selected, silently skipping it while declaring success breaks the same delivery contract as skipping the operational entry point. Preflight makes that boundary explicit without changing standalone skill support or introducing a new installation mode.
-
-## 2026-09-09 — skill-installers-preflight-selected-files
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Corrected the test harness's assumption that launching MinGit's sh.exe alone provides its utility PATH. Added its containing directory to the child environment on Windows and reran the same checks. All 10 cases then passed, including actual Bash installation; no product edit was backed out.
-
-## 2026-11-11 — evidence-led-visibility-pilot-results
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The most consequential adoption boundary exposed here is discoverability versus actual invocation: publishing skills and seeing them in a host registry does not establish that the agent applies their governance. The falsifiable current model is that reliable first-use activation, rather than another description of the framework, is the next barrier to a convincing demonstration. A corrected host or independent practitioner could overturn it. Blind spot: the four calls test one small synthetic task on one model family; cross-session memory, independent use and true reasoning fidelity are untouched. A knowledgeable practitioner could object that the intended treatment never reached the workflow; the report explicitly treats causal comparison as inconclusive while retaining the real end-to-end failure.
-
-## 2026-11-11 — evidence-led-visibility-pilot-results
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Withheld the planned positive workflow demonstration after the captures showed neither PEA-labeled session left a trace. The prepared short video is instead explicitly an annotated evidence explainer, not live agent footage or a successful PEA demonstration. Posts include the negative result, not a testimonial. No post, message, event registration or invitation has been sent merely because a draft exists.
-
-## 2026-11-21 — shared-acm-memory-repository-alignment
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A drift check over duplicated normative text protects consistency, not correctness; when the governing specification changes, it becomes a second place the old rule lives. Guarding a short reference to a single definition keeps the drift protection while letting the rule change in one place.
-
-## 2026-11-21 — shared-acm-memory-repository-alignment
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] This reverses the 2026-06-22 to 2026-08-01 decision to have each primary skill walk parent directories for .acm/destination.md up to 4 levels. The governing ACM model changed from filesystem discovery to an explicit memory repository with root-commit binding; the walk would now read guessed mandates from neighbouring clone folders, which R-13 and R-15 forbid.
-
-## 2026-11-21 — shared-acm-memory-repository-alignment
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Within this iteration: the first record.py draft took the mandate revision from `git -C <memory> rev-parse HEAD`. Replaced before the tests ran, after noticing that a memory directory which is not itself a repository would report the HEAD of an enclosing repository (the test fixtures sit inside this suite's checkout, so it would have attributed records to this suite's commit). The revision is now taken only when the memory directory is its own Git top level; otherwise it is "unknown".
-
-## 2026-11-21 — shared-acm-layout-trigger-correction
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] I declared iteration 1 verified after running verify.py before appending its entry, not after; the check now runs after the entry is written.
-
-## 2026-11-21 — plain-memory-file-names-hansei-correction
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Three iterations in a row removed a second name for the same place (`.acm/` inside the memory, unprefixed path scopes, `.acm/<file>` with a translation rule). One governing assumption caused all three: memory lives in a hidden `.acm/` beside the code. The memory-repository model replaced that assumption, but the text kept it. Once the root assumption changes, every description of it has to be read against the new one in a single pass. Patching where the old wording happens to show up keeps the old assumption alive in the rest.
-
-## 2026-11-21 — plain-memory-file-names-hansei-correction
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Its commit also went in without waiting for verify.py; the commit step is now gated on verify passing.
+Showing the most recent 60 markers. 388 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-11-21 — trail-skill-renamed-record
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The skill's name was used live in only four places across 31 repositories (this suite, one site, another site's two lines, one dated case study); the 7,000 other mentions were the concept or append-only history. Surveying by precise regex rather than by word count turned an apparent everywhere-rename into a bounded one. Blind spot: the published GitHub Pages and nilsholmager.com are not yet updated, and the Zenodo archives keep the old name. Pushback: some prose still says "the trail", which now sits next to a skill called Record; that is the author's explicit choice.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The skill's name was used live in only four places across 31 repositories (this suite, one site, another site's two lines, one dated case study); the 7,000 other mentions were the concept or append-only history. Surveying by precise regex rather than by word count turned an apparent everywhere-rename into a bounded one. Blind spot: the published GitHub Pages and nilsholmager.com are not yet updated, and the Zenodo archives keep the old name. Pushback: some prose still says "the trail", which now sits next to a skill called Record; that is the author's explicit choice.
 
 ## 2026-11-21 — trail-skill-renamed-record
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Two single-pair edits to INSTALLING.md and the installer test applied as one-character replacements (a PowerShell array-flattening quirk): every backtick became "/" and every quote became "i". Caught by the "0 matches" count and a character count against HEAD before any commit; both files were restored from git and the edits redone correctly. A second slip turned a shell "fi" into a form feed; fixed and syntax-checked. Lesson: after scripted edits, compare each changed file's character counts against HEAD.
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Two single-pair edits to INSTALLING.md and the installer test applied as one-character replacements (a PowerShell array-flattening quirk): every backtick became "/" and every quote became "i". Caught by the "0 matches" count and a character count against HEAD before any commit; both files were restored from git and the edits redone correctly. A second slip turned a shell "fi" into a form feed; fixed and syntax-checked. Lesson: after scripted edits, compare each changed file's character counts against HEAD.
 
 ## 2026-11-21 — sixth-review-fixes-record
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Every round has found its material defects in text added since the previous round, not in text that had survived earlier rounds. That supports the loop's usefulness and also its limit: the last change before a clean round is always a risk, so a silence claim must be made on an unchanged artifact and never on the fixes of the same hour.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Every round has found its material defects in text added since the previous round, not in text that had survived earlier rounds. That supports the loop's usefulness and also its limit: the last change before a clean round is always a risk, so a silence claim must be made on an unchanged artifact and never on the fixes of the same hour.
 
 ## 2026-11-22 — suite-keeps-its-own-trail
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Evidence that a published claim cites must not move without asking: the README, POSITION, the Zenodo record and two other pages all cite this trail as public evidence. I proposed keeping it as the exception, the author's later decision made it explicit, and I should have held the suite back until he answered that question rather than doing the move first.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Evidence that a published claim cites must not move without asking: the README, POSITION, the Zenodo record and two other pages all cite this trail as public evidence. I proposed keeping it as the exception, the author's later decision made it explicit, and I should have held the suite back until he answered that question rather than doing the move first.
 
 ## 2026-11-22 — suite-keeps-its-own-trail
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The earlier step of this session, moving the suite's .acm/ into the private memory (pushed as the commit that removed it), was reversed: the folder is restored from commit 5941042 and the private scope is removed.
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The earlier step of this session, moving the suite's .acm/ into the private memory (pushed as the commit that removed it), was reversed: the folder is restored from commit 5941042 and the private scope is removed.
 
 ## 2026-11-22 — simplify-after-the-cold-audit
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The audit's most expensive findings were not about missing features but about features that existed to support an earlier complication; the cheapest fix for each was deleting the cause.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The audit's most expensive findings were not about missing features but about features that existed to support an earlier complication; the cheapest fix for each was deleting the cause.
 
 ## 2026-11-23 — suite-iteration-2-immutability-and-binding
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Running the new history check on the author's own memory found three past edits to accepted records, made by this same agent the day before while moving the suite's memory out. A rule written as "never changed" had been broken, unseen, by the party that wrote it; only a check on the history found it.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Running the new history check on the author's own memory found three past edits to accepted records, made by this same agent the day before while moving the suite's memory out. A rule written as "never changed" had been broken, unseen, by the party that wrote it; only a check on the history found it.
 
 ## 2026-11-23 — suite-iteration-3-derived-views-and-honesty
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The new label check found seven `learning.md` files without a derived-view label: two in the author's personal memory (labelled now, one line each) and five in the employer memory (left alone; for the employer memory's owner). A derived file that does not say it is derived is the first way a summary gains standing it has not earned (R-01).
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The new label check found seven `learning.md` files without a derived-view label: two in the author's personal memory (labelled now, one line each) and five in the employer memory (left alone; for the employer memory's owner). A derived file that does not say it is derived is the first way a summary gains standing it has not earned (R-01).
 
 ## 2026-11-23 — suite-iteration-4-claims-match-code
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] This reverses the claim, written into the README and changelog one iteration earlier, that the tools write attributed records with a format version: that held for the stub the tool creates and not for a finished body, which is the path the skills use for checkpoints and completions. A fresh auditor, not the author of the claim, found it by reading the code; the author of the claim had tested only the stub.
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] This reverses the claim, written into the README and changelog one iteration earlier, that the tools write attributed records with a format version: that held for the stub the tool creates and not for a finished body, which is the path the skills use for checkpoints and completions. A fresh auditor, not the author of the claim, found it by reading the code; the author of the claim had tested only the stub.
 
 ## 2026-11-28 — image-rename-stormp-full-regeneration
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Reverse the Storm P PNG retouch and the newly generated WebP derivatives. Keep the Foundations plate and ACM SVG changes because they are separate assets with straightforward text/content updates. Prepare `imageprompt.txt` for full regeneration and stop before generation until the available model is identified.
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Reverse the Storm P PNG retouch and the newly generated WebP derivatives. Keep the Foundations plate and ACM SVG changes because they are separate assets with straightforward text/content updates. Prepare `imageprompt.txt` for full regeneration and stop before generation until the available model is identified.
 
 ## 2026-11-28 — acs-v9.0.0-release-1-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Release metadata has its own execution evidence: a passing test suite is necessary but insufficient if the CFF, changelog, archive DOI, GitHub notes, and live Zenodo description disagree.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Release metadata has its own execution evidence: a passing test suite is necessary but insufficient if the CFF, changelog, archive DOI, GitHub notes, and live Zenodo description disagree.
 
 ## 2026-11-28 — acs-v9.0.0-release-1-completion
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The first checkpoint commit omitted its four trigger-evaluation lines. The verifier caught this before release; the missing lines were appended to the still-current checkpoint entry, generated markers were refreshed, and verification reran before tagging.
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The first checkpoint commit omitted its four trigger-evaluation lines. The verifier caught this before release; the missing lines were appended to the still-current checkpoint entry, generated markers were refreshed, and verification reran before tagging.
 
 ## 2026-11-29 — current-acs-branding-sweep
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A repository rename is incomplete while its installers still teach the former product name. Operational output is a current public surface, not historical evidence, and must move with the canonical identity.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A repository rename is incomplete while its installers still teach the former product name. Operational output is a current public surface, not historical evidence, and must move with the canonical identity.
 
 ## 2026-11-29 — current-acs-cross-link-audit
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Permanent redirects are recovery infrastructure, not canonical source metadata. Current repositories should point directly to the new address even when the old address still resolves.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Permanent redirects are recovery infrastructure, not canonical source metadata. Current repositories should point directly to the new address even when the old address still resolves.
 
 ## 2026-11-29 — acs-safe-memory-iter1-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] For a prose-and-helper implementation, honesty about acceptance state is the first safety boundary: local persistence is evidence of a write, not proof that shared policy accepted it.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] For a prose-and-helper implementation, honesty about acceptance state is the first safety boundary: local persistence is evidence of a write, not proof that shared policy accepted it.
 
 ## 2026-11-29 — acs-safe-memory-iter2-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A safety rule repeated in four skills needs a verifier, not a promise that future edits will stay aligned.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A safety rule repeated in four skills needs a verifier, not a promise that future edits will stay aligned.
 
 ## 2026-11-29 — acs-safe-memory-iter3-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Stub-only completeness is not enough: the helper must enforce the same visible uncertainty at the finished-body boundary.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Stub-only completeness is not enough: the helper must enforce the same visible uncertainty at the finished-body boundary.
 
 ## 2026-11-29 — acs-safe-memory-iter4-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A safe implementation contract can be undermined by a public claim that names an older or stronger conformance bar than the code satisfies.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A safe implementation contract can be undermined by a public claim that names an older or stronger conformance bar than the code satisfies.
 
 ## 2026-11-29 — acs-safe-memory-iter5-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A hostile-memory test is useful when it names both malicious content and missing trust state; testing only the injected sentence misses the real acceptance/projection policy boundary.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A hostile-memory test is useful when it names both malicious content and missing trust state; testing only the injected sentence misses the real acceptance/projection policy boundary.
 
 ## 2026-11-29 — acs-safe-memory-iter6-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] For ACS, “contract complete” includes release truthfulness: changed behavior hidden under old skill metadata can make empirical evidence misidentify the artifact under test.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] For ACS, “contract complete” includes release truthfulness: changed behavior hidden under old skill metadata can make empirical evidence misidentify the artifact under test.
 
 ## 2026-11-29 — learn-acs-safe-memory-contract-arc
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] ACS has enough local contract evidence to let other umbrella projects consume its boundary, but its own learning must continue to state that local persistence, a receipt reference, and a platform guarantee are different claims.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] ACS has enough local contract evidence to let other umbrella projects consume its boundary, but its own learning must continue to state that local persistence, a receipt reference, and a platform guarantee are different claims.
 
 ## 2026-11-29 — reconcile-acs-safe-memory-checkpoint-order
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The previous safe-memory arc treated file position and commit history as equivalent. The independent evaluators disproved that; from this point the verifier checks that each new legacy trail is a literal append over the prior committed EOF.
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The previous safe-memory arc treated file position and commit history as equivalent. The independent evaluators disproved that; from this point the verifier checks that each new legacy trail is a literal append over the prior committed EOF.
 
 ## 2026-11-29 — acs-convergence-repair-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The previous silence failed because the code path, authority path, projection path, evidence path and claim path had different definitions of “accepted.” One shared state transition and one append-order verifier close the common mechanism.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The previous silence failed because the code path, authority path, projection path, evidence path and claim path had different definitions of “accepted.” One shared state transition and one append-order verifier close the common mechanism.
 
 ## 2026-11-29 — acs-convergence-repair-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Independent evaluators found the same common mechanism at different edges: state declarations were not the state parser, and the checker did not own the whole lifecycle. The repair centralizes those semantics.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Independent evaluators found the same common mechanism at different edges: state declarations were not the state parser, and the checker did not own the whole lifecycle. The repair centralizes those semantics.
 
 ## 2026-11-29 — learn-acs-three-family-repair-arc
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] “Real silence” is a lease on an unchanged artifact from fresh independent evaluators. The authoring side may repair findings and rerun checks, but cannot count its own repair completion toward that lease.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] “Real silence” is a lease on an unchanged artifact from fresh independent evaluators. The authoring side may repair findings and rerun checks, but cannot count its own repair completion toward that lease.
 
 ## 2026-11-29 — evaluator-round-protocol-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] “All three models ran” is not the protocol. The counting object is an immutable artifact plus a fresh-session family round; model continuity is useful for repair, not for independent silence.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] “All three models ran” is not the protocol. The counting object is an immutable artifact plus a fresh-session family round; model continuity is useful for repair, not for independent silence.
 
 ## 2026-11-29 — countable-round-protocol-implementation-complete
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The counting unit is the immutable artifact plus a fresh-family round, not conversation continuity.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The counting unit is the immutable artifact plus a fresh-family round, not conversation continuity.
 
 ## 2026-11-30 — relay1-silence-identity-checkpoint
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The counting arc keeps defining evidence objects by their storage location (commit, file position, header) rather than by what they attest to. Each repair closed one place where storage and meaning diverged. The governing variable is not yet wrong (Goal and PRINCIPLES already separate the artifact from its evaluation record); the implementation drifted from it. This is a single-loop fix, and no Goal revision is warranted.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The counting arc keeps defining evidence objects by their storage location (commit, file position, header) rather than by what they attest to. Each repair closed one place where storage and meaning diverged. The governing variable is not yet wrong (Goal and PRINCIPLES already separate the artifact from its evaluation record); the implementation drifted from it. This is a single-loop fix, and no Goal revision is warranted.
 
 ## 2026-11-30 — relay1-silence-identity-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Making the countable-round protocol *stricter* without checking how the vote is recorded made it unexecutable. The checks were tested on repair commits, never on the action they exist to count: a silence vote that is recorded and committed. Falsifiable claim: the next evaluator in this relay can declare silence, record it, pass the hook, and leave the evaluated identity intact without touching any non-trail file. If any part of that fails, the counting protocol is still not executable.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Making the countable-round protocol *stricter* without checking how the vote is recorded made it unexecutable. The checks were tested on repair commits, never on the action they exist to count: a silence vote that is recorded and committed. Falsifiable claim: the next evaluator in this relay can declare silence, record it, pass the hook, and leave the evaluated identity intact without touching any non-trail file. If any part of that fails, the counting protocol is still not executable.
 
 ## 2026-11-30 — relay1-silence-identity-completion
 
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The checkpoint planned a separate checkpoint commit and "no verifier code change". Both were reversed. The checkpoint was written to the append-only trail before any change but stayed uncommitted, and it is committed together with this completion. The verifier check is part of the same defect: under rule 2, a silence vote that must also rewrite `learning.md` changes evaluated content and voids its own round. 2. `verify.py`: a `learning.md` that names no existing trail entry in backticks, or is not labelled a derived view, still fails. A view that is behind the trail now prints `NOTE - ... N trail entr(y/ies) behind; treat it as stale until Learn refreshes it`. That matches Improve step 1 and Record ("refreshed only by Learn"). Staleness stays visible on every run, and a fabricated source label still fails. I judge this a gain in evidence integrity, not a capability reduction. It is flagged here so the author can disagree. 3. `harness/BENCHMARKS.md`: rule 2 says that recording an evaluation is not an artifact change. It gives the identity check (`git diff --quiet <voted-sha> <sha> -- . ':(exclude).acm/audit-trail.md' ':(exclude).acm/records' ':(exclude).acm/generated'`), states that `learning.md` is evaluated content (Learn waits until the round closes), and covers bound memory. Relay step 4 now says "records and commits only its evaluation". How-to step 3 points to rule 7 instead of the legacy `session-file:`, and step 4 updates the Results Matrix only when a round closes. 4. Tests: `LearningSourceTests` covers a lagging view (no failure, visible note), a current view, and an unknown source without a derived label (fails).
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The checkpoint planned a separate checkpoint commit and "no verifier code change". Both were reversed. The checkpoint was written to the append-only trail before any change but stayed uncommitted, and it is committed together with this completion. The verifier check is part of the same defect: under rule 2, a silence vote that must also rewrite `learning.md` changes evaluated content and voids its own round. 2. `verify.py`: a `learning.md` that names no existing trail entry in backticks, or is not labelled a derived view, still fails. A view that is behind the trail now prints `NOTE - ... N trail entr(y/ies) behind; treat it as stale until Learn refreshes it`. That matches Improve step 1 and Record ("refreshed only by Learn"). Staleness stays visible on every run, and a fabricated source label still fails. I judge this a gain in evidence integrity, not a capability reduction. It is flagged here so the author can disagree. 3. `harness/BENCHMARKS.md`: rule 2 says that recording an evaluation is not an artifact change. It gives the identity check (`git diff --quiet <voted-sha> <sha> -- . ':(exclude).acm/audit-trail.md' ':(exclude).acm/records' ':(exclude).acm/generated'`), states that `learning.md` is evaluated content (Learn waits until the round closes), and covers bound memory. Relay step 4 now says "records and commits only its evaluation". How-to step 3 points to rule 7 instead of the legacy `session-file:`, and step 4 updates the Results Matrix only when a round closes. 4. Tests: `LearningSourceTests` covers a lagging view (no failure, visible note), a current view, and an unknown source without a derived label (fails).
 
 ## 2026-11-30 — learn-relay1-silence-identity
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The previous header (`countable-round-protocol-implementation-complete`) had been set by an Improve commit with no Learn record. Freshness labels need the verifier's new lag note, not header matching, to stay truthful.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The previous header (`countable-round-protocol-implementation-complete`) had been set by an Improve commit with no Learn record. Freshness labels need the verifier's new lag note, not header matching, to stay truthful.
 
 ## 2026-11-30 — verify-cli-help-completion
 
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A tiny CLI wrapper can improve newcomer affordances without changing the verified invariants: `main()` remains stable for hooks/tests, while `--help` becomes discoverable.
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A tiny CLI wrapper can improve newcomer affordances without changing the verified invariants: `main()` remains stable for hooks/tests, while `--help` becomes discoverable.
 
 ## 2026-11-30 — record-isolation-state-boundary-checkpoint
 
@@ -246,6 +202,50 @@ Showing the most recent 60 markers. 377 older marker(s) are in `trail-markers-ar
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=unknown, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] A successful tool completion establishes that an observable operation completed; it does not establish semantic application of the material read. Future pilot reporting must keep delivery evidence distinct from reasoning or compliance evidence.
 
+## 2026-11-30 — lf13-time-detection-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] acm-personal already fails memory_check with 266 failures (189 records without the canonical heading). The detector exists but is not run on that memory, so checks added here only help where it is run.
+
+## 2026-11-30 — lf13-time-detection-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The EAOM probe record called times like `14.52.43Z` "wrong separators". ACS's own fixtures use dotted times (`01.02.03Z`); only the local time labelled as UTC was a defect.
+
+## 2026-11-30 — record-through-helper-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] This entry, like the others in this session, was written by hand rather than through the helper, because this trail is legacy and the helper's legacy path only appends a TODO stub. The clause therefore bites hardest on bound memory, where --body-file completes a finished record.
+
+## 2026-11-30 — skill-provenance-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The first PowerShell version used Get-FileHash and failed in the test environment (Windows PowerShell could not load it), and a missing git repository raised a terminating error under ErrorActionPreference Stop; replaced with .NET SHA256 and a scoped preference.
+
+## 2026-11-30 — headingless-record-files-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] With two registered memories (personal and work), memory-wide work must name its memory; the tool's refusal to guess enforces the memory-wide goal's separation of personal and work memory.
+
+## 2026-11-30 — headingless-record-files-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] EAOM records use '## Section' for their sections, so supplying the heading alone made them read as several entries; a file without its own heading now also has its level-2 headings read as sections. An existing test asserted the old strict rule (a headingless file raises); it now asserts the isolation it protected.
+
+## 2026-11-30 — headingless-record-files-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The new resolution tests first ran inside this repository's tree, which made the 'plain' folder part of a git repository; they now use a folder under the system temp path.
+
+## 2026-11-30 — quick-wins-completion
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] Q2 was mostly in place: readers already flagged absent policy fields, but as 'unresolved', indistinguishable from an honest declaration. The change makes omission ('missing') distinct.
+
+## 2026-11-30 — quick-wins-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unavailable, conflict=none known, retention=unresolved, sensitivity-or-data-class=unresolved, training-use-policy=unresolved] The first version shadowed the new parameter with the manifest's 'source' string and broke 15 tests; renamed to 'clone'.
+
+## 2026-12-01 — trail-2026-11-30-correction
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] One class of defect recurred through the whole arc: skill provenance, record time, policy fields, records written by hand, and (2026-12-01) actor attribution. In each, the writer's omission or error was invisible until a tool checked it, and each fix moved the check into a tool instead of asking the writer to remember. These sixteen entries are the same defect a level up: the rule required trigger lines, the writer forgot them, and nothing ran the check before the commit. The answer each time has been the same. Do not trust the writer; make the tool that writes or accepts the record check it.
+
+## 2026-12-01 — trail-2026-11-30-correction
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Commit aba0d8f rewrote earlier trail text: it changed 14 `time:` values from dot to colon separators without changing the times (13.58.04, 15.09.03, 15.15.00, 15.25.49, 15.27.20, 15.28.03, 15.37.00, 16.04.26, 16.13.18, 16.18.58, 16.19.48, 16.43.39, 16.50.21 and 17.49.03, all 2026-11-30T..Z). The original text stays in git history at aba0d8f^. Restoring it would be a second edit, so verify.py accepts this one commit by full hash while this entry is in the trail.
+
 ---
 
-**60 markers — 43 realisations, 17 reversals**
+**60 markers — 44 realisations, 16 reversals**

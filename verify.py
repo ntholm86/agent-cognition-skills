@@ -302,6 +302,13 @@ def check_log_format() -> list[str]:
     return failures
 
 
+# Commits that rewrote earlier trail text, each acknowledged by a later trail entry
+# that restates the original. Accepted only by full hash and only while that entry exists.
+ACKNOWLEDGED_TRAIL_EDITS = {
+    "aba0d8fb75a336bd8e2bfed3c5b32b3d2167a723": "trail-2026-11-30-correction",
+}
+
+
 def check_legacy_trail_append_only() -> list[str]:
     if SCOPE != LEGACY_SCOPE or not (LEGACY_SCOPE / "audit-trail.md").is_file():
         return []
@@ -366,7 +373,10 @@ def check_legacy_trail_append_only() -> list[str]:
                 changed = changed_result.stdout.decode(
                     "utf-8", errors="replace"
                 ).replace("\r\n", "\n")
-                if not changed.startswith(previous):
+                acknowledged = ACKNOWLEDGED_TRAIL_EDITS.get(commit)
+                if not changed.startswith(previous) and not (
+                    acknowledged and f"\u2014 {acknowledged}\n" in current_text
+                ):
                     failures.append(
                         f"{commit[:7]} changed {relative} before prior EOF"
                     )
@@ -715,6 +725,24 @@ GRANDFATHERED_ENTRIES: dict[str, set[str]] = {
     # Fired trigger written without the macro-Hansei heading; supplied by
     # "plain-memory-file-names-hansei-correction".
     "plain-memory-file-names": {"trigger"},
+    # 2026-11-30 entries committed without the four-trigger evaluation (and, for
+    # goal-lf13-interface, skill and outcome); supplied by "trail-2026-11-30-correction".
+    "goal-skill-provenance": {"trigger"},
+    "goal-record-time-order": {"trigger"},
+    "lf13-time-detection-checkpoint": {"trigger"},
+    "lf13-time-detection-completion": {"trigger"},
+    "record-through-helper-checkpoint": {"trigger"},
+    "record-through-helper-completion": {"trigger"},
+    "skill-provenance-checkpoint": {"trigger"},
+    "skill-provenance-completion": {"trigger"},
+    "headingless-record-files-checkpoint": {"trigger"},
+    "headingless-record-files-completion": {"trigger"},
+    "memory-check-at-start-checkpoint": {"trigger"},
+    "memory-check-at-start-completion": {"trigger"},
+    "quick-wins-checkpoint": {"trigger"},
+    "quick-wins-completion": {"trigger"},
+    "goal-tool-provenance": {"trigger"},
+    "goal-lf13-interface": {"trigger", "metadata"},
     # Session-file references that predate/immediately-follow the fidelity
     # contract date but whose referenced files were never committed. The
     # content cannot be reconstructed without fabricating history.

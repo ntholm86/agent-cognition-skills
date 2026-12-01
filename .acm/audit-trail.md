@@ -24795,3 +24795,55 @@ goal 7). Bar 10 stays as the detection interface; its outcome and proof are
 unchanged. Source: EAOM record 20261130T182309Z-re-review-3-fixes-complete.
 Also corrected the time separators in goal-tool-provenance (17.49.03 to
 17:49:03; same value).
+
+## 2026-12-01 — trail-2026-11-30-correction
+
+- target: the 2026-11-30 trail entries from goal-skill-provenance to goal-lf13-interface, and commit aba0d8f (correction)
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator "Yes i do - use the improve skill" (2026-12-01)
+- skill: Trail (correction)
+- outcome: trigger evaluations and missing metadata supplied here; 16 slugs grandfathered in verify.py; aba0d8f acknowledged
+- delta: verify.py failed with 70 issues -> passes; earlier entries unchanged
+
+Sixteen entries written on 2026-11-30 (goal-skill-provenance,
+goal-record-time-order, lf13-time-detection-checkpoint/-completion,
+record-through-helper-checkpoint/-completion, skill-provenance-checkpoint/
+-completion, headingless-record-files-checkpoint/-completion,
+memory-check-at-start-checkpoint/-completion, quick-wins-checkpoint/
+-completion, goal-tool-provenance, goal-lf13-interface) carry no four-trigger
+evaluation, and they were committed without running verify.py.
+goal-lf13-interface also lacks two fields; they are `skill: goal` and
+`outcome: EAOM LF-13 prevention moved to the ACM acceptance boundary; bar 10
+stays the detection interface`. Append-only discipline forbids editing these
+entries, so the evaluations are supplied here. They were evaluated now from
+the entry text, not at the time.
+
+[!REVERSAL] Commit aba0d8f rewrote earlier trail text: it changed 14 `time:`
+values from dot to colon separators without changing the times (13.58.04,
+15.09.03, 15.15.00, 15.25.49, 15.27.20, 15.28.03, 15.37.00, 16.04.26, 16.13.18,
+16.18.58, 16.19.48, 16.43.39, 16.50.21 and 17.49.03, all 2026-11-30T..Z). The
+original text stays in git history at aba0d8f^. Restoring it would be a second
+edit, so verify.py accepts this one commit by full hash while this entry is
+in the trail.
+
+### Across-trail macro-Hansei
+
+[!REALIZATION] One class of defect recurred through the whole arc: skill
+provenance, record time, policy fields, records written by hand, and
+(2026-12-01) actor attribution. In each, the writer's omission or error was
+invisible until a tool checked it, and each fix moved the check into a tool
+instead of asking the writer to remember. These sixteen entries are the same
+defect a level up: the rule required trigger lines, the writer forgot them,
+and nothing ran the check before the commit. The answer each time has been
+the same. Do not trust the writer; make the tool that writes or accepts the
+record check it.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED for the arc; macro-Hansei above.
+- *About to declare silence:* not fired; every entry made or planned a change.
+- *Contradicts prior [!REALIZATION]:* not fired; the realizations in lf13-time-detection-completion and record-through-helper-completion are confirmed, not contradicted.
+- *Operator explicitly asked:* not fired for the entries; this correction was asked for.
