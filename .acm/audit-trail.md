@@ -24938,3 +24938,35 @@ acm-personal `records/20261201T082201Z-goal-simplicity-requirement`.
 - *About to declare silence:* not fired; the goal changed.
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired; a goal change, not an arc read.
+
+## 2026-12-01 — run-acm-reference-examples
+
+- target: harness/tools/memory_check.py, harness/tests/test_reference_layout.py, CI
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator "Yes do that - Please continue" (2026-12-01): Improve on ACS under its goal's Simplicity requirement
+- skill: improve
+- outcome: ACS runs ACM's reference-layout examples; memory_check has one current_section reader and accepts indented markers
+- delta: memory_check current_section(); new test (3 tests, 7 marker cases); CI clones ACM; CHANGELOG
+
+[!DECISION] Under the goal's Simplicity requirement (and bar 7, SACM
+compliance) ACS runs the same examples AI Steward runs, so the record fields
+and goal-marker rule cannot drift between them. Prediction: the record stub
+already carries all 22 required fields, and only the indented-marker case
+fails on the old regex. Held: the stub passed unchanged, and the only reading
+change is that indented markers are accepted.
+
+Examined and not acted on: one copy of each shared skill rule plus the
+standalone fallbacks (about 1,950 words, about 1,000 per Improve run). The
+installers always install Record with the operational skills, but the skills
+still promise standalone installation, so removing that promise is a
+capability reduction and goes to the operator first.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired; one instance of the drift class named in trail-2026-11-30-correction, now covered by shared examples.
+- *About to declare silence:* not fired; a change was made.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired; the operator asked for the Improve run, not an arc read.

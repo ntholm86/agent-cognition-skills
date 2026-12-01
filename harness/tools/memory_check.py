@@ -66,8 +66,9 @@ STATE_FIELDS = (
     "independent-evidence-state",
     "independent-evidence-receipt",
 )
-OPEN = re.compile(r"^<!-- current-goal: complete -->\s*$", re.M)
-CLOSE = re.compile(r"^<!-- goal-history -->\s*$", re.M)
+# A marker is a line holding only the marker (ACM reference-layout examples); a mention in prose is not one.
+OPEN = re.compile(r"^[ \t]*<!-- current-goal: complete -->[ \t]*$", re.M)
+CLOSE = re.compile(r"^[ \t]*<!-- goal-history -->[ \t]*$", re.M)
 
 
 def _load_record_tool():
@@ -125,13 +126,21 @@ def scopes(root: Path) -> list[Path]:
     return found
 
 
-def check_goal(path: Path) -> list[str]:
-    text = path.read_text(encoding="utf-8", errors="replace")
+def current_section(text: str) -> tuple[str | None, bool]:
+    """(the bounded current section or None, whether the markers are well formed)."""
     opened = OPEN.search(text)
     closed = CLOSE.search(text, opened.end()) if opened else None
-    if bool(OPEN.search(text)) != bool(CLOSE.search(text)) or (opened and not closed):
+    if bool(opened) != bool(CLOSE.search(text)) or (opened and not closed):
+        return None, False
+    return (text[opened.end():closed.start()].strip() if opened and closed else None), True
+
+
+def check_goal(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    bounded, well_formed = current_section(text)
+    if not well_formed:
         return ["the current-goal and goal-history lines must both be present, in that order"]
-    current = text[opened.end():closed.start()] if opened and closed else text
+    current = text if bounded is None else bounded
     gate = re.search(r"^## Human gate\s*$(.*?)(?=^## |\Z)", current, re.M | re.S)
     if not gate:
         return ["the current mandate has no '## Human gate' section"]

@@ -24,6 +24,9 @@ jobs:
       - name: Run verify.py
         run: python verify.py
 
+      - name: Fetch the ACM reference-layout examples (beside this repository)
+        run: git clone --depth 1 https://github.com/ntholm86/agent-context-memory ../agent-context-memory
+
       - name: Run Python unit tests
         run: python -m unittest discover -s harness/tests -v
 

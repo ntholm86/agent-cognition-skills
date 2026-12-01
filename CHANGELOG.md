@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **ACS runs ACM's reference-layout examples.** A new test reads `reference-layout/conformance.json` from ACM (the same file AI Steward runs): the record stub must carry every required field, `memory_check` may check only required fields and the known actor modes, and its goal-marker reading must give the expected current section for every case. `memory_check` now accepts an indented marker line, as the examples do; a marker mentioned in prose still does not count. CI clones ACM beside the repository; the test fails if it is missing.
+
 - **Improve looks for one change that removes several things.** The Waste lens is now "Waste and duplication": besides what does not earn its existence, it looks for the same rule, field list, step or concept in several places, and prefers the change that removes several at once, in the order that avoids polishing what a later change deletes. A removal counts only when every safety or quality property it touches names where it still lives afterwards; otherwise it is loss. On a whole stack it looks across components, and it runs on purpose whenever a change had to edit the same thing in two or more places. `improve/SKILL.md` 3.29.1 -> 3.30.0.
 
 - **The PowerShell hook installer works outside Windows and without `Get-FileHash`.** On Linux and macOS it copied the hook without the executable bit, so Git skipped it silently and unrecorded commits went through; it now runs `chmod +x`, as the Bash installer does, and the hook source is executable in the repository. It compares hooks byte for byte instead of calling `Get-FileHash`, which some PowerShell sessions cannot load. The installer tests give Git Bash its own tools on Windows. These failures were hidden in CI behind an earlier failing step.
