@@ -1560,6 +1560,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The skill's name was used live in only four places across 31 repositories (this suite, one site, another site's two lines, one dated case study); the 7,000 other mentions were the concept or append-only history. Surveying by precise regex rather than by word count turned an apparent everywhere-rename into a bounded one. Blind spot: the published GitHub Pages and nilsholmager.com are not yet updated, and the Zenodo archives keep the old name. Pushback: some prose still says "the trail", which now sits next to a skill called Record; that is the author's explicit choice.
 
+## 2026-11-21 — trail-skill-renamed-record
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Two single-pair edits to INSTALLING.md and the installer test applied as one-character replacements (a PowerShell array-flattening quirk): every backtick became "/" and every quote became "i". Caught by the "0 matches" count and a character count against HEAD before any commit; both files were restored from git and the edits redone correctly. A second slip turned a shell "fi" into a form feed; fixed and syntax-checked. Lesson: after scripted edits, compare each changed file's character counts against HEAD.
+
 ---
 
-**389 markers — 333 realisations, 56 reversals**
+**390 markers — 333 realisations, 57 reversals**

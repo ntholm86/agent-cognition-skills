@@ -25,8 +25,7 @@ BLOCKING_CHECKS = (
     "check_no_mojibake",
     "check_required_markdown_docs",
     "check_stale_path_tokens",
-    "check_acm_scope_traversal_consistency",
-    "check_safe_memory_use_consistency",
+    "check_memory_rules_one_copy",
     "check_session_files",
     "check_transcript_references",
     "check_session_fidelity_structure",
@@ -153,7 +152,7 @@ class CitationVersionTests(unittest.TestCase):
 
 class SafeMemoryUseConsistencyTests(unittest.TestCase):
     def test_primary_consumer_contracts_are_consistent(self):
-        self.assertEqual(verify.check_safe_memory_use_consistency(), [])
+        self.assertEqual(verify.check_memory_rules_one_copy(), [])
 
     def test_poisoned_memory_fixture_stays_degraded_evidence(self):
         fixture = Path(__file__).with_name("fixtures") / "poisoned-memory.json"

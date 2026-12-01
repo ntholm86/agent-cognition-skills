@@ -24970,3 +24970,77 @@ capability reduction and goes to the operator first.
 - *About to declare silence:* not fired; a change was made.
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired; the operator asked for the Improve run, not an arc read.
+
+## 2026-12-01 — suite-install-one-copy-checkpoint
+
+- target: intent, goal, improve, learn, probe and record SKILL.md (shared memory rules, standalone fallbacks)
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator "Yes do that - Please continue" (2026-12-01), on one copy of each shared rule with a stop when Record is missing
+- skill: improve
+- outcome: checkpoint
+- delta: none yet
+
+[!DECISION] The goal asks a new developer to "install the suite" and makes
+Improve the single entry point applying Intent and Record; the installers
+always install Record with the operational skills. The skills still promise
+standalone installation and carry their own copies of three memory rules for
+it. One copy each moves to (or stays in) Record's "Where memory lives"; every
+other skill keeps one pointer paragraph plus its own skill-specific sentence,
+and stops when Record or Intent is missing (fail closed, the safe state)
+instead of improvising from a copy. Entry-content lists stay; only their
+fallback framing goes.
+
+Prediction: about 1,900 fewer words across the skills, about 1,000 fewer in
+each Improve run; verify.py and all tests pass; no rule is lost (each removed
+sentence is checked against Record's text first).
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired at checkpoint.
+- *About to declare silence:* not fired.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired.
+
+## 2026-12-01 — suite-install-one-copy-completion
+
+- target: intent, goal, improve, learn, probe and record SKILL.md; verify.py
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator "Yes do that - Please continue" (2026-12-01)
+- skill: improve
+- completes: suite-install-one-copy-checkpoint
+- outcome: Record holds each memory rule once; five skills point to it and stop when Record or Intent is missing; one verify check guards wording and forbids copies
+- delta: intent 1.18.0, goal 4.1.0, improve 3.31.0, learn 3.4.0, probe 3.10.0, record 3.15.0; verify.py check 15 merged; 19,723 -> 18,624 words
+
+Done as decided. Verification: verify.py passes; 125 tests pass. An
+independent review found every removed rule present in Record, and one gap:
+the new check looked only for two rule headings, so Record could lose a
+rule's substance unnoticed. The check now requires the wording that carries
+each rule (chain order, higher scope wins, the `.acm-root` ceiling, markers on
+their own line, section not authority, full read when malformed); deleting
+the ceiling sentence now fails it.
+
+[!REVERSAL] Predicted about 1,900 fewer words overall and about 1,000 per
+Improve run. Actual: 1,099 fewer (5.6 percent) and 502 per run (4.1 percent).
+The estimate counted whole fallback passages, but their entry lists stayed,
+and the new pointers and the paragraph moved into Record add back about 400
+words.
+
+**Reflection.** Model claim: a skill that stops when Record is missing is
+safer than one carrying a private copy, because the copy can drift while the
+stop cannot. Blind spot: a host that loads skills selectively by relevance
+(rather than all installed skills) could treat Record as absent; not tested.
+Pushback a reader would raise: "4 percent is small." True for one run; it is
+paid on every run, and the larger gain is one place to change a safety rule.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired; this removes the copies that the drift class needs, rather than adding another guard.
+- *About to declare silence:* not fired; changes were made.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired; the operator asked for the Improve run.

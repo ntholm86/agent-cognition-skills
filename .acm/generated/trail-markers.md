@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 389 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-11-21 — trail-skill-renamed-record
-
-**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Two single-pair edits to INSTALLING.md and the installer test applied as one-character replacements (a PowerShell array-flattening quirk): every backtick became "/" and every quote became "i". Caught by the "0 matches" count and a character count against HEAD before any commit; both files were restored from git and the edits redone correctly. A second slip turned a shell "fi" into a form feed; fixed and syntax-checked. Lesson: after scripted edits, compare each changed file's character counts against HEAD.
+Showing the most recent 60 markers. 390 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-11-21 — sixth-review-fixes-record
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 389 older marker(s) are in `trail-markers-ar
 ## 2026-12-01 — hook-installer-fixes
 
 **[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A guard that is skipped without a word looks the same as a guard that passed. The hook was skipped; earlier, a red verify step hid the failing tests behind it. Both read as "nothing to fix". A check is only evidence when its absence is loud: here, an installer test that commits and expects a refusal.
+
+## 2026-12-01 — suite-install-one-copy-completion
+
+**[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Predicted about 1,900 fewer words overall and about 1,000 per Improve run. Actual: 1,099 fewer (5.6 percent) and 502 per run (4.1 percent). The estimate counted whole fallback passages, but their entry lists stayed, and the new pointers and the paragraph moved into Record add back about 400 words.
 
 ---
 

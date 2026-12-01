@@ -37,10 +37,9 @@ Checks:
     lexical reversal cues without a `[!REVERSAL]` marker. Matches are advisory:
     they do not establish that a decision changed.
 16. `CITATION.cff` states the version of the newest `CHANGELOG.md` entry.
-15. `improve/SKILL.md`, `learn/SKILL.md`, `intent/SKILL.md`, and
-    `goal/SKILL.md` each carry the ACM §4 Memory Repository and Scopes paragraph with
-    the identical reference to Record's single definition of memory resolution
-    and the governing chain — catches a copy drifting into its own rule.
+15. Record holds the memory rules once (governing chain, safe memory use,
+    bounded goal reads); Intent, Goal, Improve, Learn and Probe each carry the
+    same pointer, which stops when Record is missing, and no copy of a rule.
 17. Public iteration claims are bounded by a fresh machine audit and cannot
     restore the invalidated “314 self-improvement iterations” headline without
     a denominator-aligned evidence result.
@@ -163,17 +162,18 @@ STALE_PATH_DOCS = [
     "probe/SKILL.md",
 ]
 
-ACM_SCOPE_TRAVERSAL_FILES = [
+MEMORY_POINTER_FILES = [
     "improve/SKILL.md",
     "learn/SKILL.md",
     "intent/SKILL.md",
     "goal/SKILL.md",
     "probe/SKILL.md",
 ]
-ACM_SCOPE_TRAVERSAL_INVARIANT = (
-    "read the governing chain as [Record defines it](../record/SKILL.md#where-memory-lives) \u2014 "
-    "memory-wide, then repository, then path, then task goal, broadest first; the higher scope wins; "
-    "nothing above `.acm-root` and no walking up the code tree."
+MEMORY_POINTER = (
+    "**Memory (ACM \u00a74).** Resolve the active scope, read the governing chain, use memory safely and read "
+    "a goal's bounded current section exactly as [Record defines them](../record/SKILL.md#where-memory-lives). "
+    "ACS is installed as a suite: if Record is not installed, stop and say so instead of reading or writing "
+    "memory without it."
 )
 SAFE_MEMORY_USE_INVARIANT = (
     "**Safe memory use.** Apply [Record's memory-use boundary](../record/SKILL.md#where-memory-lives): "
@@ -502,39 +502,39 @@ def check_stale_path_tokens() -> list[str]:
     return failures
 
 
-def check_acm_scope_traversal_consistency() -> list[str]:
-    """Fail when a primary skill's ACM \u00a74 reference drifts from the canonical form.
+# The wording in Record that carries each rule's meaning; losing any of it fails, not only losing a heading.
+RECORD_MEMORY_RULES = (
+    SAFE_MEMORY_USE_INVARIANT,
+    "Memory-wide `goal.md` \u2192 repository \u2192 each enclosing path scope, outermost first \u2192 task `goal.md`.",
+    "the higher scope wins, and a lower one may narrow but never contradict it.",
+    "Never read above `.acm-root` and never walk up the code tree for mandates.",
+    "each on a line of its own and in that order",
+    "the comments identify a section, not authority.",
+    "If either comment is absent, malformed, or out of order, read the full file.",
+)
 
-    improve/learn/intent/goal each read the governing chain before
-    forming their own reasoning (ACM \u00a74 Memory Repository and Scopes) and must defer to
-    Record's single definition in the same words, so a future edit to the rule
-    cannot silently update one file and miss the others. This mirrors the drift class that previously required repair in
-    PRINCIPLES.md, CHANGELOG.md, and trail/README.md (splice defects) \u2014 here caught
-    mechanically instead of by a fresh-session evaluator noticing by hand.
+
+def check_memory_rules_one_copy() -> list[str]:
+    """Record holds the memory rules once; each other primary skill points to them in the same words.
+
+    The pointer carries the stop when Record is missing, so no skill runs on a stale private copy, and
+    a copy of the safe-memory rule anywhere else fails, so the duplication cannot creep back.
     """
     failures: list[str] = []
-    for rel in ACM_SCOPE_TRAVERSAL_FILES:
+    record = ROOT / "record" / "SKILL.md"
+    record_text = record.read_text(encoding="utf-8") if record.exists() else ""
+    for rule in RECORD_MEMORY_RULES:
+        if rule not in record_text:
+            failures.append(f"record/SKILL.md is missing the canonical memory rule text {rule[:60]!r}")
+    for rel in MEMORY_POINTER_FILES:
         path = ROOT / rel
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8")
-        if "ACM \u00a74 Memory Repository and Scopes" not in text:
-            failures.append(f"{rel} is missing the 'ACM \u00a74 Memory Repository and Scopes' paragraph")
-            continue
-        if ACM_SCOPE_TRAVERSAL_INVARIANT not in text:
-            failures.append(
-                f"{rel}'s ACM \u00a74 reference has drifted from the canonical form "
-                f"(expected exact substring: {ACM_SCOPE_TRAVERSAL_INVARIANT!r})"
-            )
-    return failures
-
-
-def check_safe_memory_use_consistency() -> list[str]:
-    failures: list[str] = []
-    for rel in ACM_SCOPE_TRAVERSAL_FILES:
-        path = ROOT / rel
-        if path.exists() and SAFE_MEMORY_USE_INVARIANT not in path.read_text(encoding="utf-8"):
-            failures.append(f"{rel} is missing or has drifted from the shared safe-memory-use contract")
+        if MEMORY_POINTER not in text:
+            failures.append(f"{rel} is missing or has drifted from the memory pointer (expected: {MEMORY_POINTER!r})")
+        if "**Safe memory use.**" in text or "**Bounded goal reads.**" in text:
+            failures.append(f"{rel} carries its own copy of a memory rule that Record holds")
     return failures
 
 
@@ -1060,8 +1060,7 @@ def main() -> int:
     all_failures.extend(check_no_mojibake())
     all_failures.extend(check_required_markdown_docs())
     all_failures.extend(check_stale_path_tokens())
-    all_failures.extend(check_acm_scope_traversal_consistency())
-    all_failures.extend(check_safe_memory_use_consistency())
+    all_failures.extend(check_memory_rules_one_copy())
     all_failures.extend(check_session_files())
     all_failures.extend(check_transcript_references())
     all_failures.extend(check_session_fidelity_structure())

@@ -1,6 +1,6 @@
 {
   "source": ".acm/audit-trail.md",
-  "parsed_entries": 444,
+  "parsed_entries": 446,
   "claims": {
     "documented_self_targeted_runs_2026_08_20": 377,
     "previously_slug_classified_self_improvement": 314,
@@ -42,18 +42,18 @@
     "procedure_gap_count": 291
   },
   "current_trail": {
-    "entries": 444,
+    "entries": 446,
     "external_primary": 3,
-    "self_targeted_candidates": 441,
+    "self_targeted_candidates": 443,
     "record_quality": {
       "partial-procedure-record": 186,
-      "insufficient-procedure-record": 88,
+      "insufficient-procedure-record": 90,
       "full-procedure-record": 167
     },
     "full_procedure_records_with_todo": 5,
-    "checkpoint_link_evidence": 39,
+    "checkpoint_link_evidence": 40,
     "independent_receipt_evidence": 0,
     "independently_receipted_full_procedure_runs": 0,
-    "procedure_gap_count": 441
+    "procedure_gap_count": 443
   }
 }
