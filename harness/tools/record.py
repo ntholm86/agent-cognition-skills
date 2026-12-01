@@ -20,8 +20,8 @@ Subcommands:
       Bound scope: create the record records/<UTC yyyyMMddTHHmmssZ>-<slug>.md
       (create-only; an identical resubmission is a no-op, a different record
       with the same identifier is an error). With --body-file the tool adds the
-      header lines it knows (record, format, time, scope, repository, mandate)
-      that the body lacks, and refuses a body whose `- record:` line names another
+      header lines it knows (record, format, time, scope, repository, mandate,
+      and actor-mode: human-guided unless the body states it) that the body lacks, and refuses a body whose `- record:` line names another
       identifier. Legacy scope: append a stub to audit-trail.md and
       print its line range.
 
@@ -682,9 +682,13 @@ def _with_machine_fields(body: str, values: dict[str, str]) -> str:
         raise RuntimeError(
             "record header declares active independent evidence without a durable independent-evidence-receipt"
         )
+    if present.get("actor-mode", "human-guided") not in {"human-guided", "autonomous"}:
+        raise RuntimeError("record header '- actor-mode:' must be human-guided or autonomous")
     if "record" in present and present["record"] != values["record"]:
         raise RuntimeError(f"the body's '- record: {present['record']}' names another identifier than {values['record']}; omit the line and the tool adds it")
     added = [f"- {name}: {values[name]}" for name in MACHINE_FIELDS if name not in present]
+    if "actor-mode" not in present:
+        added.append("- actor-mode: human-guided")  # ACS is the human-guided product; a body may say otherwise
     added.extend(
         f"- {name}: {default}"
         for name, default in POLICY_FIELD_DEFAULTS.items()

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Who did the work is plain.** Every record now says `actor-mode: human-guided` (ACS) or `autonomous` (an actor working alone under a grant, such as AI Steward), as ACM R-16 now requires. The mode is for reading and audit: it never raises or lowers a record's standing, which comes from its tier and evidence (ACM R-03). `record.py` writes the field in new record stubs; `memory_check.py` fails any other value and does not flag older records that lack it. `record/SKILL.md` 3.13.1 -> 3.14.0.
+- **Who did the work is plain.** Every record now says `actor-mode: human-guided` (ACS) or `autonomous` (an actor working alone under a grant, such as AI Steward), as ACM R-16 now requires. The mode is for reading and audit: it never raises or lowers a record's standing, which comes from its tier and evidence (ACM R-03). `record.py` writes the field in new record stubs and adds it to a `--body-file` record that does not state it, so a finished body cannot silently omit it; `memory_check.py` fails any other value and does not flag older records that lack it. `record/SKILL.md` 3.13.1 -> 3.14.0.
 
 - **A forgotten reinstall is visible.** `record.py skills` now also compares the installed skills with the skills clone it runs from (`--source` to choose another, `none` to skip) and reports `outdated` with the files when the clone holds newer text, so Improve's start-of-run check and each record's `skills` field show that the installed skills lag their source. Readers (`summary`, `index`) now report a policy or retention field a record omits as `missing`, distinct from one it declares `unresolved`, so a writer's omission is visible without trusting the writer (EAOM LF-04, LF-12). `record/SKILL.md` 3.13.0 -> 3.13.1; `improve/SKILL.md` 3.29.0 -> 3.29.1.
 

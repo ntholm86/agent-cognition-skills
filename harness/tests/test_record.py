@@ -220,6 +220,7 @@ class RecordingTests(MemoryFixture):
         self.assertIn("- scope: repositories/work\n", text)
         self.assertIn(f"- repository: work @ {root}\n", text)
         self.assertIn("- target: t\n- agent: unknown\n", text)
+        self.assertIn("- actor-mode: human-guided\n", text)
         self.assertIn("- sensitivity-or-data-class: unresolved\n", text)
         self.assertIn("- submission-state: local-create\n", text)
         self.assertIn("- acceptance-receipt: unknown/unavailable\n", text)
@@ -234,6 +235,7 @@ class RecordingTests(MemoryFixture):
             "## 2026-11-23 — explicit\n\n"
             "- target: t\n"
             "- agent: unknown\n"
+            "- actor-mode: autonomous\n"
             "- sensitivity-or-data-class: public\n"
             "- submission-state: quarantined\n"
             "- acceptance-receipt: review/123\n",
@@ -243,6 +245,8 @@ class RecordingTests(MemoryFixture):
         self.assertEqual(result.returncode, 0, result.stderr)
         text = next((memory / "repositories" / "work" / "records").glob("*.md")).read_text(encoding="utf-8")
         self.assertIn("- sensitivity-or-data-class: public\n", text)
+        self.assertIn("- actor-mode: autonomous\n", text)
+        self.assertNotIn("human-guided", text)
         self.assertIn("- submission-state: quarantined\n", text)
         self.assertIn("- acceptance-receipt: review/123\n", text)
 
