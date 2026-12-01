@@ -24881,3 +24881,31 @@ its absence is loud: here, an installer test that commits and expects a refusal.
 - *About to declare silence:* not fired; changes made.
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired; the operator asked for the fix, not an arc read.
+
+## 2026-12-01 — waste-and-duplication-lens
+
+- target: improve/SKILL.md (Examine lenses)
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator form answer 2026-12-01 (process: yes), after EAOM record consolidation-search-1
+- skill: improve
+- outcome: Waste lens becomes Waste and duplication, with the one-stone and safety tests and the two-place trigger
+- delta: improve/SKILL.md 3.29.1 -> 3.30.0; CHANGELOG
+
+[!DECISION] The operator asked for a standing search for simplification
+and consolidation that never trades away quality or safety. No new skill or
+step: the existing Waste lens carries it, with two tests (one change removes
+several things; each touched property names where it still lives) and a
+trigger the work itself produces (the same edit needed in two or more
+places). Candidate 3 of the search (one copy of each shared skill rule) was
+held: standalone skill installation is supported, so a pointer would drop
+the safety rule there.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired; first change of this kind.
+- *About to declare silence:* not fired; a change was made.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired; the operator asked for a process, not an arc read.

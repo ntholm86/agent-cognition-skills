@@ -1,6 +1,6 @@
 ---
 name: improve
-version: 3.29.1
+version: 3.30.0
 description: 'The improvement skill. Understand the ask, examine the target, challenge the first read, decide on one change (or argue for redesign, or declare silence), honor the operator''s supervision or delegation boundary, act, reflect, record, and report the result clearly. USE WHEN: improve, audit, review, fix, refactor, redesign, evaluate, what would make this better, am I missing something.'
 argument-hint: 'The target to improve, and optionally the concern (correctness, simplicity, performance, etc.)'
 ---
@@ -73,7 +73,7 @@ Several lenses are available as thinking tools — not a procedure, not a checkl
 - **Purpose.** Does the target achieve what it is for? Read `goal.md` and the target's own README. Is there a gap between the stated goal and what the artifact actually does? Is the design the right one for the job? This lens runs first.
 - **Inconsistency.** Where does the target contradict itself? Mixed conventions, asymmetric handling of similar cases, naming patterns that diverge for no reason. Inconsistency is often a root cause whose symptoms surface elsewhere.
 - **Overburden.** Where is some component asked to do too much? Functions, modules, files, or processes that concentrate too many responsibilities. Overburden concentrates risk: the overburdened component is the one most likely to break and hardest to change.
-- **Waste.** Where does the target carry things that don't earn their existence? Dead code, abstractions with one consumer, validation that can never fire, documentation that restates the obvious. Waste creates cognitive load without contributing value.
+- **Waste and duplication.** Where does the target carry things that don't earn their existence (dead code, abstractions with one consumer, validation that can never fire, documentation that restates the obvious), or the same thing in several places (a rule, a field list, a step, a concept under two names)? Prefer the one change that removes several such things at once; the order matters, so first remove what later changes would otherwise polish. A removal counts only when every safety or quality property it touches names where it still lives afterwards, a rule or a test; otherwise it is loss, not simplification. When the target is a whole stack, look across its components. Run this lens on purpose whenever a change had to edit the same thing in two or more places.
 - **Capability leverage.** Has a change in available capability altered what is possible or worthwhile for this target? Determine what matters from the target's purpose and current evidence; availability alone is not evidence of improvement.
 
 If the target's problems don't fit these lenses, describe what you actually see. Add lenses as the target warrants (security posture, performance, type safety, accessibility, whatever applies). Name every lens you apply and what it revealed — including "nothing actionable."
