@@ -24847,3 +24847,37 @@ record check it.
 - *About to declare silence:* not fired; every entry made or planned a change.
 - *Contradicts prior [!REALIZATION]:* not fired; the realizations in lf13-time-detection-completion and record-through-helper-completion are confirmed, not contradicted.
 - *Operator explicitly asked:* not fired for the entries; this correction was asked for.
+
+## 2026-12-01 — hook-installer-fixes
+
+- target: harness/tools/install-hooks.ps1, harness/tools/hooks/pre-commit (mode), harness/tests/test_hook_installers.py
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator "Yes i do - use the improve skill" (2026-12-01), on the red CI check
+- skill: improve
+- outcome: the PowerShell installer sets the executable bit outside Windows and no longer needs Get-FileHash; installer tests pass on Windows (10/10)
+- delta: CI unit tests failed 3 (Linux, PowerShell installer) -> expected to pass; local Windows failed 7 -> 0
+
+[!DECISION] With verify.py green, CI reached the unit tests and showed that on
+Linux the PowerShell installer left the hook non-executable. Git then skips the
+hook without a word, so the commit that should be refused went through. The
+installer now runs `chmod +x` outside Windows. The Windows failures were
+separate: `Get-FileHash` could not load (now a plain byte comparison), and the
+test ran Git's bash.exe without Git's own tools on PATH (a test-environment fix;
+the script is unchanged).
+
+### Across-trail macro-Hansei
+
+[!REALIZATION] A guard that is skipped without a word looks the same as a guard
+that passed. The hook was skipped; earlier, a red verify step hid the failing
+tests behind it. Both read as "nothing to fix". A check is only evidence when
+its absence is loud: here, an installer test that commits and expects a refusal.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* FIRED, same class as trail-2026-11-30-correction: a guard that fails without a word (a skipped hook) looked like a guard that passed. Macro-Hansei above.
+- *About to declare silence:* not fired; changes made.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired; the operator asked for the fix, not an arc read.

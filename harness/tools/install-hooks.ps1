@@ -15,14 +15,21 @@ if ($LASTEXITCODE -ne 0 -or -not $hookTarget) {
     throw 'Cannot resolve the Git hook location.'
 }
 
+function Get-Bytes($path) { [Convert]::ToBase64String([IO.File]::ReadAllBytes($path)) }
+
 if (Test-Path -LiteralPath $hookTarget) {
     if (-not (Test-Path -LiteralPath $hookTarget -PathType Leaf) -or
-        (Get-FileHash -LiteralPath $hookSource).Hash -ne (Get-FileHash -LiteralPath $hookTarget).Hash) {
+        (Get-Bytes $hookSource) -ne (Get-Bytes $hookTarget)) {
         throw "Existing hook differs: $hookTarget. Review and integrate it manually; nothing was overwritten."
     }
 } else {
     New-Item -ItemType Directory -Path (Split-Path -Parent $hookTarget) -Force | Out-Null
     Copy-Item -LiteralPath $hookSource -Destination $hookTarget
+}
+# Git skips a hook without the executable bit, silently, outside Windows.
+if ($PSVersionTable.PSEdition -ne 'Desktop' -and -not $IsWindows) {
+    chmod +x -- $hookTarget
+    if ($LASTEXITCODE -ne 0) { throw "Cannot make the hook executable: $hookTarget" }
 }
 
 Write-Host "Installed pre-commit hook to $hookTarget"

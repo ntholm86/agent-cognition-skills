@@ -21,6 +21,9 @@ class InstallerCases:
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.environment = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+        if BASH == str(GIT_BASH):
+            # A Git Bash session has its own tools (dirname, cmp) on PATH; a bare bash.exe does not.
+            self.environment["PATH"] = str(GIT_BASH.parent) + os.pathsep + self.environment["PATH"]
         self.git("init", "--quiet")
         self.git("config", "core.autocrlf", "false")
         self.git("config", "user.name", "Hook Test")

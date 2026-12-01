@@ -4,11 +4,7 @@ GENERATED from `.acm/audit-trail.md` by `record.py markers --write`. Do not edit
 
 Compact chronological extract of the most recent `[!REALIZATION]` and `[!REVERSAL]` markers: what the loop has concluded across runs. Read this before reading the trail in full; reach for the trail only when an item here needs its surrounding context.
 
-Showing the most recent 60 markers. 388 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
-
-## 2026-11-21 — trail-skill-renamed-record
-
-**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The skill's name was used live in only four places across 31 repositories (this suite, one site, another site's two lines, one dated case study); the 7,000 other mentions were the concept or append-only history. Surveying by precise regex rather than by word count turned an apparent everywhere-rename into a bounded one. Blind spot: the published GitHub Pages and nilsholmager.com are not yet updated, and the Zenodo archives keep the old name. Pushback: some prose still says "the trail", which now sits next to a skill called Record; that is the author's explicit choice.
+Showing the most recent 60 markers. 389 older marker(s) are in `trail-markers-archive.md` — check there if the recent window doesn't cover what you're looking for.
 
 ## 2026-11-21 — trail-skill-renamed-record
 
@@ -245,6 +241,10 @@ Showing the most recent 60 markers. 388 older marker(s) are in `trail-markers-ar
 ## 2026-12-01 — trail-2026-11-30-correction
 
 **[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Commit aba0d8f rewrote earlier trail text: it changed 14 `time:` values from dot to colon separators without changing the times (13.58.04, 15.09.03, 15.15.00, 15.25.49, 15.27.20, 15.28.03, 15.37.00, 16.04.26, 16.13.18, 16.18.58, 16.19.48, 16.43.39, 16.50.21 and 17.49.03, all 2026-11-30T..Z). The original text stays in git history at aba0d8f^. Restoring it would be a second edit, so verify.py accepts this one commit by full hash while this entry is in the trail.
+
+## 2026-12-01 — hook-installer-fixes
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] A guard that is skipped without a word looks the same as a guard that passed. The hook was skipped; earlier, a red verify step hid the failing tests behind it. Both read as "nothing to fix". A check is only evidence when its absence is loud: here, an installer test that commits and expects a refusal.
 
 ---
 

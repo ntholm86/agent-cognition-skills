@@ -1556,6 +1556,10 @@ Markers older than the recent window kept in `trail-markers.md`. Read this only 
 
 **[!REVERSAL]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] Its commit also went in without waiting for verify.py; the commit step is now gated on verify passing.
 
+## 2026-11-21 — trail-skill-renamed-record
+
+**[!REALIZATION]** [DEGRADED: submission=local-legacy, projection=unknown, conflict=unknown, retention=missing, sensitivity-or-data-class=missing, training-use-policy=missing] The skill's name was used live in only four places across 31 repositories (this suite, one site, another site's two lines, one dated case study); the 7,000 other mentions were the concept or append-only history. Surveying by precise regex rather than by word count turned an apparent everywhere-rename into a bounded one. Blind spot: the published GitHub Pages and nilsholmager.com are not yet updated, and the Zenodo archives keep the old name. Pushback: some prose still says "the trail", which now sits next to a skill called Record; that is the author's explicit choice.
+
 ---
 
-**388 markers — 332 realisations, 56 reversals**
+**389 markers — 333 realisations, 56 reversals**
