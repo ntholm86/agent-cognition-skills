@@ -50,6 +50,8 @@ KNOWN_FORMATS = {"1"}
 RECORD_NAME = re.compile(r"^\d{8}T\d{6}Z-[a-z0-9][a-z0-9-]*\.md$")
 FIELD = re.compile(r"^-\s+([a-z-]+):\s*(.*)$", re.M)
 ATTRIBUTION = ("record", "time", "scope", "agent", "authority", "session", "mandate")
+# Who did the work must be plain; it never changes a record's standing (ACM R-03, R-16).
+ACTOR_MODES = {"human-guided", "autonomous"}
 STATE_FIELDS = (
     "sensitivity-or-data-class",
     "retention-state",
@@ -196,6 +198,9 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             failures.append(f"{where}: '- record: {fields['record'].strip()}' differs from the file name")
         if fields.get("format", "1").strip() not in KNOWN_FORMATS:
             failures.append(f"{where}: '- format: {fields['format'].strip()}' is not a record format this tool knows")
+        mode = fields.get("actor-mode")
+        if mode is not None and mode.strip() not in ACTOR_MODES:
+            failures.append(f"{where}: '- actor-mode: {mode.strip()}' must be human-guided or autonomous")
         missing = [name for name in ATTRIBUTION if name not in fields]
         if missing:
             warnings.append(f"{where}: no {', '.join(missing)} (R-16 attribution)")

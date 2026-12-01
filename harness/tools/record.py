@@ -344,6 +344,7 @@ LEGACY_HEADER = """\
 - target: {target}
 - operator: TODO
 - agent: TODO (model family and version, e.g. Claude Fable 5.1; mark operator-stated identity as such - the host product alone is not a family)
+- actor-mode: human-guided
 - skill: {skill}
 - skills: {skills}
 - outcome: TODO
@@ -374,6 +375,7 @@ RECORD_HEADER = """\
 - target: {target}
 - operator: TODO
 - agent: TODO (model family and version as the host exposes or the operator states; "unknown" if neither, never invented)
+- actor-mode: human-guided
 - authority: TODO (the prompt, goal or delegation this work acts under)
 - session: TODO (the host's session or run identifier; "unknown" when not exposed)
 - mandate: {mandate}

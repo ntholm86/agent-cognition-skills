@@ -1,6 +1,6 @@
 ---
 name: record
-version: 3.13.1
+version: 3.14.0
 description: 'Automatic egress service for substantive work. Writes a structured record in the bound ACM scope (a new file in records/; legacy in-repo .acm/audit-trail.md is appended) — the interpretation, examination, decisions, actions, and reflection. Goal, Improve, Learn, and Probe apply Record automatically; the operator should never need to invoke it separately. Direct use remains available for consequential work outside those workflows and independent-writer mode.'
 argument-hint: 'The target being worked on (repo, file, system) — used to populate the record header'
 ---
@@ -59,7 +59,7 @@ One rule: a scope is a folder, and every scope folder has the same three entries
 
 **Recording in a bound scope.** Each entry is one new file `records/<UTC yyyyMMddTHHmmssZ>-<slug>.md`; its content is never changed or lost. An existing identifier with identical content is an idempotent local replay; with different content it is a collision: report it and write nothing (run again for a new timestamp). A correction is a new record that references the old one. A local create-only success is not a shared-memory acceptance receipt unless the acceptance mechanism supplies and identifies one. Report submission as `accepted` only with that receipt; otherwise use `local-create`, `queued`, `local-legacy`, `rejected`, `quarantined`, or `unknown/unavailable` and never relabel uncertainty as accepted. A tool cannot stop a writer who can rewrite the memory repository, so protection is by detection and by the memory's own access controls: `memory_check.py <memory> --history` fails for each accepted record a commit modified, deleted or renamed, and a later record with an `- overrides: <commit>` line acknowledges an administrative override (R-05); say so when claiming conformance. Where `memory_check.py` is available, run it with `--history` on a bound memory once at the start of a run, before relying on its records, and say what it reported. Read `records/` in file-name order. A legacy `audit-trail.md` in a bound scope is read before `records/` and never appended to.
 
-Besides the entry fields below, each record states `record`, `format`, `time`, `scope`, `repository`, `session`, `authority`, `mandate`, and `agent`; the latter is never invented, and `time` (and the timestamp in the record's name) is UTC read from the system clock when the record is written, never typed or estimated. It also names `skills`, the installed skill set that governed the run, as `record.py skills` reports it (source revision and `unchanged`, or the changed files, and `outdated` when the skills clone holds newer text: reinstall), or `unknown` when it cannot be checked. It also carries or references `sensitivity-or-data-class`, `retention-state`, `retention-policy-revision`, `training-use-policy`, `provenance`, `source-or-derivation`, `conflict-state`, `projection-state`, `submission-state`, `acceptance-receipt`, `independent-evidence-state`, and `independent-evidence-receipt`. A required policy value that cannot be resolved is `unresolved`; never guess it or call the result accepted. A completion states `completes:`. A checkpoint carries interpretation, examination, decision, prediction and authority; completion carries action, validation, prediction comparison, reflection and next moves. Ordinary writers do not regenerate and commit derived views in a shared scope: the marker extract is generated locally on demand, `learning.md` is refreshed only by Learn (or by Work in its own runs), and each is labelled derived with its source revision. Committing and pushing memory records follows the memory-wide goal's policy; without one, leave them for the operator and say so.
+Besides the entry fields below, each record states `record`, `format`, `time`, `scope`, `repository`, `session`, `authority`, `mandate`, `agent`, and `actor-mode` (`human-guided` in ACS; `autonomous` for an actor working alone under a grant, such as AI Steward); `agent` is never invented, and `time` (and the timestamp in the record's name) is UTC read from the system clock when the record is written, never typed or estimated. It also names `skills`, the installed skill set that governed the run, as `record.py skills` reports it (source revision and `unchanged`, or the changed files, and `outdated` when the skills clone holds newer text: reinstall), or `unknown` when it cannot be checked. It also carries or references `sensitivity-or-data-class`, `retention-state`, `retention-policy-revision`, `training-use-policy`, `provenance`, `source-or-derivation`, `conflict-state`, `projection-state`, `submission-state`, `acceptance-receipt`, `independent-evidence-state`, and `independent-evidence-receipt`. A required policy value that cannot be resolved is `unresolved`; never guess it or call the result accepted. A completion states `completes:`. A checkpoint carries interpretation, examination, decision, prediction and authority; completion carries action, validation, prediction comparison, reflection and next moves. Ordinary writers do not regenerate and commit derived views in a shared scope: the marker extract is generated locally on demand, `learning.md` is refreshed only by Learn (or by Work in its own runs), and each is labelled derived with its source revision. Committing and pushing memory records follows the memory-wide goal's policy; without one, leave them for the operator and say so.
 
 `record.py new` is a local create-only writer. It MUST NOT accept a body that
 self-declares `submission-state: accepted`; only an external acceptance
@@ -104,6 +104,7 @@ Each entry — a bound record or a legacy `##` section — follows this shape (a
 - target: <what was worked on>
 - operator: <who initiated>
 - agent: <model / provider>
+- actor-mode: human-guided
 - skill: <which skill was applied>
 - outcome: <what resulted>
 - delta: <version before → after, or a one-line summary of change>
@@ -173,6 +174,7 @@ The condensed shape:
 - target: <what was worked on>
 - operator: <who initiated>
 - agent: <model / provider>
+- actor-mode: human-guided
 - skill: <which skill was applied>
 - outcome: <what resulted>
 - delta: <version before → after, or a one-line summary of change>

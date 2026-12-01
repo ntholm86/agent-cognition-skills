@@ -166,6 +166,15 @@ class MemoryCheckTests(unittest.TestCase):
         _, warnings = self.run_check()
         self.assertTrue(any("ACM state field" in warning for warning in warnings))
 
+    def test_actor_mode_is_human_guided_or_autonomous(self):
+        for mode in ("human-guided", "autonomous"):
+            self.write("records/20261122T010203Z-thing.md", GOOD_RECORD.replace("- agent: a\n", f"- agent: a\n- actor-mode: {mode}\n"))
+            self.assertEqual(self.run_check()[0], [])
+        self.write("records/20261122T010203Z-thing.md", GOOD_RECORD.replace("- agent: a\n", "- agent: a\n- actor-mode: trusted\n"))
+        failures, _ = self.run_check()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("human-guided or autonomous", failures[0])
+
     def test_an_unknown_record_format_fails_and_a_missing_one_is_format_one(self):
         self.write("records/20261122T010203Z-thing.md", GOOD_RECORD.replace("- time:", "- format: 9\n- time:"))
         self.write("records/20261122T010204Z-old.md", GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T010204Z-old"))
