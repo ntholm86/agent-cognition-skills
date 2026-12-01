@@ -24909,3 +24909,32 @@ the safety rule there.
 - *About to declare silence:* not fired; a change was made.
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired; the operator asked for a process, not an arc read.
+
+## 2026-12-01 — goal-simplicity-requirement
+
+- target: .acm/goal.md (current goal)
+- operator: Nils Wendelboe Holmager
+- agent: Claude Opus 5.5 (model identified by host switch notice); Copilot SDK in VS Code
+- actor-mode: human-guided
+- session: 0271bbc9-4172-435d-9685-27d72ce1e9ac
+- authority: operator confirmed the complete text for seven projects, 2026-12-01
+- skill: goal
+- outcome: a "Simplicity" section added before the human gate; no other goal text changed
+- delta: one section added to the current goal
+
+[!DECISION] The current goal gains: **Simplicity is a standing requirement.**
+Keep ACS as small as its purpose allows; prefer the one change that removes
+several things at once, in an order that avoids polishing what a later change
+deletes; make a simplification only when every safety and quality property it
+touches still has a named rule or test afterwards. Operator, verbatim: "if i
+self-target again with ACS and this requirement is not in its goal - then it
+might revert it ... The goal must always be true." The Waste and duplication
+lens (3.30.0) is Improve's tool for this requirement; the full record is
+acm-personal `records/20261201T082201Z-goal-simplicity-requirement`.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired.
+- *About to declare silence:* not fired; the goal changed.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired; a goal change, not an arc read.

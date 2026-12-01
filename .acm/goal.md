@@ -138,6 +138,10 @@ Integration with a particular autonomous harness remains a horizon rather than t
 - How can the engine sustain trustworthy capability per resource when the remaining gains become small, without lowering its standard for what work matters or manufacturing work instead of reaching silence?
 - Which actions should remain explicitly human-gated regardless of demonstrated capability or trust?
 
+## Simplicity
+
+**Simplicity is a standing requirement.** Keep ACS as small as its purpose allows, so a person can understand it and a model has little to read. Prefer the one change that removes several things at once (a duplicated rule, step, field list or concept), and make removals in an order that avoids polishing what a later change will delete. A simplification is made only when every safety and quality property it touches still has a named rule or test afterwards; otherwise it is a loss, and it is not made.
+
 ## Human gate
 
 Human gate. The author reviews every change before it takes effect. The agent may read, draft, edit and commit as he directs and pushes every commit to origin at once; it publishes nothing (no tag, release, deployment, archive record or message sent to anyone) without his go.
