@@ -132,6 +132,16 @@ def _normal_url(url: str) -> str:
 
 def resolve_binding(root: Path) -> Resolution:
     """Bind the work repository to one memory scope by root commit, never by name."""
+    if (root / ".acm-root").is_file():
+        memory = root.resolve()
+        return Resolution(
+            "bound",
+            f"memory repository itself at {memory}",
+            memory,
+            memory,
+            "none (memory-wide)",
+            "",
+        )
     commits = _root_commits(root)
     if not commits:
         return Resolution("unbound", f"{root} has no git root commit, so it has no repository identity")
@@ -259,7 +269,10 @@ def _select_target(task: str | None, code_path: str | None = None, memory: str |
     if res.status == "bound":
         assert res.scope is not None and res.memory is not None
         acm = res.scope.joinpath("paths", *[_escape_component(p) for p in parts]) if parts else res.scope
-        acm = acm / "tasks" / task if task else acm
+        if task == "skills" and res.repo_id == "none (memory-wide)" and res.scope.resolve() == res.memory.resolve():
+            acm = res.memory / "skills"
+        else:
+            acm = acm / "tasks" / task if task else acm
         if not acm.resolve().is_relative_to(res.memory.resolve()):
             return None, Resolution("unavailable", f"scope {acm} resolves outside its memory repository {res.memory}")
         return Target(acm, True, res, task), res
@@ -275,7 +288,10 @@ def _select_target(task: str | None, code_path: str | None = None, memory: str |
         if wide.status != "bound":
             return None, wide
         assert wide.scope is not None and wide.memory is not None
-        acm = wide.scope / "tasks" / task if task else wide.scope
+        if task == "skills":
+            acm = wide.scope / "skills"
+        else:
+            acm = wide.scope / "tasks" / task if task else wide.scope
         if not acm.resolve().is_relative_to(wide.memory.resolve()):
             return None, Resolution("unavailable", f"scope {acm} resolves outside its memory repository {wide.memory}")
         return Target(acm, True, wide, task), wide
@@ -1197,7 +1213,7 @@ def cmd_summary(_args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="record.py", description="Write and read Record records for the resolved memory scope.")
-    p.add_argument("--scope", default=None, help="Named task scope (bound: tasks/<scope>/; legacy: .acm/<scope>/). Overrides $ACM_SCOPE.")
+    p.add_argument("--scope", default=None, help="Named task scope (tasks/<scope>/), or memory-wide derived skills scope (skills/ with --scope skills). Overrides $ACM_SCOPE.")
     p.add_argument("--memory", default=None, help="For work not tied to a repository: the registered memory to use when several are listed.")
     p.add_argument("--path", default=None, help="Path scope for a sub-project, relative to the repository (bound only: paths/<path>/). Combines with --scope.")
     sub = p.add_subparsers(dest="cmd", required=True)

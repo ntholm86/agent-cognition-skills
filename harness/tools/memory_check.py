@@ -118,6 +118,9 @@ def scopes(root: Path) -> list[Path]:
             walk_paths(child)
 
     visit(root)
+    skills = root / "skills"
+    if skills.is_dir() and is_scope(skills):
+        visit(skills)
     repositories = root / "repositories"
     if repositories.is_dir():
         for repo in sorted(repositories.iterdir()):
