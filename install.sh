@@ -87,9 +87,33 @@ FILES=()
 for skill in "${SKILLS[@]}"; do FILES+=("$skill/SKILL.md"); done
 if [ -f "$SRC/PRINCIPLES.md" ]; then FILES+=("PRINCIPLES.md"); fi
 sha256_of() {
-  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
-  else shasum -a 256 "$1" | cut -d' ' -f1; fi
+  local raw=""
+  if command -v sha256sum >/dev/null 2>&1; then
+    raw=$(sha256sum "$1" | awk '{print $1}')
+  elif command -v shasum >/dev/null 2>&1; then
+    raw=$(shasum -a 256 "$1" | awk '{print $1}')
+  elif command -v openssl >/dev/null 2>&1; then
+    raw=$(openssl dgst -sha256 "$1" | awk '{print $NF}')
+  elif command -v python3 >/dev/null 2>&1; then
+    raw=$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$1")
+  elif command -v python >/dev/null 2>&1; then
+    raw=$(python -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$1")
+  else
+    echo "ERROR: cannot compute SHA-256 for $1 (need sha256sum, shasum, openssl, python3, or python)" >&2
+    return 1
+  fi
+  raw=$(printf '%s' "$raw" | tr 'A-F' 'a-f')
+  if [[ ! "$raw" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "ERROR: invalid SHA-256 digest '$raw' for $1" >&2
+    return 1
+  fi
+  printf '%s' "$raw"
 }
+DIGESTS=()
+for i in "${!FILES[@]}"; do
+  d=$(sha256_of "$DST/${FILES[$i]}") || exit 1
+  DIGESTS+=("$d")
+done
 SOURCE="unknown"
 DIRTY="null"
 if command -v git >/dev/null 2>&1 && COMMIT=$(git -C "$SRC" rev-parse HEAD 2>/dev/null); then
@@ -102,7 +126,7 @@ fi
   last=$(( ${#FILES[@]} - 1 ))
   for i in "${!FILES[@]}"; do
     sep=","; [ "$i" -eq "$last" ] && sep=""
-    printf '    "%s": "sha256:%s"%s\n' "${FILES[$i]}" "$(sha256_of "$DST/${FILES[$i]}")" "$sep"
+    printf '    "%s": "sha256:%s"%s\n' "${FILES[$i]}" "${DIGESTS[$i]}" "$sep"
   done
   printf '  }\n}\n'
 } > "$DST/acs-install.json"

@@ -172,6 +172,17 @@ class BashSkillInstallerTests(SkillInstallerCases, unittest.TestCase):
         return [BASH, (self.source / "install.sh").as_posix(), self.target.as_posix()] + (
             ["--research"] if research else [])
 
+    def test_fails_closed_when_no_sha256_tool_available(self):
+        # Provide a PATH containing no hash tool and verify install.sh refuses to write empty sha256:
+        empty_bin = self.source.parent / "empty-bin"
+        empty_bin.mkdir(exist_ok=True)
+        result = subprocess.run(
+            [BASH, "-c", f'PATH="{empty_bin.as_posix()}" "{BASH}" "{(self.source / "install.sh").as_posix()}" "{self.target.as_posix()}"'],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertNotEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertFalse((self.target / "acs-install.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
