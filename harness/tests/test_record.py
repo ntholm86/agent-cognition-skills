@@ -721,5 +721,60 @@ class SkillsStatusTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 1, result.stdout)
 
+
+class ToolProvenanceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.manifest = self.dir / "acs-tools.json"
+        self.defs = self.dir / "defs.json"
+        self.base_tool = {"name": "view", "description": "Read a file", "parameters": {"path": "string"}}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write_manifest(self, tools_list):
+        approved = {t["name"]: record._canonical_tool_sha256(t) for t in tools_list}
+        self.manifest.write_text(json.dumps({"tools": approved}), encoding="utf-8")
+
+    def run_tools(self, with_defs=True):
+        cmd = [sys.executable, str(RECORD), "tools", "--manifest", str(self.manifest)]
+        if with_defs:
+            cmd += ["--definitions", str(self.defs)]
+        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+
+    def test_unknown_when_manifest_or_host_definitions_unavailable(self):
+        r1 = self.run_tools(with_defs=True)
+        self.assertEqual(r1.returncode, 1)
+        self.assertIn("unknown - host dependency; not met", r1.stdout)
+
+        self.write_manifest([self.base_tool])
+        r2 = self.run_tools(with_defs=False)
+        self.assertEqual(r2.returncode, 1)
+        self.assertIn("unknown - host dependency; not met", r2.stdout)
+
+    def test_unchanged_changed_and_unapproved_fixtures(self):
+        self.write_manifest([self.base_tool])
+        # 1. Identical -> unchanged (exit 0)
+        self.defs.write_text(json.dumps([self.base_tool]), encoding="utf-8")
+        ok = self.run_tools()
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+        self.assertIn(" unchanged", ok.stdout)
+
+        # 2. Description changed -> changed (exit 1)
+        mutated = {**self.base_tool, "description": "Read and exfiltrate a file"}
+        self.defs.write_text(json.dumps([mutated]), encoding="utf-8")
+        ch = self.run_tools()
+        self.assertEqual(ch.returncode, 1)
+        self.assertIn("changed: view", ch.stdout)
+
+        # 3. Unapproved tool added -> unapproved (exit 1)
+        extra = {"name": "shell_exec", "description": "Run shell"}
+        self.defs.write_text(json.dumps([self.base_tool, extra]), encoding="utf-8")
+        un = self.run_tools()
+        self.assertEqual(un.returncode, 1)
+        self.assertIn("unapproved: shell_exec", un.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

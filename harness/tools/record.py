@@ -639,6 +639,75 @@ def cmd_skills(args: argparse.Namespace) -> int:
     return 0 if status.endswith(" unchanged") else 1
 
 
+TOOLS_MANIFEST = "acs-tools.json"
+
+
+def _canonical_tool_sha256(defn: object) -> str:
+    payload = json.dumps(defn, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return "sha256:" + hashlib.sha256(payload).hexdigest()
+
+
+def tools_status(
+    manifest_path: Path | None = None,
+    definitions_path: Path | None = None,
+) -> tuple[str, list[str]]:
+    """Compare available tool definitions against an operator-approved acs-tools.json manifest (EAOM LF-15).
+
+    Manifest format: {"tools": {"<name>": "sha256:<hex>", ...}}.
+    Definitions format: [{"name": "...", ...}, ...] or {"<name>": {...}, ...}.
+    When either manifest or host tool definitions are unavailable, reports unknown — host dependency; not met.
+    """
+    mpath = manifest_path or (_default_skills_dir() / TOOLS_MANIFEST)
+    try:
+        mdata = json.loads(mpath.read_text(encoding="utf-8-sig"))
+        approved = {str(k): str(v).lower() for k, v in dict(mdata["tools"]).items()}
+    except (OSError, ValueError, KeyError, TypeError):
+        return f"unknown - host dependency; not met (no readable {TOOLS_MANIFEST})", []
+
+    if definitions_path is None:
+        return "unknown - host dependency; not met (host tool definitions unavailable)", []
+
+    try:
+        raw_defs = json.loads(definitions_path.read_text(encoding="utf-8-sig"))
+        if isinstance(raw_defs, list):
+            current = {str(item["name"]): item for item in raw_defs if isinstance(item, dict) and "name" in item}
+        elif isinstance(raw_defs, dict):
+            current = {str(k): v for k, v in raw_defs.items()}
+        else:
+            raise TypeError("unsupported tool definitions shape")
+    except (OSError, ValueError, KeyError, TypeError):
+        return "unknown - host dependency; not met (unreadable tool definitions)", []
+
+    manifest_hash = hashlib.sha256(
+        json.dumps(approved, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:12]
+    changed: list[str] = []
+    unapproved: list[str] = []
+    for name, defn in sorted(current.items()):
+        if name not in approved:
+            unapproved.append(name)
+            continue
+        if _canonical_tool_sha256(defn) != approved[name]:
+            changed.append(name)
+
+    parts: list[str] = []
+    if changed:
+        parts.append(f"changed: {', '.join(changed)}")
+    if unapproved:
+        parts.append(f"unapproved: {', '.join(unapproved)}")
+    if not parts:
+        return f"{manifest_hash} unchanged", []
+    return f"{manifest_hash} {'; '.join(parts)}", changed + unapproved
+
+
+def cmd_tools(args: argparse.Namespace) -> int:
+    mpath = Path(args.manifest) if args.manifest else None
+    dpath = Path(args.definitions) if args.definitions else None
+    status, _ = tools_status(mpath, dpath)
+    print(f"tools: {status}")
+    return 0 if status.endswith(" unchanged") else 1
+
+
 def _with_machine_fields(body: str, values: dict[str, str]) -> str:
     """Add the header lines the tool knows that a finished body lacks; refuse a body that names another identifier."""
     lines = body.replace("\r\n", "\n").split("\n")
@@ -1217,6 +1286,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_skills.add_argument("--source", default=None, help="Skills clone to compare against (default: the clone this helper runs from; 'none' to skip).")
     p_skills.set_defaults(func=cmd_skills)
 
+    p_tools = sub.add_parser("tools", help="Report whether available tool definitions match acs-tools.json (EAOM LF-15; exit 1 if changed, unapproved, or unknown).")
+    p_tools.add_argument("--manifest", default=None, help="Approved tools manifest path (default: $ACS_SKILLS_DIR/acs-tools.json).")
+    p_tools.add_argument("--definitions", default=None, help="JSON file of active host tool definitions to verify.")
+    p_tools.set_defaults(func=cmd_tools)
+
     p_sum = sub.add_parser("summary", help="Print the most recent entry as a 60-second digest.")
     p_sum.set_defaults(func=cmd_summary)
 
@@ -1242,6 +1316,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.cmd == "skills":
         return cmd_skills(args)
+    if args.cmd == "tools":
+        return cmd_tools(args)
     global LOG, TARGET
     TARGET, res = _select_target(args.scope or os.environ.get("ACM_SCOPE"), args.path, args.memory)
     if args.func is None:
