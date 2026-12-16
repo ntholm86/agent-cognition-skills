@@ -42,7 +42,8 @@ Run **Improve** on a real, bounded task. It invokes Intent before acting and Rec
 | **[Intent](./intent/SKILL.md)** | **Automatic** | States what the agent believes you mean before acting. | Operator's Intent |  |
 | **[Record](./record/SKILL.md)** | **Automatic** | Writes every run to an append-only audit trail. | Observable Autonomy | records/ (legacy: .acm/audit-trail.md) |
 | **[Goal](./goal/SKILL.md)** | **Automatic** | Consolidates accepted mandates into durable direction. |  | goal.md |
-| **[Learn](./learn/SKILL.md)** | **Automatic** | Reflects on past runs to spot recurring mistakes and dead ends. |  | learning.md |
+| **[Learn](./learn/SKILL.md)** | **Automatic** | Reflects on past runs, challenges prior learnings when new context arrives, and spots recurring mistakes. |  | learning.md |
+| **[Converge](./converge/SKILL.md)** | **Optional (Advanced)** | Generic Phased Multi-Model Convergence (PMMC) composable onto any step/phase of any ACS skill when stakes justify a frontier cohort. | All three PEA principles | trail (adversarial turns) |
 | **[Probe](./probe/SKILL.md)** | **Research** | Measures Autonomous Reasoning Fidelity. | Autonomous Reasoning Fidelity |  |
 | **Convergence to silence** | **Principle 3** | The agent declares silence when it finds nothing material; convergence is defined by [Convergence Is Silence](./PRINCIPLES.md#principle-3-convergence-is-silence), not by this suite. | Convergence Is Silence | trail (silence entries) |
 

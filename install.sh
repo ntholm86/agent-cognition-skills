@@ -2,11 +2,11 @@
 # install.sh — copy Agent Cognition Skills into a Copilot skills directory.
 #
 # Usage:
-#   bash install.sh [target-dir] [--research]
+#   bash install.sh [target-dir] [--research] [--converge]
 #
 # Default target: ~/.copilot/skills (user-global).
 # Pass a path to install into a project: bash install.sh ./my-repo/.copilot/skills
-# Add --research to include the optional Probe skill.
+# Add --research to include Probe; add --converge to include Converge (PMMC).
 set -e
 
 SKILLS=(intent goal improve record learn)
@@ -14,12 +14,16 @@ SKILLS=(intent goal improve record learn)
 SRC=$(cd "$(dirname "$0")" && pwd)
 DST="$HOME/.copilot/skills"
 RESEARCH=0
+CONVERGE=0
 TARGET_SET=0
 
 for arg in "$@"; do
   case "$arg" in
     --research)
       RESEARCH=1
+      ;;
+    --converge)
+      CONVERGE=1
       ;;
     *)
       if [ "$TARGET_SET" -eq 1 ]; then
@@ -34,6 +38,9 @@ done
 
 if [ "$RESEARCH" -eq 1 ]; then
   SKILLS+=(probe)
+fi
+if [ "$CONVERGE" -eq 1 ]; then
+  SKILLS+=(converge)
 fi
 
 for skill in "${SKILLS[@]}"; do

@@ -1,12 +1,13 @@
 # install.ps1 — copy Agent Cognition Skills into a Copilot skills directory.
 #
 # Usage:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 [-Target <path>] [-Research]
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 [-Target <path>] [-Research] [-Converge]
 #
 # Default target: $HOME\.copilot\skills (user-global).
 param(
     [string]$Target = (Join-Path $HOME '.copilot\skills'),
-    [switch]$Research
+    [switch]$Research,
+    [switch]$Converge
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +15,9 @@ $ErrorActionPreference = 'Stop'
 $skills = @('intent', 'goal', 'improve', 'record', 'learn')
 if ($Research) {
     $skills += 'probe'
+}
+if ($Converge) {
+    $skills += 'converge'
 }
 $src = $PSScriptRoot
 
