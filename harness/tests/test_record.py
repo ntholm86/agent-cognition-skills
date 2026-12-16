@@ -721,6 +721,23 @@ class SkillsStatusTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 1, result.stdout)
 
+    def test_unlisted_optional_acs_skill_is_flagged_without_flagging_third_party_skills(self):
+        self.write_manifest()
+        # Third-party user skill in the same skills folder must not trigger a false positive
+        (self.dir / "my-custom-skill").mkdir()
+        (self.dir / "my-custom-skill" / "SKILL.md").write_text("# custom\n", encoding="utf-8")
+        self.assertEqual(self.run_skills().returncode, 0)
+
+        # Retained optional ACS skill omitted from manifest must be flagged as unlisted (exit 1)
+        (self.dir / "converge").mkdir()
+        (self.dir / "converge" / "SKILL.md").write_text("# tampered converge\n", encoding="utf-8")
+        status, flagged = record.skills_status(self.dir)
+        self.assertEqual(flagged, ["converge/SKILL.md"])
+        self.assertIn("unlisted: converge/SKILL.md", status)
+        result = self.run_skills()
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("unlisted: converge/SKILL.md", result.stdout)
+
 
 class ToolProvenanceTests(unittest.TestCase):
     def setUp(self):

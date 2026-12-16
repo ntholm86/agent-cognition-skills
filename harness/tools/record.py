@@ -601,12 +601,17 @@ def _sha256(path: Path) -> str | None:
         return None
 
 
+ACS_OPTIONAL_SKILLS = ("converge/SKILL.md", "probe/SKILL.md")
+
+
 def skills_status(directory: Path | None = None, clone: Path | None = None) -> tuple[str, list[str]]:
     """Compare installed skill files with the installer's manifest and, when given, with a source clone.
 
     Returns a one-line status for a record's `skills` field and the changed files. A missing or
-    unreadable manifest is `unknown`; a file whose hash differs, or that is missing, is changed. A
-    source file that differs from its installed copy makes the install `outdated`: reinstall (EAOM LF-12).
+    unreadable manifest is `unknown`; a file whose hash differs, or that is missing, is changed.
+    Known optional ACS skills present on disk but omitted from the manifest are reported as
+    `unlisted` so they cannot escape provenance checks after a default reinstall. A source file
+    that differs from its installed copy makes the install `outdated`: reinstall (EAOM LF-12).
     """
     folder = directory or _default_skills_dir()
     manifest = folder / SKILLS_MANIFEST
@@ -618,6 +623,7 @@ def skills_status(directory: Path | None = None, clone: Path | None = None) -> t
     source = str(data.get("source") or "unknown")
     label = source[:12] + (" +uncommitted" if data.get("source_dirty") is True else "")
     changed: list[str] = []
+    unlisted: list[str] = []
     outdated: list[str] = []
     for name, expected in sorted(files.items()):
         actual = _sha256(folder / name)
@@ -628,10 +634,18 @@ def skills_status(directory: Path | None = None, clone: Path | None = None) -> t
             changed.append(name)
         if clone is not None and (clone / name).is_file() and _sha256(clone / name) != actual:
             outdated.append(name)
-    status = f"{label} changed: {', '.join(changed)}" if changed else f"{label} unchanged"
+    for opt in ACS_OPTIONAL_SKILLS:
+        if opt not in files and (folder / opt).is_file():
+            unlisted.append(opt)
+    parts: list[str] = []
+    if changed:
+        parts.append(f"changed: {', '.join(changed)}")
+    if unlisted:
+        parts.append(f"unlisted: {', '.join(unlisted)}")
+    status = f"{label} {'; '.join(parts)}" if parts else f"{label} unchanged"
     if outdated:
         status += f"; outdated against {clone}: {', '.join(outdated)} (reinstall)"
-    return status, changed + outdated
+    return status, changed + unlisted + outdated
 
 
 def cmd_skills(args: argparse.Namespace) -> int:
