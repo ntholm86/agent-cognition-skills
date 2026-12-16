@@ -775,6 +775,65 @@ class ToolProvenanceTests(unittest.TestCase):
         self.assertEqual(un.returncode, 1)
         self.assertIn("unapproved: shell_exec", un.stdout)
 
+    def test_distinct_approved_toolsets_and_subsets_produce_distinct_content_hashes(self):
+        tool_b = {"name": "edit", "description": "Edit a file", "parameters": {"path": "string"}}
+        self.write_manifest([self.base_tool, tool_b])
+
+        self.defs.write_text(json.dumps([self.base_tool]), encoding="utf-8")
+        subset_a = self.run_tools()
+        self.assertEqual(subset_a.returncode, 0, subset_a.stdout + subset_a.stderr)
+
+        self.defs.write_text(json.dumps([self.base_tool, tool_b]), encoding="utf-8")
+        full_set = self.run_tools()
+        self.assertEqual(full_set.returncode, 0, full_set.stdout + full_set.stderr)
+
+        self.assertIn("defs:", subset_a.stdout)
+        self.assertIn("manifest:", subset_a.stdout)
+        self.assertNotEqual(subset_a.stdout.strip(), full_set.stdout.strip())
+
+    def test_record_new_automatically_stamps_tools_provenance(self):
+        work = self.dir / "work"
+        work.mkdir()
+        subprocess.run(["git", "init", "-q"], cwd=work, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=work, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=work, check=True)
+        (work / "a.txt").write_text("hi\n", encoding="utf-8")
+        subprocess.run(["git", "add", "a.txt"], cwd=work, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=work, check=True)
+        root_commit = subprocess.run(["git", "rev-list", "--max-parents=0", "HEAD"], cwd=work, capture_output=True, text=True, check=True).stdout.splitlines()[0]
+
+        mem = self.dir / "mem"
+        (mem / "repositories" / "work" / "records").mkdir(parents=True)
+        (mem / ".acm-root").write_text("", encoding="utf-8")
+        (mem / "repositories" / "work" / "repository.json").write_text(json.dumps({
+            "root_commits": [root_commit],
+        }), encoding="utf-8")
+        reg = self.dir / "memories"
+        reg.write_text(f"{mem}\n", encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("RECORD_ROOT", "ACM_SCOPE")}
+        env["ACM_MEMORIES_FILE"] = str(reg)
+
+        # Without host tool definitions -> records explicit host-dependency fallback
+        r_unknown = subprocess.run(
+            [sys.executable, str(RECORD), "new", "--slug", "no-defs"],
+            cwd=work, capture_output=True, text=True, encoding="utf-8", env=env,
+        )
+        self.assertEqual(r_unknown.returncode, 0, r_unknown.stderr)
+        rec_unknown = next((mem / "repositories" / "work" / "records").glob("*-no-defs.md")).read_text(encoding="utf-8")
+        self.assertIn("- tools: unknown - host dependency; not met", rec_unknown)
+
+        # With manifest + definitions -> records content-addressed defs + manifest unchanged
+        self.write_manifest([self.base_tool])
+        self.defs.write_text(json.dumps([self.base_tool]), encoding="utf-8")
+        r_ok = subprocess.run(
+            [sys.executable, str(RECORD), "new", "--slug", "with-defs",
+             "--tools-manifest", str(self.manifest), "--tool-definitions", str(self.defs)],
+            cwd=work, capture_output=True, text=True, encoding="utf-8", env=env,
+        )
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        rec_ok = next((mem / "repositories" / "work" / "records").glob("*-with-defs.md")).read_text(encoding="utf-8")
+        self.assertRegex(rec_ok, r"(?m)^- tools: defs:[0-9a-f]{12} manifest:[0-9a-f]{12} unchanged$")
+
 
 if __name__ == "__main__":
     unittest.main()

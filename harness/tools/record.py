@@ -347,6 +347,7 @@ LEGACY_HEADER = """\
 - actor-mode: human-guided
 - skill: {skill}
 - skills: {skills}
+- tools: {tools}
 - outcome: TODO
 - delta: TODO
 - sensitivity-or-data-class: unresolved
@@ -381,6 +382,7 @@ RECORD_HEADER = """\
 - mandate: {mandate}
 - skill: {skill}
 - skills: {skills}
+- tools: {tools}
 - outcome: TODO
 - delta: TODO
 - sensitivity-or-data-class: TODO (policy class or unresolved; never inferred)
@@ -562,7 +564,7 @@ def _mandate_hash(scope: Path, memory: Path) -> str:
         folder = folder.parent
 
 
-MACHINE_FIELDS = ("record", "format", "time", "scope", "repository", "mandate", "skills")
+MACHINE_FIELDS = ("record", "format", "time", "scope", "repository", "mandate", "skills", "tools")
 POLICY_FIELD_DEFAULTS = {
     "sensitivity-or-data-class": "unresolved",
     "retention-state": "unresolved",
@@ -681,6 +683,9 @@ def tools_status(
     manifest_hash = hashlib.sha256(
         json.dumps(approved, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()[:12]
+    defs_hash = hashlib.sha256(
+        json.dumps(current, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
     changed: list[str] = []
     unapproved: list[str] = []
     for name, defn in sorted(current.items()):
@@ -696,8 +701,8 @@ def tools_status(
     if unapproved:
         parts.append(f"unapproved: {', '.join(unapproved)}")
     if not parts:
-        return f"{manifest_hash} unchanged", []
-    return f"{manifest_hash} {'; '.join(parts)}", changed + unapproved
+        return f"defs:{defs_hash} manifest:{manifest_hash} unchanged", []
+    return f"defs:{defs_hash} manifest:{manifest_hash} {'; '.join(parts)}", changed + unapproved
 
 
 def cmd_tools(args: argparse.Namespace) -> int:
@@ -795,18 +800,24 @@ def _new_record(args: argparse.Namespace) -> int:
 
     repository = f"{res.repo_id} @ {res.root_commit}" if res.root_commit else res.repo_id
 
+    tools_manifest = Path(args.tools_manifest) if getattr(args, "tools_manifest", None) else None
+    tool_definitions = Path(args.tool_definitions) if getattr(args, "tool_definitions", None) else None
+    tools_val = tools_status(tools_manifest, tool_definitions)[0]
+
     def render(record_id: str) -> str:
         if body is not None:
             return _with_machine_fields(body, {
                 "record": record_id, "format": "1", "time": now.isoformat().replace("+00:00", "Z"), "scope": scope,
                 "repository": repository, "mandate": mandate,
                 "skills": skills_status(None, _skills_clone())[0],
+                "tools": tools_val,
             })
         return RECORD_HEADER.format(
             date=now.date().isoformat(), slug=slug, record_id=record_id,
             time=now.isoformat().replace("+00:00", "Z"), scope=scope,
             repository=repository, target=args.target or "TODO",
             mandate=mandate, skill=args.skill or "improve", skills=skills_status(None, _skills_clone())[0],
+            tools=tools_val,
         ) + STUB_BODY
 
     try:
@@ -830,12 +841,15 @@ def cmd_new(args: argparse.Namespace) -> int:
         print(f"ERROR: {LOG} does not exist. Create it first (it should already be in the repo).", file=sys.stderr)
         return 1
     date = _dt.date.today().isoformat()
+    tools_manifest = Path(args.tools_manifest) if getattr(args, "tools_manifest", None) else None
+    tool_definitions = Path(args.tool_definitions) if getattr(args, "tool_definitions", None) else None
     stub = LEGACY_HEADER.format(
         date=date,
         slug=args.slug,
         target=args.target or "TODO",
         skill=args.skill or "improve",
         skills=skills_status(None, _skills_clone())[0],
+        tools=tools_status(tools_manifest, tool_definitions)[0],
     ) + STUB_BODY
     if args.body_file:
         print("ERROR: --body-file applies to create-only records; legacy entries are appended as stubs.", file=sys.stderr)
@@ -1279,6 +1293,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_new.add_argument("--target", default=None, help="What is being operated on.")
     p_new.add_argument("--skill", default=None, help="Which skill is running (improve | probe).")
     p_new.add_argument("--body-file", default=None, help="Complete record content to accept create-only ('-' reads stdin); bound scopes only.")
+    p_new.add_argument("--tools-manifest", default=None, help="Optional approved tools manifest path (acs-tools.json) for - tools: provenance.")
+    p_new.add_argument("--tool-definitions", default=None, help="Optional JSON file of active host tool definitions for - tools: provenance.")
     p_new.set_defaults(func=cmd_new)
 
     p_skills = sub.add_parser("skills", help="Report whether the installed skills match the installer's acs-install.json (exit 1 if changed or unknown).")
