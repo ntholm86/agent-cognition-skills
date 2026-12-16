@@ -130,6 +130,7 @@ REQUIRED_FILES = [
     "record/SKILL.md",
     "goal/SKILL.md",
     "learn/SKILL.md",
+    "converge/SKILL.md",
     "PRINCIPLES.md",
 ]
 
@@ -160,6 +161,7 @@ STALE_PATH_DOCS = [
     "record/SKILL.md",
     "learn/SKILL.md",
     "probe/SKILL.md",
+    "converge/SKILL.md",
 ]
 
 MEMORY_POINTER_FILES = [
@@ -168,6 +170,7 @@ MEMORY_POINTER_FILES = [
     "intent/SKILL.md",
     "goal/SKILL.md",
     "probe/SKILL.md",
+    "converge/SKILL.md",
 ]
 MEMORY_POINTER = (
     "**Memory (ACM \u00a74).** Resolve the active scope, read the governing chain, use memory safely and read "

@@ -149,6 +149,22 @@ class PowerShellSkillInstallerTests(SkillInstallerCases, unittest.TestCase):
                 "-File", str(self.source / "install.ps1"), "-Target", str(self.target)] + (
                     ["-Research"] if research else [])
 
+    def test_optional_converge_skill_installed_only_when_requested(self):
+        self.add_skill("converge")
+        # Default install omits converge
+        self.assert_success()
+        self.assertFalse((self.target / "converge" / "SKILL.md").exists())
+        # Explicit -Converge installs converge and records it in acs-install.json
+        result = subprocess.run(
+            [POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+             "-File", str(self.source / "install.ps1"), "-Target", str(self.target), "-Converge"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertTrue((self.target / "converge" / "SKILL.md").is_file())
+        manifest = json.loads((self.target / "acs-install.json").read_text(encoding="utf-8-sig"))
+        self.assertIn("converge/SKILL.md", manifest["files"])
+
 
 @unittest.skipUnless(BASH, "Bash required")
 class BashSkillInstallerTests(SkillInstallerCases, unittest.TestCase):

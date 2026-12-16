@@ -143,9 +143,11 @@ Past learnings can be wrong — especially when formed earlier with incomplete c
 1. Treat every active claim and operational rule in `learning.md` as a falsifiable hypothesis, not settled truth.
 2. Ask explicitly: *"Which prior learning lacked context we now have, turned out wrong, and sent the work down a wrong turn?"*
 3. When a prior learning is falsified: **never erase or rewrite the trail**. Record an explicit `[!REVERSAL]` in this Learn run's trail entry naming both the flawed prior learning and the downstream wrong turn it triggered, then retire or replace the superseded claim/rule in `learning.md`.
-4. For high-stakes targets, running this audit through [Converge](../converge/SKILL.md) (Phased Multi-Model Convergence) reduces the risk of a single model cementing a context-starved learning.
+4. **Cohort-first policy (Bar 13):** Whenever `Learn` or this Step 4c prior-learning audit triggers and a multi-model frontier cohort is available, run it through [Converge](../converge/SKILL.md) (Phased Multi-Model Convergence) so a single model does not cement a context-starved learning. When only a single model is available, proceed **only with visible degradation**: stamp `Cohort status: single-model learning — not cohort-converged` in both `learning.md` and the Learn trail entry (never silently claim cohort convergence).
 
-Include one line in the Learn record: `Prior-learning audit: not triggered` or `Prior-learning audit: FIRED — <evidence; N claims/rules challenged, M reversed>.`
+Include two lines in the Learn record:
+- `Prior-learning audit: not triggered` or `Prior-learning audit: FIRED — <evidence; N claims/rules challenged, M reversed>.`
+- `Cohort status: cohort-converged (<model families>)` or `Cohort status: single-model learning — not cohort-converged`
 
 ### 5. Write the learning.md
 
