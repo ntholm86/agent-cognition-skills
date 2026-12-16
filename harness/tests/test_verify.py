@@ -301,6 +301,41 @@ class LearningSourceTests(unittest.TestCase):
 
 
 
+class BoundSingleRecordFormatTests(unittest.TestCase):
+    def test_single_record_file_body_h2_subheadings_do_not_trigger_malformed_entry_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scope = Path(tmp)
+            records_dir = scope / "records"
+            records_dir.mkdir()
+            rec = records_dir / "20261129T173200Z-goal-safe-memory-cognition.md"
+            rec.write_text(
+                "## 2026-11-29 — goal-safe-memory-cognition\n\n"
+                "- target: goal.md\n"
+                "- agent: test-model\n"
+                "- skill: goal\n"
+                "- outcome: confirmed\n\n"
+                "## Interpretation\n\nBody text.\n\n"
+                "## Durable meaning\n\nMore body text.\n",
+                encoding="utf-8",
+            )
+            with patch.multiple(verify, SCOPE=scope, _trail_files=Mock(return_value=[rec])):
+                self.assertEqual(verify.check_log_format(), [])
+
+    def test_legacy_audit_trail_still_rejects_malformed_h2_heading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scope = Path(tmp)
+            legacy = scope / "audit-trail.md"
+            legacy.write_text(
+                "## 2026-11-29 — valid-entry\n\n"
+                "- target: goal.md\n- agent: test-model\n- skill: goal\n- outcome: ok\n\n"
+                "## Stray Subheading\n",
+                encoding="utf-8",
+            )
+            with patch.multiple(verify, SCOPE=scope, _trail_files=Mock(return_value=[legacy])):
+                failures = verify.check_log_format()
+                self.assertTrue(any("malformed entry heading" in f for f in failures))
+
+
 class VerifierCliHelpTests(unittest.TestCase):
     def test_help_flag_prints_usage_and_exits_zero(self):
         verifier = Path(__file__).resolve().parents[2] / "verify.py"

@@ -261,36 +261,77 @@ def check_required_files() -> list[str]:
     return failures
 
 
+RECORD_FILENAME = re.compile(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-(.+)\.md$")
+
+
+def _parse_single_record_file(path: Path) -> tuple[str, str, str, bool]:
+    """Parse one bound records/*.md file as a single entry.
+
+    Only the first '##' heading (if any) is the entry heading; subsequent '##'
+    lines inside the file remain body subheadings. When no canonical heading is
+    present, the filename supplies (date, slug) per Record's bound-scope spec.
+    """
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    lines = raw.splitlines()
+    for idx, line in enumerate(lines):
+        m = ENTRY_HEADING.match(line)
+        if m:
+            return m.group(1), m.group(2), "\n".join(lines[idx + 1 :]), True
+    fm = RECORD_FILENAME.match(path.name)
+    if fm:
+        date = f"{fm.group(1)}-{fm.group(2)}-{fm.group(3)}"
+        return date, fm.group(4), raw, True
+    return "", path.stem, raw, False
+
+
 def check_log_format() -> list[str]:
     failures: list[str] = []
-    if not _trail_files():
+    files = _trail_files()
+    if not files:
         if SCOPE is not None:
             return [f"no trail (audit-trail.md or records/) in {SCOPE}"]
         return failures
 
-    text = _trail_text()
-    if not text.strip():
-        return ["the trail is empty"]
-    if "\ufffd" in text:
-        failures.append("the trail contains U+FFFD replacement characters")
-
-    # Any level-2 heading must be a recognisable entry heading. This raw scan
-    # is the format rule; it stays separate from the shared entry model, which
-    # deliberately tolerates drifted headings.
     any_heading = re.compile(r"^##\s+\S")
     canonical = 0
-    for line in text.splitlines():
-        if ENTRY_HEADING.match(line):
-            canonical += 1
-        elif any_heading.match(line) and line.rstrip() not in KNOWN_MALFORMED_HEADINGS:
-            failures.append(f"malformed entry heading in the trail: {line}")
+    entries: list[tuple[str, str, str]] = []
+    has_nonempty = False
 
+    for path in files:
+        is_single_record = path.parent.name == "records"
+        if is_single_record:
+            raw = path.read_text(encoding="utf-8", errors="replace")
+            if raw.strip():
+                has_nonempty = True
+            if "\ufffd" in raw:
+                failures.append(f"the trail contains U+FFFD replacement characters: {path.name}")
+            date, slug, body, is_canonical = _parse_single_record_file(path)
+            if is_canonical:
+                canonical += 1
+                entries.append((date, slug, body))
+            else:
+                failures.append(f"malformed single-record file name/heading in records/: {path.name}")
+        else:
+            raw = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else _trail_text()
+            if raw.strip():
+                has_nonempty = True
+            if "\ufffd" in raw:
+                failures.append("the trail contains U+FFFD replacement characters")
+            for line in raw.splitlines():
+                if ENTRY_HEADING.match(line):
+                    canonical += 1
+                elif any_heading.match(line) and line.rstrip() not in KNOWN_MALFORMED_HEADINGS:
+                    failures.append(f"malformed entry heading in the trail: {line}")
+            entries.extend(_parse_entries(raw))
+
+    if not has_nonempty:
+        return ["the trail is empty"]
     if not canonical:
         failures.append("the trail contains no entries matching '## YYYY-MM-DD — slug'")
         return failures
 
     prev_date: str | None = None
-    for date, slug, body in _parse_entries(text):
+    for date, slug, body in entries:
         if slug in KNOWN_MALFORMED_SLUGS:
             continue
         if prev_date is not None and date < prev_date:
