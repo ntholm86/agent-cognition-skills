@@ -68,6 +68,13 @@ class MemoryCheckTests(unittest.TestCase):
         self.write("repositories/r/tasks/t/goal.md", GOOD_GOAL)
         self.assertEqual(self.run_check(), ([], []))
 
+    def test_root_skills_is_a_valid_derived_output_scope(self):
+        self.write("skills/goal.md", GOOD_GOAL)
+        self.write("skills/records/20261122T010203Z-thing.md", GOOD_RECORD)
+        names = {p.relative_to(self.root).as_posix() for p in memory_check.scopes(self.root)}
+        self.assertIn("skills", names)
+        self.assertEqual(self.run_check(), ([], []))
+
     def test_a_record_file_may_omit_its_heading_but_not_add_a_second_entry(self):
         headless = GOOD_RECORD.split("\n\n", 1)[1]
         self.write("records/20261122T010203Z-thing.md", headless)

@@ -74,6 +74,28 @@ class MemoryFixture(unittest.TestCase):
 
 
 class ResolutionTests(MemoryFixture):
+    def test_the_memory_repository_resolves_itself_and_its_skills_scope(self):
+        memory = self.memory_repo("memory", {})
+        self.git(memory, "init", "--quiet")
+        self.git(memory, "commit", "--quiet", "--allow-empty", "-m", "memory")
+        self.register(memory)
+        self.assert_resolves(memory, memory)
+        result = self.run_record(memory, "--scope", "skills", "resolve")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(result.stdout.strip()).resolve(), (memory / "skills").resolve())
+
+        body = self.base / "skills-body.md"
+        body.write_text(
+            "## 2026-12-08 — skill\n\n- target: t\n\n### Decision\n\n[!DECISION] x\n",
+            encoding="utf-8",
+        )
+        made = self.run_record(memory, "--scope", "skills", "new", "--slug", "skill", "--body-file", str(body))
+        self.assertEqual(made.returncode, 0, made.stderr)
+        [written] = list((memory / "skills" / "records").glob("*-skill.md"))
+        text = written.read_text(encoding="utf-8")
+        self.assertIn("- scope: skills\n", text)
+        self.assertIn("- repository: none (memory-wide)\n", text)
+
     def test_work_outside_a_repository_uses_the_memory_wide_scope(self):
         memory = self.memory_repo("memory", {})
         self.register(memory)
@@ -95,6 +117,14 @@ class ResolutionTests(MemoryFixture):
         self.assertIn("- repository: none (memory-wide)\n", text)
         self.assertIn("- scope: tasks/eaom\n", text)
         self.assertIn("- sensitivity-or-data-class: unresolved\n", text)
+
+    def test_work_outside_a_repository_can_target_the_skills_scope(self):
+        memory = self.memory_repo("memory", {})
+        self.register(memory)
+        plain = self.outside_repository()
+        result = self.run_record(plain, "--scope", "skills", "resolve")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(result.stdout.strip()).resolve(), (memory / "skills").resolve())
 
     def test_memory_wide_work_needs_one_named_memory_and_never_takes_an_unbound_repository(self):
         first = self.memory_repo("first", {})
