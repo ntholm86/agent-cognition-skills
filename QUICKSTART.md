@@ -47,7 +47,9 @@ It prints `unbound: ...` and the repository's root commit (a shallow clone is re
 {"id": "<id>", "root_commits": ["<that commit>"], "locators": ["<optional remote url>"]}
 ```
 
-Now the mandate, `<memory-folder>/repositories/<id>/goal.md`:
+You can now run your first `/improve` immediately — no prior `goal.md` or manual record stub is required (`Improve` runs prompt-level `Intent` and writes its own record automatically).
+
+Optional: add a durable mandate in `<memory-folder>/repositories/<id>/goal.md` once you want cross-run direction:
 
 ```markdown
 <!-- current-goal: complete -->
@@ -58,7 +60,7 @@ A maintainer reviews every pull request before it merges. Before that review the
 <!-- goal-history -->
 ```
 
-Make the first record from the work repository:
+Optional (manual stub via helper):
 
 ```
 python <acs>/harness/tools/record.py new --slug first-run

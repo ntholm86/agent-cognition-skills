@@ -79,7 +79,7 @@ def _locate_scope() -> tuple[Path | None, str]:
     if resolution.status == "bound":
         return resolution.scope, ""
     legacy = ROOT / ".acm"
-    if legacy.is_dir():
+    if resolution.status == "unbound" and legacy.is_dir():
         return legacy, ""
     return None, f"{resolution.status}: {resolution.reason}"
 
@@ -842,7 +842,7 @@ def _trail_record_dicts() -> list[dict]:
         if path.parent.name == "records" and path.is_file():
             date, slug, body, is_canonical = _parse_single_record_file(path)
             if is_canonical:
-                entries.append({"date": date, "slug": slug, "lines": body.splitlines()})
+                entries.append({"date": date, "slug": slug, "lines": [f"## {date} — {slug}"] + body.splitlines()})
         else:
             raw = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else _trail_text()
             entries.extend(RECORD_TOOL.parse_entries(raw))

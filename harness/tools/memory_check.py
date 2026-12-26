@@ -341,11 +341,16 @@ def record_time_warnings(root: Path) -> list[str]:
         elif line.strip():
             added[line.strip()] = stamp  # git log runs newest first, so the last write is the first add
     warnings: list[str] = []
+    per_scope: dict[str, list[tuple[int, float, str]]] = {}
     for path, committed in sorted(added.items()):
         name = Path(path).name
         if not RECORD_NAME.match(name):
             continue
-        named = datetime.strptime(name[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).timestamp()
+        try:
+            named = datetime.strptime(name[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            warnings.append(f"{path}: filename timestamp '{name[:16]}' is not a valid UTC calendar date (LF-13)")
+            continue
         late = int(named - committed)
         if late > RECORD_TIME_TOLERANCE_SECONDS:
             when = datetime.fromtimestamp(committed, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -353,6 +358,22 @@ def record_time_warnings(root: Path) -> list[str]:
                 f"{path}: named {late // 60} min after the commit that first added it ({when}); "
                 "its stated time cannot be trusted, so order it by history (LF-13)"
             )
+        per_scope.setdefault(Path(path).parent.as_posix(), []).append((committed, named, path))
+    for _, items in sorted(per_scope.items()):
+        items.sort(key=lambda item: (item[0], item[2]))
+        max_named = -1.0
+        max_committed = 0
+        max_path = ""
+        for committed, named, path in items:
+            if max_path and committed > max_committed + RECORD_TIME_TOLERANCE_SECONDS and named < max_named:
+                warnings.append(
+                    f"{path}: first committed later than {max_path} but named with an earlier timestamp; "
+                    "filename order contradicts commit order, so verify chronology by history (LF-13)"
+                )
+            if named > max_named:
+                max_named = named
+                max_committed = committed
+                max_path = path
     return warnings
 
 

@@ -95,7 +95,7 @@ Optionally copy `PRINCIPLES.md` next to the skill folders — the skills referen
 
 ## What each skill needs at runtime
 
-All skills work with only their own `SKILL.md`. No required sibling files.
+ACS is installed as a suite: `Improve` invokes `Intent` and `Record` automatically (and stops if either is missing), while `PRINCIPLES.md` is optional because the principles are inlined in each `SKILL.md`.
 
 | Skill | Optional sibling files |
 |---|---|

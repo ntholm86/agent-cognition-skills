@@ -346,7 +346,7 @@ RECORD_NAME = re.compile(r"^\d{8}T\d{6}Z-[a-z0-9][a-z0-9-]*\.md$")
 META_FIELD = re.compile(r"^-\s+(target|outcome|delta):\s*(.+)$")
 STATE_FIELD = re.compile(
     r"^-\s+(submission-state|acceptance-receipt|projection-state|conflict-state|"
-    r"retention-state|sensitivity-or-data-class|training-use-policy):\s*(.*)$"
+    r"retention-state|retention-policy-revision|sensitivity-or-data-class|training-use-policy):\s*(.*)$"
 )
 MARKER = re.compile(
     r"(?:^\s*(?:[-*]\s+|\d+\.\s+)?|[.!?][ \t]+)"
@@ -651,9 +651,13 @@ def skills_status(directory: Path | None = None, clone: Path | None = None) -> t
         files = dict(data["files"])
     except (OSError, ValueError, KeyError, TypeError):
         return f"unknown (no readable {SKILLS_MANIFEST} in {folder})", []
-    source = str(data.get("source") or "unknown")
-    label = source[:12] + (" +uncommitted" if data.get("source_dirty") is True else "")
-    changed: list[str] = []
+    source = str(data.get("source") or "").strip()
+    if not source or source.lower() == "unknown":
+        label = "unknown"
+        changed: list[str] = ["source (unknown)"]
+    else:
+        label = source[:12] + (" +uncommitted" if data.get("source_dirty") is True else "")
+        changed = []
     unlisted: list[str] = []
     outdated: list[str] = []
     for name, expected in sorted(files.items()):
@@ -847,7 +851,6 @@ def _new_record(args: argparse.Namespace) -> int:
     assert TARGET is not None
     res = TARGET.resolution
     assert res.memory is not None
-    now = _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0)
     slug = _slugify(args.slug)
     body = None
     if args.body_file:
@@ -860,6 +863,7 @@ def _new_record(args: argparse.Namespace) -> int:
                 return 1
         else:
             body = _read_text(Path(args.body_file))
+    now = _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0)
     mandate = _mandate_hash(TARGET.acm, res.memory)
     scope = TARGET.acm.relative_to(res.memory).as_posix()
     if not (TARGET.acm / "records").resolve().is_relative_to(res.memory.resolve()):
@@ -1135,6 +1139,7 @@ def _entry_degradation(entry: dict) -> list[str]:
         reasons.append(f"retention={retention}")
     for key in (
         "sensitivity-or-data-class",
+        "retention-policy-revision",
         "training-use-policy",
     ):
         value = states.get(key, "").strip()

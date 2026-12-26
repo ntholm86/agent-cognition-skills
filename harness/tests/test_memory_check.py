@@ -300,6 +300,38 @@ class MemoryCheckTests(unittest.TestCase):
         self.assertTrue(any("differs from the date in the file name" in f for f in failures), failures)
         self.assertTrue(any("does not name a source record id" in w for w in warnings), warnings)
 
+    def test_invalid_calendar_date_and_backdated_position_inversion_warn(self):
+        import os as _os
+        import subprocess as _sp
+        _sp.run(["git", "-C", str(self.root), "init", "-q"], check=True)
+        _sp.run(["git", "-C", str(self.root), "config", "user.email", "t@e.com"], check=True)
+        _sp.run(["git", "-C", str(self.root), "config", "user.name", "T"], check=True)
+        def _commit(msg: str, date: str) -> None:
+            env = {**_os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
+            _sp.run(["git", "-C", str(self.root), "add", "-A"], check=True, env=env)
+            _sp.run(["git", "-C", str(self.root), "commit", "-q", "-m", msg], check=True, env=env)
+
+        self.write(
+            "records/20261122T120000Z-newer-first.md",
+            GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T120000Z-newer-first")
+            .replace("01.02.03Z", "12.00.00Z").replace("01:02:03Z", "12:00:00Z"),
+        )
+        _commit("add newer", "2026-11-22T12:00:00Z")
+        self.write(
+            "records/20261122T100000Z-backdated-later.md",
+            GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T100000Z-backdated-later")
+            .replace("01.02.03Z", "10.00.00Z").replace("01:02:03Z", "10:00:00Z"),
+        )
+        self.write(
+            "records/20260230T010203Z-impossible-date.md",
+            GOOD_RECORD.replace("20261122T010203Z-thing", "20260230T010203Z-impossible-date")
+            .replace("2026-11-22", "2026-02-30"),
+        )
+        _commit("add backdated and invalid date", "2026-11-22T13:00:00Z")
+        warnings = memory_check.record_time_warnings(self.root)
+        self.assertTrue(any("not a valid UTC calendar date" in w for w in warnings), warnings)
+        self.assertTrue(any("filename order contradicts commit order" in w for w in warnings), warnings)
+
 
 if __name__ == "__main__":
     unittest.main()

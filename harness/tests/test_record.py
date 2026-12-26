@@ -364,7 +364,7 @@ class RecordingTests(MemoryFixture):
             "- target: t\n- outcome: changed\n- delta: x\n"
             "- submission-state: accepted\n- acceptance-receipt: rec-1\n"
             "- projection-state: current\n- conflict-state: none\n"
-            "- retention-state: retained\n- sensitivity-or-data-class: public\n"
+            "- retention-state: retained\n- retention-policy-revision: v1\n- sensitivity-or-data-class: public\n"
             "- training-use-policy: none\n\n"
             "### Action\n\nclean body\n",
             encoding="utf-8",

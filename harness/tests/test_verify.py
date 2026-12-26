@@ -371,6 +371,17 @@ class Bar12And13AndRecordIdLearningTests(unittest.TestCase):
                 self.assertEqual(verify.check_learning_source_freshness(), [])
                 self.assertIsNone(verify.learning_source_lag())
 
+    def test_line_zero_placeholder_in_bound_record_is_caught(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scope = Path(tmp)
+            records_dir = scope / "records"
+            records_dir.mkdir()
+            rec = records_dir / "20261226T120000Z-headingless-todo.md"
+            rec.write_text("- outcome: TODO\n\nBody.\n", encoding="utf-8")
+            with patch.multiple(verify, SCOPE=scope, _trail_files=Mock(return_value=[rec])):
+                failures = verify.check_unfilled_placeholders()
+                self.assertTrue(any("unfilled template placeholder" in f for f in failures), failures)
+
 
 if __name__ == "__main__":
     unittest.main()
