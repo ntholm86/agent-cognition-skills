@@ -20,15 +20,18 @@ bash install.sh ./my-repo/.github/skills
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target .\my-repo\.github\skills
 ```
 
-To include Probe for controlled ARF research:
+To include Converge (optional Phased Multi-Model Convergence) or Probe (controlled ARF research):
 
 ```
+bash install.sh --converge
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Converge
+
 bash install.sh --research
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Research
 
-# Project-local research install
-bash install.sh ./my-repo/.github/skills --research
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target .\my-repo\.github\skills -Research
+# Project-local install with optional skills
+bash install.sh ./my-repo/.github/skills --converge --research
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target .\my-repo\.github\skills -Converge -Research
 ```
 
 The installers also write `acs-install.json` beside the skills: the source commit and a sha256 for each installed file. From a clone of this repository, `python harness/tools/record.py skills <installed-skills-folder>` reports whether the installed skills still match it.

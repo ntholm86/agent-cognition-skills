@@ -172,6 +172,24 @@ class BashSkillInstallerTests(SkillInstallerCases, unittest.TestCase):
         return [BASH, (self.source / "install.sh").as_posix(), self.target.as_posix()] + (
             ["--research"] if research else [])
 
+    def test_optional_converge_skill_installed_only_when_requested(self):
+        self.add_skill("converge")
+        # Default install omits converge
+        self.assert_success()
+        self.assertFalse((self.target / "converge" / "SKILL.md").exists())
+        # Explicit --converge installs converge and records it in acs-install.json
+        environment = os.environ.copy()
+        if os.name == "nt" and BASH:
+            environment["PATH"] = str(Path(BASH).parent) + os.pathsep + environment.get("PATH", "")
+        result = subprocess.run(
+            [BASH, (self.source / "install.sh").as_posix(), self.target.as_posix(), "--converge"],
+            env=environment, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertTrue((self.target / "converge" / "SKILL.md").is_file())
+        manifest = json.loads((self.target / "acs-install.json").read_text(encoding="utf-8-sig"))
+        self.assertIn("converge/SKILL.md", manifest["files"])
+
     def test_fails_closed_when_no_sha256_tool_available(self):
         # Provide a PATH containing no hash tool and verify install.sh refuses to write empty sha256:
         empty_bin = self.source.parent / "empty-bin"

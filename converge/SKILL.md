@@ -22,13 +22,15 @@ Every model in the cohort operates under **all three Principles of Earned Autono
 3. **Convergence Is Silence:** Diverse, independent frontier-only model families challenge each other without anchoring, preserve real disagreement instead of averaging it away, and declare **Bounded Silence** when evidence cannot decide.
 4. **ACS `Learn`:** Reversals, defeated claims, and blind spots feed `Learn` (including challenging prior learnings in `learning.md`) so past mistakes prevent future ones without rewriting history.
 
+**Apply [Intent](../intent/SKILL.md) before launching a cohort.** If Intent is not installed, stop and say so: ACS is installed as a suite.
+
 **Memory (ACM §4).** Resolve the active scope, read the governing chain, use memory safely and read a goal's bounded current section exactly as [Record defines them](../record/SKILL.md#where-memory-lives). ACS is installed as a suite: if Record is not installed, stop and say so instead of reading or writing memory without it.
 
 ---
 
 ## Hard Invariants (Fail-Closed)
 
-1. **Frontier-Only Cohort:** Only verified high-capability frontier models across **2+ (preferably 3+) distinct model families** may participate. Weak/cheap models are rejected fail-closed; repeated runs by one family do not count as independent convergence.
+1. **Frontier-Only Cohort:** Only verified high-capability frontier models across **2+ distinct model families** may participate in step-level PMMC; **3+ distinct frontier families** in fresh sessions over an unchanged artifact are required for a Principle 3 *Convergence Is Silence* lease. Weak/cheap models are rejected fail-closed; repeated runs by one family do not count as independent convergence. When a host provides only one frontier family (below quorum), **fail closed on cohort convergence**: either pause for the operator or fall back to single-model execution with explicit visible degradation (`Cohort status: single-model learning — not cohort-converged`), never claiming multi-model convergence.
 2. **Frozen Packet:** Hash the exact input facts (`SHA-256`) before Phase 1 so every family reasons over identical evidence. Missing evidence stays explicit.
 3. **Immutable Readable Trail:** Every turn records exact model identity, phase, role, thoughts, message, citations, and ACS markers (`[!DECISION]`, `[!REALIZATION]`, `[!REVERSAL]`).
 4. **Honest Spread:** Preserve persistent cross-family disagreement visibly; never average disagreement into false certainty.

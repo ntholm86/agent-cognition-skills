@@ -19,7 +19,7 @@ bash install.sh                                                       # macOS / 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1     # Windows
 ```
 
-The default installer includes the five operational skills and omits Probe, keeping the visible command surface focused on normal use. ARF researchers can add it with `bash install.sh --research` or `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Research`.
+The default installer includes the five operational skills and omits optional advanced skills (`Converge` and `Probe`), keeping the visible command surface focused on normal use. Add multi-model convergence with `bash install.sh --converge` / `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Converge`, or ARF research instrumentation with `--research` / `-Research`.
 
 Or copy the five operational skill folders into `~/.copilot/skills/` (all projects) or `<your-repo>/.github/skills/` (one project): `intent/`, `goal/`, `improve/`, `record/`, `learn/`. Add `probe/` only if you are conducting ARF research.
 
