@@ -609,7 +609,12 @@ SKILLS_MANIFEST = "acs-install.json"
 
 
 def _default_skills_dir() -> Path:
-    return Path(os.environ.get("ACS_SKILLS_DIR") or Path.home() / ".copilot" / "skills")
+    if os.environ.get("ACS_SKILLS_DIR"):
+        return Path(os.environ["ACS_SKILLS_DIR"])
+    project_skills = ROOT / ".github" / "skills"
+    if (project_skills / SKILLS_MANIFEST).is_file():
+        return project_skills
+    return Path.home() / ".copilot" / "skills"
 
 
 def _skills_clone() -> Path | None:

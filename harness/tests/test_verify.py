@@ -184,6 +184,7 @@ class SafeMemoryUseConsistencyTests(unittest.TestCase):
             "projection_state": "current",
             "conflict_state": "none",
             "retention_state": "retained",
+            "retention_policy_revision": "v1",
             "sensitivity_or_data_class": "public",
             "training_use_policy": "none",
         })

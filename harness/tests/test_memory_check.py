@@ -300,6 +300,19 @@ class MemoryCheckTests(unittest.TestCase):
         self.assertTrue(any("differs from the date in the file name" in f for f in failures), failures)
         self.assertTrue(any("does not name a source record id" in w for w in warnings), warnings)
 
+    def test_non_utc_offset_that_disagrees_with_filename_utc_is_rejected(self):
+        self.write(
+            "records/20261226T140000Z-offset-drift.md",
+            "## 2026-12-26 — offset-drift\n\n"
+            "- record: 20261226T140000Z-offset-drift\n"
+            "- format: 1\n"
+            "- time: 2026-12-26T14:00:00+05:00\n"
+            "- actor-mode: human-guided\n"
+            "- target: t\n- agent: a\n- skill: s\n- outcome: o\n",
+        )
+        failures, _ = self.run_check()
+        self.assertTrue(any("differs from the time in the file name" in f for f in failures), failures)
+
     def test_invalid_calendar_date_and_backdated_position_inversion_warn(self):
         import os as _os
         import subprocess as _sp

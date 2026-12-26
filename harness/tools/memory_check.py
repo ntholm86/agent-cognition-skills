@@ -209,8 +209,19 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
         if "record" in fields and fields["record"].strip() != record.stem:
             failures.append(f"{where}: '- record: {fields['record'].strip()}' differs from the file name")
         stamp = record.name[:15].replace("T", "")
-        if "time" in fields and re.sub(r"\D", "", fields["time"])[:14] != stamp:
-            failures.append(f"{where}: '- time: {fields['time'].strip()}' differs from the time in the file name (LF-13)")
+        if "time" in fields:
+            stated = fields["time"].strip()
+            try:
+                parsed = datetime.fromisoformat(stated.replace("Z", "+00:00"))
+            except ValueError:
+                parsed = None
+            actual = (
+                parsed.astimezone(timezone.utc).strftime("%Y%m%d%H%M%S")
+                if parsed is not None and parsed.tzinfo is not None
+                else re.sub(r"\D", "", stated)[:14]
+            )
+            if actual != stamp:
+                failures.append(f"{where}: '- time: {stated}' differs from the time in the file name (LF-13)")
         if entries[0]["date"].replace("-", "") != record.name[:8]:
             failures.append(f"{where}: heading date '{entries[0]['date']}' differs from the date in the file name (LF-13)")
         if fields.get("format", "1").strip() not in KNOWN_FORMATS:

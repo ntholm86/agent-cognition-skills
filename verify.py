@@ -206,7 +206,7 @@ def classify_memory_candidate(candidate: dict) -> dict:
         reasons.append("non-current projection")
     if _clean("conflict_state") not in {"none", "resolved"}:
         reasons.append("unresolved conflict")
-    for key in ("sensitivity_or_data_class", "training_use_policy"):
+    for key in ("sensitivity_or_data_class", "retention_policy_revision", "training_use_policy"):
         val = _clean(key)
         if val in {None, "", "unresolved", "TODO"} or (isinstance(val, str) and val.startswith("TODO ")):
             reasons.append(f"incomplete policy: {key}")
