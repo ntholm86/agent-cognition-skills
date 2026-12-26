@@ -208,6 +208,11 @@ def check_records(scope: Path, root: Path) -> tuple[list[str], list[str]]:
             fields[match.group(1)] = match.group(2)
         if "record" in fields and fields["record"].strip() != record.stem:
             failures.append(f"{where}: '- record: {fields['record'].strip()}' differs from the file name")
+        stamp = record.name[:15].replace("T", "")
+        if "time" in fields and re.sub(r"\D", "", fields["time"])[:14] != stamp:
+            failures.append(f"{where}: '- time: {fields['time'].strip()}' differs from the time in the file name (LF-13)")
+        if entries[0]["date"].replace("-", "") != record.name[:8]:
+            failures.append(f"{where}: heading date '{entries[0]['date']}' differs from the date in the file name (LF-13)")
         if fields.get("format", "1").strip() not in KNOWN_FORMATS:
             failures.append(f"{where}: '- format: {fields['format'].strip()}' is not a record format this tool knows")
         mode = fields.get("actor-mode")
@@ -365,9 +370,11 @@ def check_learning(scope: Path, root: Path) -> list[str]:
         warnings.append(f"{where}: not labelled a derived view (R-19)")
     named = LEARNING_SOURCE.findall(head)
     records = scope / "records"
-    if named and records.is_dir():
+    if records.is_dir():
         newest = max((r.stem for r in records.glob("*.md") if RECORD_NAME.match(r.name)), default="")
-        if newest and newest > max(named):
+        if newest and not named:
+            warnings.append(f"{where}: does not name a source record id; staleness cannot be verified (R-19)")
+        elif named and newest and newest > max(named):
             warnings.append(f"{where}: derived from {max(named)}, but the scope has a newer record {newest}; the view is stale (R-19)")
     return warnings
 

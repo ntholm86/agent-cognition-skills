@@ -19,7 +19,7 @@ Every model in the cohort operates under **all three Principles of Earned Autono
 
 1. **Operator's Intent:** Every model receives the operator's goal and the same frozen evidence packet — never a checklist.
 2. **Observable Autonomy:** Every turn, thought, attack, defense, and `[!REVERSAL]` is written append-only as it happens. Nothing in the past can be edited, hidden, or denied.
-3. **Convergence Is Silence:** Diverse, independent frontier-only model families challenge each other without anchoring, preserve real disagreement instead of averaging it away, and declare **Bounded Silence** when evidence cannot decide.
+3. **Convergence Is Silence:** Diverse, independent frontier-only model families challenge each other without anchoring, preserve real disagreement instead of averaging it away, report **Inconclusive** when evidence cannot decide, and declare **Bounded Silence** only when a tested bar yields nothing actionable.
 4. **ACS `Learn`:** Reversals, defeated claims, and blind spots feed `Learn` (including challenging prior learnings in `learning.md`) so past mistakes prevent future ones without rewriting history.
 
 **Apply [Intent](../intent/SKILL.md) before launching a cohort.** If Intent is not installed, stop and say so: ACS is installed as a suite.
@@ -43,9 +43,9 @@ Every model in the cohort operates under **all three Principles of Earned Autono
 0. Freeze    — Lock exact facts (SHA-256) + operator intent for this step/phase.
 1. Discover  — Frontier families reason blindly in parallel (no cross-visibility; Intent + Improve + Record).
 2. Stress    — Cross-family adversarial debate: Devil's Advocate attacks; Proposers defend, revise, or record [!REVERSAL].
-3. Converge  — Rank surviving outputs ("Most Likely" / highest priority first), preserve disagreement spread, or declare Bounded Silence.
+3. Converge  — Rank surviving outputs ("Most Likely" / highest priority first), preserve disagreement spread (or report Inconclusive when evidence cannot decide), or declare Bounded Silence when the tested bar finds nothing actionable.
 4. Decide &  — Human reviews the clean ranked result, inspects the readable multi-AI chat trail on demand, owns the gate;
-   Learn       ACS Learn updates active learning (challenging prior learnings when warranted) without altering past records.
+   Learn       ACS Learn updates active learning (challenging prior learnings when warranted) without altering past records. When Converge was invoked by Learn itself, finalize that Learn run directly with the cohort result instead of re-dispatching Learn.
 ```
 
 ---

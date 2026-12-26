@@ -991,6 +991,11 @@ def _learning_source_position() -> tuple[str | None, int, int] | None:
         return None
     header = "\n".join(learning.read_text(encoding="utf-8", errors="replace").splitlines()[:8])
     named = set(re.findall(r"`([^`]+)`", header))
+    for token in list(named):
+        m = re.fullmatch(r"\d{8}T\d{6}Z-([a-z0-9][a-z0-9-]*)", token)
+        if m:
+            named.add(m.group(1))
+    named.update(re.findall(r"\b\d{8}T\d{6}Z-([a-z0-9][a-z0-9-]*)\b", header))
     source = max((i for i, (_, slug, _) in enumerate(entries) if slug in named), default=None)
     if source is None:
         return None, -1, len(entries) - 1
@@ -1127,6 +1132,34 @@ def cli(argv: list[str] | None = None) -> int:
     return main()
 
 
+def check_learn_and_converge_contracts() -> list[str]:
+    """Verify Bar 12 (self-questioning Learn) and Bar 13 (PMMC Converge) contracts stay intact."""
+    failures: list[str] = []
+    learn_path = ROOT / "learn" / "SKILL.md"
+    if learn_path.is_file():
+        learn_text = learn_path.read_text(encoding="utf-8")
+        for token in (
+            "Prior-learning audit:",
+            "[!REVERSAL]",
+            "Cohort status:",
+            "single-model learning — not cohort-converged",
+        ):
+            if token not in learn_text:
+                failures.append(f"learn/SKILL.md is missing required Bar 12/13 contract marker: {token}")
+    converge_path = ROOT / "converge" / "SKILL.md"
+    if converge_path.is_file():
+        converge_text = converge_path.read_text(encoding="utf-8")
+        for token in (
+            "SHA-256",
+            "2+ distinct model families",
+            "3+ distinct frontier families",
+            "single-model learning — not cohort-converged",
+        ):
+            if token not in converge_text:
+                failures.append(f"converge/SKILL.md is missing required Bar 13 invariant: {token}")
+    return failures
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -1142,6 +1175,7 @@ def main() -> int:
     all_failures.extend(check_required_markdown_docs())
     all_failures.extend(check_stale_path_tokens())
     all_failures.extend(check_memory_rules_one_copy())
+    all_failures.extend(check_learn_and_converge_contracts())
     all_failures.extend(check_session_files())
     all_failures.extend(check_transcript_references())
     all_failures.extend(check_session_fidelity_structure())

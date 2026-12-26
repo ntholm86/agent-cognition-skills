@@ -352,5 +352,25 @@ class VerifierCliHelpTests(unittest.TestCase):
         self.assertIn("usage:", result.stdout.lower())
 
 
+class Bar12And13AndRecordIdLearningTests(unittest.TestCase):
+    def test_learn_and_converge_contracts_pass_on_repo(self):
+        self.assertEqual(verify.check_learn_and_converge_contracts(), [])
+
+    def test_learning_header_with_full_record_id_is_recognized(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scope = Path(tmp)
+            (scope / "learning.md").write_text(
+                "# learning.md\n\n_Derived view of the trail through 20261129T173200Z-second-entry._\n",
+                encoding="utf-8",
+            )
+            trail = (
+                "## 2026-11-28 — first-entry\n\nBody.\n\n"
+                "## 2026-11-29 — second-entry\n\nBody.\n"
+            )
+            with patch.multiple(verify, SCOPE=scope, _trail_files=Mock(return_value=[]), _trail_text=Mock(return_value=trail)):
+                self.assertEqual(verify.check_learning_source_freshness(), [])
+                self.assertIsNone(verify.learning_source_lag())
+
+
 if __name__ == "__main__":
     unittest.main()

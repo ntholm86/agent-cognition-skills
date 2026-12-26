@@ -184,7 +184,10 @@ class MemoryCheckTests(unittest.TestCase):
 
     def test_an_unknown_record_format_fails_and_a_missing_one_is_format_one(self):
         self.write("records/20261122T010203Z-thing.md", GOOD_RECORD.replace("- time:", "- format: 9\n- time:"))
-        self.write("records/20261122T010204Z-old.md", GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T010204Z-old"))
+        self.write(
+            "records/20261122T010204Z-old.md",
+            GOOD_RECORD.replace("20261122T010203Z-thing", "20261122T010204Z-old").replace("01.02.03Z", "01.02.04Z").replace("01:02:03Z", "01:02:04Z"),
+        )
         failures, _ = self.run_check()
         self.assertEqual(len(failures), 1)
         self.assertIn("format: 9", failures[0])
@@ -277,6 +280,25 @@ class MemoryCheckTests(unittest.TestCase):
         self.assertIn("repositories/r/paths/src/area/tasks/t", names)
         failures, _ = self.run_check()
         self.assertTrue(any("readme.md" in f for f in failures))
+
+    def test_mismatched_time_or_heading_date_in_record_is_rejected_and_unreferenced_learning_warns(self):
+        self.write(
+            "records/20261121T010203Z-time-drift.md",
+            "## 2020-01-01 — time-drift\n\n"
+            "- record: 20261121T010203Z-time-drift\n"
+            "- format: 1\n"
+            "- time: 2020-01-01T00:00:00Z\n"
+            "- actor-mode: human-guided\n"
+            "- target: t\n- agent: a\n- skill: s\n- outcome: o\n",
+        )
+        self.write(
+            "learning.md",
+            "# learning.md\n\n_Derived view through `time-drift` (no record id)._\n",
+        )
+        failures, warnings = self.run_check()
+        self.assertTrue(any("differs from the time in the file name" in f for f in failures), failures)
+        self.assertTrue(any("differs from the date in the file name" in f for f in failures), failures)
+        self.assertTrue(any("does not name a source record id" in w for w in warnings), warnings)
 
 
 if __name__ == "__main__":
