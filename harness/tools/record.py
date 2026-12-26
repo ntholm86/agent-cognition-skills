@@ -716,7 +716,8 @@ def tools_status(
     Definitions format: [{"name": "...", ...}, ...] or {"<name>": {...}, ...}.
     When either manifest or host tool definitions are unavailable, reports unknown — host dependency; not met.
     """
-    mpath = manifest_path or (_default_skills_dir() / TOOLS_MANIFEST)
+    operator_dir = Path(os.environ.get("ACS_SKILLS_DIR") or Path.home() / ".copilot" / "skills")
+    mpath = manifest_path or (operator_dir / TOOLS_MANIFEST)
     try:
         mdata = json.loads(mpath.read_text(encoding="utf-8-sig"))
         approved = {str(k): str(v).lower() for k, v in dict(mdata["tools"]).items()}

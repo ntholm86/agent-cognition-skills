@@ -208,7 +208,7 @@ def classify_memory_candidate(candidate: dict) -> dict:
         reasons.append("unresolved conflict")
     for key in ("sensitivity_or_data_class", "retention_policy_revision", "training_use_policy"):
         val = _clean(key)
-        if val in {None, "", "unresolved", "TODO"} or (isinstance(val, str) and val.startswith("TODO ")):
+        if val in {None, "", "unresolved", "unknown", "unknown/unavailable", "TODO"} or (isinstance(val, str) and val.startswith("TODO ")):
             reasons.append(f"incomplete policy: {key}")
     if _clean("retention_state") != "retained":
         reasons.append("unavailable retention")

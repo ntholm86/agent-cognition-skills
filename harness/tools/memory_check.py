@@ -403,11 +403,16 @@ def check_learning(scope: Path, root: Path) -> list[str]:
     named = LEARNING_SOURCE.findall(head)
     records = scope / "records"
     if records.is_dir():
-        newest = max((r.stem for r in records.glob("*.md") if RECORD_NAME.match(r.name)), default="")
+        existing = {r.stem for r in records.glob("*.md") if RECORD_NAME.match(r.name)}
+        newest = max(existing, default="")
         if newest and not named:
             warnings.append(f"{where}: does not name a source record id; staleness cannot be verified (R-19)")
-        elif named and newest and newest > max(named):
-            warnings.append(f"{where}: derived from {max(named)}, but the scope has a newer record {newest}; the view is stale (R-19)")
+        elif named and existing:
+            missing_named = [n for n in named if n not in existing]
+            if missing_named:
+                warnings.append(f"{where}: names nonexistent source record id(s): {', '.join(missing_named)} (R-19)")
+            elif newest > max(named):
+                warnings.append(f"{where}: derived from {max(named)}, but the scope has a newer record {newest}; the view is stale (R-19)")
     return warnings
 
 

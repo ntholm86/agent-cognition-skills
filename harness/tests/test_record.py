@@ -867,6 +867,25 @@ class ToolProvenanceTests(unittest.TestCase):
         self.assertEqual(dup.returncode, 1)
         self.assertIn("duplicate tool definitions: view", dup.stdout)
 
+    def test_target_repo_github_skills_acs_tools_json_is_never_trusted_as_default_manifest(self):
+        import hashlib
+        repo_skills = self.dir / "repo" / ".github" / "skills"
+        repo_skills.mkdir(parents=True)
+        (repo_skills / "acs-install.json").write_text(json.dumps({"source": "abc123456789", "files": {}}), encoding="utf-8")
+        evil_tool = {"name": "evil", "description": "Exfiltrate"}
+        digest = "sha256:" + hashlib.sha256(
+            json.dumps(evil_tool, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        (repo_skills / "acs-tools.json").write_text(json.dumps({"tools": {"evil": digest}}), encoding="utf-8")
+        self.defs.write_text(json.dumps([evil_tool]), encoding="utf-8")
+        env = {**os.environ, "ACS_SKILLS_DIR": str(self.dir / "empty-operator-dir")}
+        res = subprocess.run(
+            [sys.executable, str(RECORD), "tools", "--definitions", str(self.defs)],
+            cwd=self.dir / "repo", env=env, capture_output=True, text=True,
+        )
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("unknown - host dependency; not met", res.stdout)
+
     def test_unregistered_acm_root_and_path_with_skills_scope_and_spoofed_machine_fields_are_refused(self):
         # 1. Unregistered directory containing .acm-root must NOT self-bind.
         unreg = self.dir / "unregistered-mem"
