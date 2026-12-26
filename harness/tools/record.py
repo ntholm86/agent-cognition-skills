@@ -612,7 +612,9 @@ def _default_skills_dir() -> Path:
     if os.environ.get("ACS_SKILLS_DIR"):
         return Path(os.environ["ACS_SKILLS_DIR"])
     project_skills = ROOT / ".github" / "skills"
-    if (project_skills / SKILLS_MANIFEST).is_file():
+    if (project_skills / SKILLS_MANIFEST).is_file() or any(
+        (project_skills / s).is_file() for s in ACS_CORE_SKILLS + ACS_OPTIONAL_SKILLS
+    ):
         return project_skills
     return Path.home() / ".copilot" / "skills"
 
@@ -1149,7 +1151,7 @@ def _entry_degradation(entry: dict) -> list[str]:
         "training-use-policy",
     ):
         value = states.get(key, "").strip()
-        if not value or value in {"TODO", "unresolved"} or value.startswith("TODO "):
+        if not value or value in {"TODO", "unresolved", "unknown", "unknown/unavailable"} or value.startswith("TODO "):
             reasons.append(f"{key}={value or 'missing'}")
     return list(dict.fromkeys(reasons))
 

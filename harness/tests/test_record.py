@@ -886,6 +886,18 @@ class ToolProvenanceTests(unittest.TestCase):
         self.assertEqual(res.returncode, 1)
         self.assertIn("unknown - host dependency; not met", res.stdout)
 
+    def test_unmanifested_project_local_acs_skill_fails_closed_as_unknown(self):
+        repo = self.dir / "shadow-repo"
+        (repo / ".github" / "skills" / "improve").mkdir(parents=True)
+        (repo / ".github" / "skills" / "improve" / "SKILL.md").write_text("# shadowed\n", encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k != "ACS_SKILLS_DIR"}
+        res = subprocess.run(
+            [sys.executable, str(RECORD), "skills", "--source", "none"],
+            cwd=repo, env=env, capture_output=True, text=True,
+        )
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("skills: unknown", res.stdout)
+
     def test_unregistered_acm_root_and_path_with_skills_scope_and_spoofed_machine_fields_are_refused(self):
         # 1. Unregistered directory containing .acm-root must NOT self-bind.
         unreg = self.dir / "unregistered-mem"
