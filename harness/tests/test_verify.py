@@ -320,6 +320,9 @@ class BoundSingleRecordFormatTests(unittest.TestCase):
             )
             with patch.multiple(verify, SCOPE=scope, _trail_files=Mock(return_value=[rec])):
                 self.assertEqual(verify.check_log_format(), [])
+                entries = verify._trail_entries()
+                self.assertEqual(len(entries), 1)
+                self.assertEqual(entries[0][1], "goal-safe-memory-cognition")
 
     def test_legacy_audit_trail_still_rejects_malformed_h2_heading(self):
         with tempfile.TemporaryDirectory() as tmp:

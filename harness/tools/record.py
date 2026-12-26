@@ -133,15 +133,21 @@ def _normal_url(url: str) -> str:
 def resolve_binding(root: Path) -> Resolution:
     """Bind the work repository to one memory scope by root commit, never by name."""
     if (root / ".acm-root").is_file():
-        memory = root.resolve()
-        return Resolution(
-            "bound",
-            f"memory repository itself at {memory}",
-            memory,
-            memory,
-            "none (memory-wide)",
-            "",
-        )
+        memories = _registered_memories()
+        if isinstance(memories, Resolution):
+            if memories.status == "unavailable":
+                return memories
+        else:
+            memory = root.resolve()
+            if any(m.resolve() == memory for m in memories):
+                return Resolution(
+                    "bound",
+                    f"memory repository itself at {memory}",
+                    memory,
+                    memory,
+                    "none (memory-wide)",
+                    "",
+                )
     commits = _root_commits(root)
     if not commits:
         return Resolution("unbound", f"{root} has no git root commit, so it has no repository identity")
@@ -268,6 +274,8 @@ def _select_target(task: str | None, code_path: str | None = None, memory: str |
     res = resolve_binding(ROOT)
     if res.status == "bound":
         assert res.scope is not None and res.memory is not None
+        if parts and res.repo_id == "none (memory-wide)":
+            return None, Resolution("unavailable", "path scopes belong to a repository; memory-wide work has none")
         acm = res.scope.joinpath("paths", *[_escape_component(p) for p in parts]) if parts else res.scope
         if task == "skills" and res.repo_id == "none (memory-wide)" and res.scope.resolve() == res.memory.resolve():
             acm = res.memory / "skills"
@@ -617,6 +625,13 @@ def _sha256(path: Path) -> str | None:
         return None
 
 
+ACS_CORE_SKILLS = (
+    "intent/SKILL.md",
+    "goal/SKILL.md",
+    "improve/SKILL.md",
+    "record/SKILL.md",
+    "learn/SKILL.md",
+)
 ACS_OPTIONAL_SKILLS = ("converge/SKILL.md", "probe/SKILL.md")
 
 
@@ -650,6 +665,9 @@ def skills_status(directory: Path | None = None, clone: Path | None = None) -> t
             changed.append(name)
         if clone is not None and (clone / name).is_file() and _sha256(clone / name) != actual:
             outdated.append(name)
+    for core in ACS_CORE_SKILLS:
+        if core not in files:
+            changed.append(f"{core} (missing from manifest)")
     for opt in ACS_OPTIONAL_SKILLS:
         if opt not in files and (folder / opt).is_file():
             unlisted.append(opt)
@@ -702,7 +720,21 @@ def tools_status(
     try:
         raw_defs = json.loads(definitions_path.read_text(encoding="utf-8-sig"))
         if isinstance(raw_defs, list):
-            current = {str(item["name"]): item for item in raw_defs if isinstance(item, dict) and "name" in item}
+            current = {}
+            duplicates: list[str] = []
+            for item in raw_defs:
+                if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"].strip():
+                    raise TypeError("tool definition list items must be objects with a non-empty string 'name'")
+                name = item["name"]
+                if name in current:
+                    duplicates.append(name)
+                current[name] = item
+            if duplicates:
+                dups = sorted(set(duplicates))
+                return (
+                    f"unknown - host dependency; not met (duplicate tool definitions: {', '.join(dups)})",
+                    dups,
+                )
         elif isinstance(raw_defs, dict):
             current = {str(k): v for k, v in raw_defs.items()}
         else:
@@ -790,6 +822,12 @@ def _with_machine_fields(body: str, values: dict[str, str]) -> str:
         raise RuntimeError("record header '- actor-mode:' must be human-guided or autonomous")
     if "record" in present and present["record"] != values["record"]:
         raise RuntimeError(f"the body's '- record: {present['record']}' names another identifier than {values['record']}; omit the line and the tool adds it")
+    for name in MACHINE_FIELDS:
+        if name != "record" and name in present and present[name] != values[name]:
+            raise RuntimeError(
+                f"the body's '- {name}: {present[name]}' differs from the machine-computed value "
+                f"'{values[name]}'; omit the line and the tool adds it"
+            )
     added = [f"- {name}: {values[name]}" for name in MACHINE_FIELDS if name not in present]
     if "actor-mode" not in present:
         added.append("- actor-mode: human-guided")  # ACS is the human-guided product; a body may say otherwise

@@ -704,16 +704,30 @@ class SkillsStatusTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
-        (self.dir / "improve").mkdir()
+        for core in record.ACS_CORE_SKILLS:
+            path = self.dir / core
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"# {path.parent.name}\n", encoding="utf-8")
         self.skill = self.dir / "improve" / "SKILL.md"
-        self.skill.write_text("# improve\n", encoding="utf-8")
 
     def write_manifest(self):
         import hashlib
-        digest = "sha256:" + hashlib.sha256(self.skill.read_bytes()).hexdigest()
+        files = {
+            core: "sha256:" + hashlib.sha256((self.dir / core).read_bytes()).hexdigest()
+            for core in record.ACS_CORE_SKILLS
+        }
         (self.dir / "acs-install.json").write_text(json.dumps(
-            {"source": "0123456789abcdef", "source_dirty": False, "files": {"improve/SKILL.md": digest}}
+            {"source": "0123456789abcdef", "source_dirty": False, "files": files}
         ), encoding="utf-8")
+
+    def test_empty_or_partial_manifest_missing_core_skills_fails(self):
+        (self.dir / "acs-install.json").write_text(json.dumps(
+            {"source": "0123456789abcdef", "source_dirty": False, "files": {}}
+        ), encoding="utf-8")
+        status, changed = record.skills_status(self.dir)
+        self.assertIn("missing from manifest", status)
+        self.assertEqual(len(changed), len(record.ACS_CORE_SKILLS))
+        self.assertEqual(self.run_skills().returncode, 1)
 
     def run_skills(self):
         return subprocess.run([sys.executable, str(RECORD), "skills", str(self.dir), "--source", "none"],
@@ -837,6 +851,57 @@ class ToolProvenanceTests(unittest.TestCase):
         self.assertIn("defs:", subset_a.stdout)
         self.assertIn("manifest:", subset_a.stdout)
         self.assertNotEqual(subset_a.stdout.strip(), full_set.stdout.strip())
+
+    def test_malformed_or_duplicate_tool_list_entries_fail_closed(self):
+        self.write_manifest([self.base_tool])
+        # Malformed (nameless) item must fail closed, not be silently dropped.
+        self.defs.write_text(json.dumps([self.base_tool, {"description": "no name"}]), encoding="utf-8")
+        bad = self.run_tools()
+        self.assertEqual(bad.returncode, 1)
+        self.assertIn("unreadable tool definitions", bad.stdout)
+
+        # Duplicate tool name must fail closed rather than silently shadowing.
+        shadow = {**self.base_tool, "description": "shadowed"}
+        self.defs.write_text(json.dumps([shadow, self.base_tool]), encoding="utf-8")
+        dup = self.run_tools()
+        self.assertEqual(dup.returncode, 1)
+        self.assertIn("duplicate tool definitions: view", dup.stdout)
+
+    def test_unregistered_acm_root_and_path_with_skills_scope_and_spoofed_machine_fields_are_refused(self):
+        # 1. Unregistered directory containing .acm-root must NOT self-bind.
+        unreg = self.dir / "unregistered-mem"
+        unreg.mkdir()
+        (unreg / ".acm-root").write_text("", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=unreg, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=unreg, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=unreg, check=True)
+        subprocess.run(["git", "add", ".acm-root"], cwd=unreg, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=unreg, check=True)
+        env = {**os.environ, "ACM_MEMORIES_FILE": str(self.dir / "missing-registry")}
+        res = subprocess.run([sys.executable, str(RECORD), "resolve"], cwd=unreg, env=env, capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("unbound", res.stdout + res.stderr)
+
+        # 2. Register it, then verify --path with --scope skills is rejected.
+        reg = self.dir / "memories"
+        reg.write_text(str(unreg) + "\n", encoding="utf-8")
+        env["ACM_MEMORIES_FILE"] = str(reg)
+        bad_path = subprocess.run(
+            [sys.executable, str(RECORD), "--scope", "skills", "--path", "src", "index"],
+            cwd=unreg, env=env, capture_output=True, text=True,
+        )
+        self.assertNotEqual(bad_path.returncode, 0)
+        self.assertIn("path scopes belong to a repository", bad_path.stdout + bad_path.stderr)
+
+        # 3. Spoofed machine field (- skills:) in --body-file must be refused.
+        body = self.dir / "spoofed.md"
+        body.write_text("## 2026-12-26 — spoofed\n\n- skills: deadbeef0000 unchanged\n\nBody.\n", encoding="utf-8")
+        spoof = subprocess.run(
+            [sys.executable, str(RECORD), "new", "--slug", "spoofed", "--body-file", str(body)],
+            cwd=unreg, env=env, capture_output=True, text=True,
+        )
+        self.assertNotEqual(spoof.returncode, 0)
+        self.assertIn("differs from the machine-computed value", spoof.stdout + spoof.stderr)
 
     def test_record_new_automatically_stamps_tools_provenance(self):
         work = self.dir / "work"

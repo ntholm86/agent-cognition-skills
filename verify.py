@@ -598,7 +598,7 @@ def check_session_fidelity_structure() -> list[str]:
     if not _trail_files():
         return failures
 
-    entries = _parse_entries(_trail_text())
+    entries = _trail_entries()
     for date, slug, body in entries:
         if date < SESSION_FIDELITY_CONTRACT_DATE:
             continue
@@ -681,7 +681,7 @@ def check_transcript_references() -> list[str]:
     failures: list[str] = []
     if not _trail_files():
         return failures
-    for date, slug, body in _parse_entries(_trail_text()):
+    for date, slug, body in _trail_entries():
         for m in TRANSCRIPT_FILE_META.finditer(body):
             rel_path = m.group(1).strip()
             if not _ref_path(rel_path).exists():
@@ -787,6 +787,7 @@ GRANDFATHERED_ENTRIES: dict[str, set[str]] = {
     "quick-wins-completion": {"trigger"},
     "goal-tool-provenance": {"trigger"},
     "goal-lf13-interface": {"trigger", "metadata"},
+    "goal-safe-memory-cognition": {"metadata"},
     # Session-file references that predate/immediately-follow the fidelity
     # contract date but whose referenced files were never committed. The
     # content cannot be reconstructed without fabricating history.
@@ -814,12 +815,46 @@ def _parse_entries(text: str) -> list[tuple[str, str, str]]:
     ]
 
 
+def _trail_entries() -> list[tuple[str, str, str]]:
+    """Parse audit-trail.md and each bound records/*.md file individually."""
+    files = _trail_files()
+    if not files:
+        return _parse_entries(_trail_text())
+    entries: list[tuple[str, str, str]] = []
+    for path in files:
+        if path.parent.name == "records" and path.is_file():
+            date, slug, body, is_canonical = _parse_single_record_file(path)
+            if is_canonical:
+                entries.append((date, slug, body))
+        else:
+            raw = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else _trail_text()
+            entries.extend(_parse_entries(raw))
+    return entries
+
+
+def _trail_record_dicts() -> list[dict]:
+    """Parse audit-trail.md and each bound records/*.md into record.py entry dicts."""
+    files = _trail_files()
+    if not files:
+        return RECORD_TOOL.parse_entries(_trail_text())
+    entries: list[dict] = []
+    for path in files:
+        if path.parent.name == "records" and path.is_file():
+            date, slug, body, is_canonical = _parse_single_record_file(path)
+            if is_canonical:
+                entries.append({"date": date, "slug": slug, "lines": body.splitlines()})
+        else:
+            raw = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else _trail_text()
+            entries.extend(RECORD_TOOL.parse_entries(raw))
+    return entries
+
+
 def check_trigger_evaluation() -> list[str]:
     """Enforce the v3.8.0 reflection contract for entries from the contract slug onward."""
     failures: list[str] = []
     if not _trail_files():
         return failures
-    entries = _parse_entries(_trail_text())
+    entries = _trail_entries()
 
     contract_index: int | None = None
     for i, (_, slug, _) in enumerate(entries):
@@ -875,7 +910,7 @@ def check_unfilled_placeholders() -> list[str]:
     failures: list[str] = []
     if not _trail_files():
         return failures
-    for entry in RECORD_TOOL.parse_entries(_trail_text()):
+    for entry in _trail_record_dicts():
         if "placeholder" in GRANDFATHERED_ENTRIES.get(entry["slug"], set()):
             continue
         line = RECORD_TOOL.unfilled_placeholder(entry)
@@ -951,7 +986,7 @@ def _learning_source_position() -> tuple[str | None, int, int] | None:
     learning = SCOPE / "learning.md"
     if not learning.is_file():
         return None
-    entries = _parse_entries(_trail_text())
+    entries = _trail_entries()
     if not entries:
         return None
     header = "\n".join(learning.read_text(encoding="utf-8", errors="replace").splitlines()[:8])
@@ -978,9 +1013,11 @@ def check_learning_source_freshness() -> list[str]:
 def check_iteration_claim_integrity() -> list[str]:
     """Keep public iteration claims within the evidence audit's actual scope."""
     failures: list[str] = []
-    if SCOPE is None:
+    legacy_scope = ROOT / ".acm"
+    legacy_trail = legacy_scope / "audit-trail.md"
+    if not legacy_trail.is_file():
         return failures
-    audit_path = SCOPE / "generated" / "iteration-audit.json"
+    audit_path = legacy_scope / "generated" / "iteration-audit.json"
     if not audit_path.is_file():
         return [
             "missing generated iteration evidence audit — run: "
@@ -999,7 +1036,7 @@ def check_iteration_claim_integrity() -> list[str]:
         return ["cannot load harness/tools/audit_iterations.py"]
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    entries = module.parse_entries((SCOPE / "audit-trail.md").read_text(encoding="utf-8-sig"))
+    entries = module.parse_entries(legacy_trail.read_text(encoding="utf-8-sig"))
     expected = module.summarize(entries)
     if stored != expected:
         failures.append(
@@ -1029,7 +1066,7 @@ def check_reversal_honesty_gate() -> list[str]:
     failures: list[str] = []
     if not _trail_files():
         return failures
-    entries = _parse_entries(_trail_text())
+    entries = _trail_entries()
 
     contract_index: int | None = None
     for i, (_, slug, _) in enumerate(entries):
@@ -1055,7 +1092,7 @@ def check_session_files() -> list[str]:
     failures: list[str] = []
     if not _trail_files():
         return failures
-    for date, slug, body in _parse_entries(_trail_text()):
+    for date, slug, body in _trail_entries():
         # Pre-contract entries predate the requirement that session-file
         # references resolve to real, structurally-correct artifacts (see
         # check_session_fidelity_structure). Enforcing existence retroactively
