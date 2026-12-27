@@ -25065,3 +25065,24 @@ Prepared ACS v10.0.0 release metadata across CHANGELOG.md, CITATION.cff, .zenodo
 - *About to declare silence:* not fired — release metadata was updated.
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired — operator requested release preparation.
+
+## 2026-12-27 — concept-doi-cross-links-in-zenodo-json
+
+- target: .zenodo.json
+- operator: Nils Wendelboe Holmager
+- agent: gemini-4-neon (AI assistant using Copilot SDK in VS Code)
+- actor-mode: human-guided
+- session: efc5a050-ee66-43ed-a338-afd11fbdf559
+- authority: operator approved updating cross-links to true Zenodo Concept DOIs before release on 2026-12-27
+- skill: improve
+- outcome: .zenodo.json cross-links updated to true Concept DOIs for PEA (19732889), ACM (20785505), EAOM (25633191), AEP (24624042), and AII (18417871)
+- delta: version DOIs -> true Concept DOIs in .zenodo.json
+
+Updated .zenodo.json description links and related_identifiers to true Zenodo Concept DOIs verified from the live Zenodo lineage audit so sibling links resolve to latest versions automatically. Verified with python verify.py.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired — pre-release metadata fix.
+- *About to declare silence:* not fired — metadata updated.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired.

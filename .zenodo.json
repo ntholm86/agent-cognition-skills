@@ -2,7 +2,7 @@
   "title": "Agent Cognition Skills (ACS)",
   "version": "10.0.0",
   "language": "eng",
-  "description": "<p><strong>What this is.</strong> Agent Cognition Skills (ACS) is a general-purpose cognition skill set for AI agents: understand human intent, improve a target, preserve decisions across sessions, learn from accumulated work, challenge prior learnings, and stop when independent evaluation finds nothing material left to change. The core operational skills are Intent, Goal, Improve, Record, and Learn (with Improve as the single normal entry point); Converge (Phased Multi-Model Convergence) and Probe (ARF research instrumentation) are optional opt-in tiers.</p><p><strong>Role in the Earned Autonomy stack.</strong> ACS is the human-guided cognition layer implementing the <a href='https://doi.org/10.5281/zenodo.19732890'>Principles of Earned Autonomy (PEA)</a> and <a href='https://doi.org/10.5281/zenodo.20785505'>Agent Context Memory (ACM)</a>, composed within the <a href='https://doi.org/10.5281/zenodo.25633192'>Earned Autonomy Operating Model (EAOM)</a> alongside <a href='https://doi.org/10.5281/zenodo.24624043'>Agent Evidence Proxy (AEP)</a> and AI Steward.</p><p><strong>v10.0.0 release.</strong> Adds the optional generic Converge (PMMC) skill and cohort-first learning with visible single-model degradation (Bar 13); self-questioning prior-learning audits in Learn (Bar 12); governing skill and tool provenance checks (Bars 9 and 11); record chronology/order detection (Bar 10); ACM 0.10 trust-state fields, actor-mode, and root skills/ scope support; single-copy memory rules in Record; and fail-closed hardening across record.py, memory_check.py, verify.py, and the installers.</p><p><strong>Evidence and limitations.</strong> The public trail records repeated self-application; the repository includes an integrity verifier, 150+ Python tests, and reproducible pilot tests. ACS is behavioral scaffolding, not structural proof of faithful model reasoning or ACM implementation conformance. Independent evidence must be captured separately, and no ACM conformance is claimed.</p><p><strong>Canonical source.</strong> <a href='https://github.com/ntholm86/agent-cognition-skills'>GitHub repository</a>.</p>",
+  "description": "<p><strong>What this is.</strong> Agent Cognition Skills (ACS) is a general-purpose cognition skill set for AI agents: understand human intent, improve a target, preserve decisions across sessions, learn from accumulated work, challenge prior learnings, and stop when independent evaluation finds nothing material left to change. The core operational skills are Intent, Goal, Improve, Record, and Learn (with Improve as the single normal entry point); Converge (Phased Multi-Model Convergence) and Probe (ARF research instrumentation) are optional opt-in tiers.</p><p><strong>Role in the Earned Autonomy stack.</strong> ACS is the human-guided cognition layer implementing the <a href='https://doi.org/10.5281/zenodo.19732889'>Principles of Earned Autonomy (PEA)</a> and <a href='https://doi.org/10.5281/zenodo.20785505'>Agent Context Memory (ACM)</a>, composed within the <a href='https://doi.org/10.5281/zenodo.25633191'>Earned Autonomy Operating Model (EAOM)</a> alongside <a href='https://doi.org/10.5281/zenodo.24624042'>Agent Evidence Proxy (AEP)</a> and AI Steward.</p><p><strong>v10.0.0 release.</strong> Adds the optional generic Converge (PMMC) skill and cohort-first learning with visible single-model degradation (Bar 13); self-questioning prior-learning audits in Learn (Bar 12); governing skill and tool provenance checks (Bars 9 and 11); record chronology/order detection (Bar 10); ACM 0.10 trust-state fields, actor-mode, and root skills/ scope support; single-copy memory rules in Record; and fail-closed hardening across record.py, memory_check.py, verify.py, and the installers.</p><p><strong>Evidence and limitations.</strong> The public trail records repeated self-application; the repository includes an integrity verifier, 150+ Python tests, and reproducible pilot tests. ACS is behavioral scaffolding, not structural proof of faithful model reasoning or ACM implementation conformance. Independent evidence must be captured separately, and no ACM conformance is claimed.</p><p><strong>Canonical source.</strong> <a href='https://github.com/ntholm86/agent-cognition-skills'>GitHub repository</a>.</p>",
   "creators": [
     {
       "name": "Holmager, Nils Wendelboe",
@@ -26,7 +26,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.19732890",
+      "identifier": "10.5281/zenodo.19732889",
       "relation": "isDerivedFrom",
       "resource_type": "software",
       "scheme": "doi"
@@ -38,19 +38,19 @@
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25633192",
+      "identifier": "10.5281/zenodo.25633191",
       "relation": "isSupplementTo",
       "resource_type": "publication-report",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.24624043",
+      "identifier": "10.5281/zenodo.24624042",
       "relation": "isSupplementedBy",
       "resource_type": "software",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.20742416",
+      "identifier": "10.5281/zenodo.18417871",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint",
       "scheme": "doi"
