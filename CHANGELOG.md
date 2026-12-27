@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## v10.0.0 - 2026-12-27
+
+- **Optional generic Phased Multi-Model Convergence (`Converge` skill, quality bar 13).** Added `converge/SKILL.md` behind `-Converge` / `--converge` (leaving the default 5-skill adoption path unchanged) so high-stakes steps or `Learn` audits can run a frontier-only multi-family cohort with frozen SHA-256 evidence packets, adversarial stress-testing, preserved disagreement spread, and fail-closed visible single-model degradation (`Cohort status: single-model learning — not cohort-converged`).
+- **Self-questioning learning (quality bar 12).** `learn/SKILL.md` Step 4c adds an evidence-triggered prior-learning audit that challenges active claims and operational rules as falsifiable hypotheses, records `[!REVERSAL]` for flawed learnings and downstream wrong turns without rewriting history, and retires or replaces superseded items in `learning.md`.
+- **Governing tool provenance (EAOM LF-15, quality bar 11).** Added `record.py tools` and automatic `- tools:` content-addressed provenance stamping on `record.py new` (`--tools-manifest` / `--tool-definitions`), explicitly reporting `unknown - host dependency; not met` when the host does not expose active tool definitions. `tools_status` reads `acs-tools.json` strictly from the operator-held skills directory (never target repositories).
+- **Self-targeting PMMC hardening.** `install.sh` now fails closed on SHA-256 hashing with cross-platform fallbacks; `record.py skills` detects unlisted optional ACS skills and fails closed on unmanifested project-local ACS skills; `record.py` enforces registry membership for `.acm-root` self-binding and rejects spoofed machine fields; `memory_check.py` checks UTC-offset timestamps, calendar dates, backdated position inversions, and nonexistent `learning.md` source IDs; and `verify.py` unifies bound per-file record parsing and verifies Bar 12/13 contracts.
 
 - **A memory can own the skills derived from it.** ACM reference layout now has a first-class root `skills/` scope with its own `goal.md`, `learning.md` and `records/`; `record.py` resolves an ACM repository itself, maps `--scope skills` to that scope, and `memory_check.py` validates it like other scopes. This removes the need for a second work repository when the skills are a direct by-product of the memory's records. `record/SKILL.md` 3.15.0 -> 3.16.0.
 

@@ -25044,3 +25044,24 @@ paid on every run, and the larger gain is one place to change a safety rule.
 - *About to declare silence:* not fired; changes were made.
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired; the operator asked for the Improve run.
+
+## 2026-12-27 — release-prep-v10-0-0-and-zenodo-coherence
+
+- target: CHANGELOG.md, CITATION.cff, .zenodo.json, README.md
+- operator: Nils Wendelboe Holmager
+- agent: gemini-4-neon (AI assistant using Copilot SDK in VS Code)
+- actor-mode: human-guided
+- session: efc5a050-ee66-43ed-a338-afd11fbdf559
+- authority: operator approved ACS v10.0.0 release preparation and Zenodo coherence alignment (no tag/release) on 2026-12-27
+- skill: improve
+- outcome: ACS v10.0.0 metadata, changelog, README, and coherent .zenodo.json prepared and verified
+- delta: 9.0.0 -> 10.0.0 release metadata; unified 5-part .zenodo.json description, 4 shared stack anchor tags, and Concept-DOI cross-links
+
+Prepared ACS v10.0.0 release metadata across CHANGELOG.md, CITATION.cff, .zenodo.json, and README.md, adding Converge (PMMC), Bar 12 self-questioning Learn, Bar 11 tool provenance, and 2026-12-26 PMMC hardening to the changelog and aligning .zenodo.json with the Earned Autonomy stack standard (no duplicate h1, shared anchor tags, Concept DOIs for PEA/ACM, EAOM and AII v3 links). Verified with python verify.py and the 150-test unittest suite. No tag, GitHub release, or Zenodo publication was created.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* not fired — release preparation and metadata coherence pass.
+- *About to declare silence:* not fired — release metadata was updated.
+- *Contradicts prior [!REALIZATION]:* not fired.
+- *Operator explicitly asked:* not fired — operator requested release preparation.

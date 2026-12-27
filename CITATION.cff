@@ -3,17 +3,14 @@ message: "If you use Agent Cognition Skills, please cite it as below."
 type: software
 title: "Agent Cognition Skills (ACS)"
 abstract: >
-  Agent Cognition Skills (ACS) is a set of six composable reasoning skills for autonomous AI agents implementing the
-  Principles of Earned Autonomy (PEA) framework. Skills: Intent (surface interpretation before
-  acting), Improve (examine, decide, change, verify, record), Probe (construct novelty
-  probes to distinguish situated reasoning from pattern-matching), Record (append
-  a structured evidence log after every session), Learn (read the full trail
-  as a single document and form arc-level claims about the target's trajectory and the
-  loop's effectiveness), and Goal (surface the agent's in-progress guesses about where
-  the operator is heading and turn them into questions the operator can confirm or
-  correct, closing the gap between the explicitly stated goal and implicit direction).
-  Accompanied by Python tools for trail management and integrity
-  verification. Evaluated across multiple model families with convergence protocols.
+  Agent Cognition Skills (ACS) is a suite of composable reasoning skills for autonomous AI agents implementing the
+  Principles of Earned Autonomy (PEA) framework and Agent Context Memory (ACM). Core operational skills: Intent (surface
+  interpretation before acting), Improve (examine, decide, change, verify, record), Record (append a structured evidence
+  log after every session), Learn (read the full trail as a single document, challenge prior learnings when new evidence
+  arrives, and form arc-level claims), and Goal (surface sourced guesses about durable direction for operator
+  confirmation). Optional skills: Converge (generic Phased Multi-Model Convergence for high-stakes steps and cohort-first
+  learning) and Probe (construct novelty probes for Autonomous Reasoning Fidelity research). Accompanied by Python tools
+  for trail management, skill/tool provenance, and integrity verification.
   Constitutional foundation in the companion Principles of Earned Autonomy (PEA) repository.
 authors:
   - family-names: Holmager
@@ -21,12 +18,12 @@ authors:
     orcid: "https://orcid.org/0009-0009-7157-9084"
 repository-code: "https://github.com/ntholm86/agent-cognition-skills"
 license: MIT
-version: "9.0.0"
-date-released: "2026-11-28"
+version: "10.0.0"
+date-released: "2026-12-27"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24624743"
-    description: "Zenodo archive reserved for Agent Cognition Skills v9.0.0"
+    description: "Zenodo archive of Agent Cognition Skills v9.0.0"
   - type: doi
     value: "10.5281/zenodo.19842994"
     description: "Zenodo archive of v3.2.0"
