@@ -350,7 +350,7 @@ STATE_FIELD = re.compile(
 )
 MARKER = re.compile(
     r"(?:^\s*(?:[-*]\s+|\d+\.\s+)?|[.!?][ \t]+)"
-    r"(?:\*\*`?)?\[!(DECISION|REVERSAL|REALIZATION)\](?:`?\*\*)?[ \t]+(.+?)\s*$"
+    r"(?:\*\*`?)?\[!(DECISION|REVERSAL|REALIZATION|CORRECTION)\](?:`?\*\*)?[ \t]+(.+?)\s*$"
 )
 
 # generated/trail-markers.md is read at the start of every run (improve/learn/intent step 1).
@@ -960,6 +960,7 @@ def _new_entry(date: str, slug: str, dated: bool, heading_line: str = "") -> dic
         "decisions": [],
         "reversals": [],
         "realizations": [],
+        "corrections": [],
         "dated": dated,
         "states": {},
         "state_values": {},
@@ -1248,13 +1249,17 @@ def _render_markers_page(items: list[tuple[str, str, str, str]], *, archived_cou
     lines.append("---")
     lines.append("")
     realisation_count = sum(1 for it in items if it[2] == "REALIZATION")
-    reversal_count = len(items) - realisation_count
-    lines.append(f"**{len(items)} markers — {realisation_count} realisations, {reversal_count} reversals**")
+    correction_count = sum(1 for it in items if it[2] == "CORRECTION")
+    reversal_count = sum(1 for it in items if it[2] == "REVERSAL")
+    lines.append(
+        f"**{len(items)} markers — {realisation_count} realisations, "
+        f"{reversal_count} reversals, {correction_count} corrections**"
+    )
     return "\n".join(lines) + "\n"
 
 
 def _render_markers(entries: list[dict], markdown: bool) -> str:
-    """Render the [!REALIZATION] / [!REVERSAL] markers across all entries.
+    """Render realization, reversal and correction markers across all entries.
 
     The compact marker extract — what the loop has concluded across runs.
     Each item carries its date+slug context so the source entry is locatable
@@ -1270,6 +1275,8 @@ def _render_markers(entries: list[dict], markdown: bool) -> str:
             items.append((e["date"], e["slug"], "REALIZATION", prefix + r))
         for r in e["reversals"]:
             items.append((e["date"], e["slug"], "REVERSAL", prefix + r))
+        for r in e["corrections"]:
+            items.append((e["date"], e["slug"], "CORRECTION", prefix + r))
 
     if markdown:
         recent = items[-MARKERS_RECENT_COUNT:] if len(items) > MARKERS_RECENT_COUNT else items
@@ -1279,7 +1286,7 @@ def _render_markers(entries: list[dict], markdown: bool) -> str:
     # Terminal format — full dump, not windowed (ad-hoc viewing, not the committed artifact).
     lines = []
     if not items:
-        lines.append("(no [!REALIZATION] or [!REVERSAL] markers found)")
+        lines.append("(no realization, reversal or correction markers found)")
         return "\n".join(lines)
     for date, slug, kind, content in items:
         truncated = content if len(content) <= 100 else content[:97] + "..."
@@ -1287,8 +1294,12 @@ def _render_markers(entries: list[dict], markdown: bool) -> str:
         lines.append(f"  [!{kind}] {truncated}")
         lines.append("")
     realisation_count = sum(1 for it in items if it[2] == "REALIZATION")
-    reversal_count = len(items) - realisation_count
-    lines.append(f"  {len(items)} markers — {realisation_count} realisations, {reversal_count} reversals")
+    reversal_count = sum(1 for it in items if it[2] == "REVERSAL")
+    correction_count = sum(1 for it in items if it[2] == "CORRECTION")
+    lines.append(
+        f"  {len(items)} markers — {realisation_count} realisations, "
+        f"{reversal_count} reversals, {correction_count} corrections"
+    )
     return "\n".join(lines)
 
 
@@ -1308,6 +1319,8 @@ def cmd_markers(args: argparse.Namespace) -> int:
                 items.append((e["date"], e["slug"], "REALIZATION", prefix + r))
             for r in e["reversals"]:
                 items.append((e["date"], e["slug"], "REVERSAL", prefix + r))
+            for r in e["corrections"]:
+                items.append((e["date"], e["slug"], "CORRECTION", prefix + r))
         recent = items[-MARKERS_RECENT_COUNT:] if len(items) > MARKERS_RECENT_COUNT else items
         archived = items[:-MARKERS_RECENT_COUNT] if len(items) > MARKERS_RECENT_COUNT else []
 

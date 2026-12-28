@@ -334,6 +334,18 @@ class RecordingTests(MemoryFixture):
         self.assertIn("[DEGRADED:", rendered)
         self.assertIn("projection=stale", rendered)
 
+    def test_derived_markers_include_operator_corrections(self):
+        text = (
+            "## 2026-12-28 — correction\n\n"
+            "- target: visual raster\n"
+            "- outcome: changed\n\n"
+            "[!CORRECTION] Operator rejected the partial second KPI row.\n"
+        )
+        rendered = record._render_markers(record._parse_entries(text), markdown=True)
+        self.assertIn("[!CORRECTION]", rendered)
+        self.assertIn("partial second KPI row", rendered)
+        self.assertIn("1 corrections", rendered)
+
     def test_rejected_and_quarantined_markers_do_not_enter_default_projection(self):
         text = ""
         for slug, state in (("rejected", "rejected"), ("quarantined", "quarantined")):

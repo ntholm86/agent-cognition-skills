@@ -9250,6 +9250,43 @@ Imagined-reader pushback: "This entry's reflection is nearly identical to the la
 - *Contradicts prior [!REALIZATION]:* not fired.
 - *Operator explicitly asked:* not fired.
 
+## 2026-12-28 — automatic-correction-normalization
+
+- target: ACS Improve/Record and marker tooling
+- operator: Nils Holmager
+- agent: GPT via Copilot SDK in VS Code
+- actor-mode: human-guided
+- skill: improve
+- outcome: ordinary operator correction now becomes a stable correction marker without special syntax
+- delta: Improve/Record + record.py learned and tested `[!CORRECTION]`
+
+### Interpretation
+
+The operator corrected the feedback system: it still required manual syntax/commands and therefore did not close the loop. The necessary correction is not a new UI or another report; it is automatic normalization at the cognition-layer recording boundary.
+
+### Decision
+
+[!DECISION] Add `[!CORRECTION]` to Improve, Record, `record.py`, marker projections, and tests. Capture operator rejection/repetition/redirection automatically in trail entries; do not require the operator to type a special phrase.
+
+### Action
+
+Updated `improve/SKILL.md`, `record/SKILL.md`, marker extraction in `harness/tools/record.py`, the focused record test, and `CHANGELOG.md`. Installed the updated ACS bundle into the user-global skills directory. The record test suite passes 51/51 and `record.py skills` reports the installed bundle current.
+
+### Reflection
+
+[!CORRECTION] Operator rejected the remaining manual dependency. Corrected outcome: ordinary correction language is agent-normalized into structured recurrence evidence, while the LifeContinuum startup runner consumes it automatically.
+
+[!REALIZATION] The scanner was not truly automatic until the producer of its input was automatic. Automation at the consumer could not compensate for a manual structured-recording contract.
+
+Blind spot: prose instruction compliance must still be verified in a fresh session, even though marker parsing and installed skill content are tested here.
+
+**Across-trail trigger evaluation:**
+
+- *Recurring finding-class:* fired — the manual-dependency correction is the same feedback-compounding class found in LifeContinuum work.
+- *About to declare silence:* not fired — a behavior contract and tooling changed.
+- *Contradicts prior [!REALIZATION]:* fired — prior “automatic” framing lacked automatic producer normalization.
+- *Operator explicitly asked:* fired — direct request to remove manual action.
+
 **Across-trail macro-Hansei**
 
 [!REALIZATION] Per the process observation named in the immediately prior entry's macro-Hansei (that repeated firings of this trigger with "same diagnosis as last entry" could use a lighter-weight pointer format), this entry's macro-Hansei is intentionally kept to a single pointer rather than re-deriving the diagnosis: the governing-variable finding stands as stated in the `confirm-bom-root-cause-and-fix-verifypy` entry (no single canonical file-scope list in verify.py) and the process-format question stands as named in `close-create-file-bom-blind-spot-and-fix-installing-md`. Neither is re-argued here. This is the first entry to actually apply the lighter-weight-pointer idea rather than only naming it as a future candidate -- worth watching whether this format holds up over the remaining fixes or whether it turns out to lose information a fuller restatement would have preserved.

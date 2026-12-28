@@ -1,6 +1,6 @@
 {
   "source": ".acm/audit-trail.md",
-  "parsed_entries": 448,
+  "parsed_entries": 449,
   "claims": {
     "documented_self_targeted_runs_2026_08_20": 377,
     "previously_slug_classified_self_improvement": 314,
@@ -16,8 +16,8 @@
     "external_primary": 3,
     "self_targeted_candidates": 288,
     "record_quality": {
-      "partial-procedure-record": 127,
-      "insufficient-procedure-record": 36,
+      "partial-procedure-record": 128,
+      "insufficient-procedure-record": 35,
       "full-procedure-record": 125
     },
     "full_procedure_records_with_todo": 1,
@@ -31,9 +31,9 @@
     "external_primary": 3,
     "self_targeted_candidates": 291,
     "record_quality": {
-      "partial-procedure-record": 127,
+      "partial-procedure-record": 128,
       "insufficient-procedure-record": 36,
-      "full-procedure-record": 128
+      "full-procedure-record": 127
     },
     "full_procedure_records_with_todo": 1,
     "checkpoint_link_evidence": 1,
@@ -42,11 +42,11 @@
     "procedure_gap_count": 291
   },
   "current_trail": {
-    "entries": 448,
+    "entries": 449,
     "external_primary": 3,
-    "self_targeted_candidates": 445,
+    "self_targeted_candidates": 446,
     "record_quality": {
-      "partial-procedure-record": 186,
+      "partial-procedure-record": 187,
       "insufficient-procedure-record": 92,
       "full-procedure-record": 167
     },
@@ -54,6 +54,6 @@
     "checkpoint_link_evidence": 40,
     "independent_receipt_evidence": 0,
     "independently_receipted_full_procedure_runs": 0,
-    "procedure_gap_count": 445
+    "procedure_gap_count": 446
   }
 }
